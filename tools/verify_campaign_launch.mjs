@@ -50,6 +50,16 @@ for (const debug of [false, true]) for (const review of [false, true]) {
     assert.equal(context.questionnaireGetScheduleOffer(schedule, next, new Date('2026-11-14T12:00:00Z')).offered, false);
   }
 }
+// Pilots that have not started offer no form, before or after their placeholder start date.
+const notStarted = vm.createContext({app: {config: {debug: {review_mode: false}}}, isDebug: false});
+vm.runInContext(source, notStarted);
+for (const other of ['izmir', 'karlsruhe', 'lyon', 'zurich']) {
+  const otherSchedule = read(`pilots/${other}/survey_campaigns.json`);
+  for (const day of ['2026-11-29', '2027-03-01', '2027-06-01']) {
+    for (const id of forms) assert.equal(notStarted.questionnaireGetScheduleOffer(otherSchedule, id, new Date(day + 'T12:00:00Z')).offered, false, other + ' ' + id);
+    cases += forms.length;
+  }
+}
 assert.deepEqual(read('pilots/rome/app_look.json').settings.applications.smart_urbanity_access_together.accessTogether.contentsAvailability,
   {services: true, connections: true, experiences: false, streets: false});
 console.log(JSON.stringify({result: 'PASS', forms: forms.length, calendarCases: cases, open, blocks: 4, consumer: 'actual QuestionnaireCampaigns.js'}));
