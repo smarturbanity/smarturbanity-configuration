@@ -75,3 +75,31 @@ element.
   `max_answers`. Questions and questionnaires take a patch version.
 - The lists of unsafe situations, barriers and wanted changes in the mode
   questionnaires are not changed here.
+
+## One travel questionnaire instead of one per mode
+
+Decision (Lory, 2026-11-30): the citizen answers one branching questionnaire,
+`smarturbanity_your_travel` 3.0.0, right after the profile. The fifteen mode
+questionnaires stay in the project, listed as coming soon and not offered.
+
+- **How often, per way.** `mode_frequency` is one table: on foot, in a wheelchair,
+  with a white cane or guide dog, with a pushchair, bike, e-scooter, public transport,
+  car driving, car as a passenger, motorcycle. A way is "used" from weekly up.
+- **Used ways.** `mode_use_reason` and `mode_alternative`, then twelve `factor_*`
+  questions, one thing at a time with one row per way the person uses: steps and
+  stairs, surface, space, traffic, crossings, bikes and e-scooters, light, people,
+  trees and shade, noise and air, cleanliness and beauty, shops and benches. The
+  answers are not at all, a little, a lot, it makes me change route, shown as numbers
+  with a legend, like the frequency table. A table row
+  carries its own `show_if`.
+- **Lory's mode questions reused as written** (text, answers, versions): seventeen for
+  the ways used, six `not_*_reasons` for the ways rarely or never used. Only their
+  condition changed: it now reads the frequency table.
+- **Most frequent trip** keeps its questions and gains `freq_trip_distance`.
+- **Profile 4.0.0** no longer asks `vehicles_used`; the frequency table replaces it.
+- **Campaigns.** The travel questionnaire is in the profile campaign of every pilot;
+  Rome's walking campaign is closed.
+
+Open: the way used for each trip purpose is not asked yet; the new wording needs a
+native review in every language but Italian; answers already given to
+`vehicles_used` and to the walking questionnaire keep their old keys.

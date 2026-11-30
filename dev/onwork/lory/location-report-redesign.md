@@ -24,3 +24,12 @@ Profile and mode questionnaires aligned: the reports and the profile store the s
 aid codes (`pushchair`, `walking_aid`, `white_cane_or_guide_dog`), the profile offers
 "White cane or guide dog", and nine questions lose a help that only said how to
 choose, so the focused view no longer folds it under "More details".
+
+One travel questionnaire: `smarturbanity_your_travel` 3.0.0 replaces the fifteen mode
+questionnaires for citizens (they stay, coming soon). A frequency table per way of
+getting around, then one factor at a time with one row per way used; the frequency
+and factor tables show numbered answers with their legend (`answer_scale: likert`).
+Profile 4.0.0 drops `vehicles_used`. Checked in the preview up to the first factor
+question; the "rarely used" branch was not walked. `verify_survey_bundles.mjs`
+(271 !== 270) and the technical-file part of `verify_pilot_configuration.mjs` fail
+and were not addressed; `verify:pr` not run at Lory's request. No push.
