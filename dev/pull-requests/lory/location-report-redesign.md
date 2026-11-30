@@ -2,7 +2,7 @@
 
 The street segment and the crossing report are rewritten as short citizen forms
 (7.0.0, 15 and 16 questions, eight languages): one report per way of getting
-around, a street or crossing type proposed from the map and confirmed on a drawing,
+around, a street or crossing type proposed from the map and confirmed by the person,
 whether the person gets through and what stops them, how they feel, when and why,
 and what to fix first. Mode and type only filter the answers shown. The decisions
 are in [the questionnaire note](../../../docs/questionnaire-updates/2026-11-30-location-report-redesign.md).

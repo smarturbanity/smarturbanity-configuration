@@ -12,8 +12,8 @@ and showing where an intervention is needed and why. Both forms move from 6.0.0 
   `journey_context` and `trip_mobility_support`. The street form offers seven modes,
   the crossing form the four that cross on the crossing.
 - **Street and crossing types.** `street_type` and `crossing_type` are proposed from
-  the map (`prefill_from`) and confirmed on a schematic drawing, one per type. The
-  lists and the drawings belong to the city; these are Rome's.
+  the map (`prefill_from`) and confirmed by the person. The lists belong to the city;
+  these are Rome's. A picture per answer stays a configuration option.
 - **Mode and type only filter the answers shown** (option `show_if`); nothing is
   answered for the person. A filter on the type excludes values, so "I don't know"
   keeps every answer.
@@ -52,11 +52,12 @@ and showing where an intervention is needed and why. Both forms move from 6.0.0 
 
 The companion JSON lists every question with its version and hash.
 
-## Rome types and drawings
+## Rome types and pictures
 
-The 13 drawings are in `forms/locationReports/assets/types/`: streets in section
-view, crossings from above. Rome's map proposes the crossing type only where the
-map data is enough: traffic lights, traffic lights with an island, no zebra
-crossing. Zebra crossings on a small street or an avenue, tram tracks, underpasses
-and all street types are chosen by the person until the street data (category,
-lanes, speed) is joined to the element.
+Lory rejected the type drawings (2026-11-30): the type is identified by its value in
+the form. Every type names the same picture, `forms/locationReports/assets/types/type.svg`;
+a city replaces it, or names one per type, in configuration. Rome's map proposes the
+crossing type only where the map data is enough: traffic lights, traffic lights with
+an island, no zebra crossing. The other crossing types and all street types are
+chosen by the person until the street data (category, lanes, speed) is joined to the
+element.

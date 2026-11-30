@@ -40,7 +40,7 @@ for (const name of ['street_connection_assessment', 'street_segment_assessment']
   assert.deepEqual(shown(byId.fix_first, {unsafe_reasons: ['poor_lighting']}), ['poor_lighting', 'nothing']);
   if (name === 'street_segment_assessment') {
     assert.equal(byId.street_type.prefill_from, 'element.street_type');
-    assert.ok(byId.street_type.options.every(option => option.image.endsWith('street_' + option.value + '.svg')));
+    assert.ok(byId.street_type.options.every(option => option.image.endsWith('/assets/types/type.svg')));
     assert.equal(context.questionnaireMatchesShowIf(byId.passing_barriers, {can_pass: 'yes'}), false);
     assert.equal(context.questionnaireMatchesShowIf(byId.passing_barriers, {can_pass: 'with_difficulty'}), true);
     const walk = {report_mode: 'walk', street_type: 'neighbourhood_street'};
@@ -55,7 +55,7 @@ for (const name of ['street_connection_assessment', 'street_segment_assessment']
     assert.ok(!shown(byId.unsafe_reasons, {report_mode: 'walk', street_type: 'multi_lane_avenue'}).includes('car_doors'));
   } else {
     assert.equal(byId.crossing_type.prefill_from, 'element.crossing_type');
-    assert.ok(byId.crossing_type.options.every(option => option.image.endsWith('crossing_' + option.value + '.svg')));
+    assert.ok(byId.crossing_type.options.every(option => option.image.endsWith('/assets/types/type.svg')));
     assert.deepEqual(byId.report_mode.options.map(option => option.value), ['walk', 'wheelchair', 'bike', 'escooter']);
     for (const [crossing_type, wait, stop] of [['signal', true, false], ['signal_with_island', true, false], ['tram_tracks', true, true], ['zebra_avenue', false, true], ['unmarked', false, true], ['underpass_or_overpass', false, false]]) {
       assert.equal(context.questionnaireMatchesShowIf(byId.green_wait, {crossing_type}), wait, 'green_wait/' + crossing_type);
