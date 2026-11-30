@@ -11,7 +11,7 @@ const context = vm.createContext({});
 for (const name of ['QuestionnaireModel.js', 'QuestionnaireConditions.js']) {
   vm.runInContext(fs.readFileSync(path.join(path.dirname(consumer), name), 'utf8'), context);
 }
-const HEALTH = ['wheelchair', 'walker_or_cane', 'white_cane_or_guide_dog'];
+const HEALTH = ['wheelchair', 'walking_aid', 'white_cane_or_guide_dog'];
 const shown = (question, answers) => question.options.filter(option => !option.show_if || context.questionnaireMatchesShowIf(option, answers)).map(option => option.value);
 for (const name of ['street_connection_assessment', 'street_segment_assessment']) {
   const data = JSON.parse(fs.readFileSync(path.join(root, 'forms/locationReports', name + '.json'), 'utf8'));
@@ -31,7 +31,7 @@ for (const name of ['street_connection_assessment', 'street_segment_assessment']
   const companions = byId.travel_companions;
   assert.equal(companions.add_none, true);
   assert.deepEqual(shown(companions, {report_mode: 'bike'}), ['children', 'bags_or_loads']);
-  assert.ok(shown(companions, {report_mode: 'walk'}).includes('stroller'));
+  assert.ok(shown(companions, {report_mode: 'walk'}).includes('pushchair'));
   const unsafe = {place_feeling: 'not_very_safe'}, fine = {place_feeling: 'at_ease'};
   for (const key of ['unsafe_when', 'unsafe_reasons']) {
     assert.equal(context.questionnaireMatchesShowIf(byId[key], unsafe), true);

@@ -61,3 +61,17 @@ crossing type only where the map data is enough: traffic lights, traffic lights 
 an island, no zebra crossing. The other crossing types and all street types are
 chosen by the person until the street data (category, lanes, speed) is joined to the
 element.
+
+## Profile and mode questionnaires aligned
+
+- **Same aid codes everywhere.** `travel_companions` in the two reports now stores
+  `pushchair` and `walking_aid`, the codes of the profile question
+  `mobility_support_used`; the labels are unchanged. The profile question gains
+  "White cane or guide dog" (2.3.0, profile 3.1.0).
+- **No help that only says how to choose.** Nine questions carried a help such as
+  "Choose up to 3 main reasons." or "You can choose more than one answer.", which the
+  focused view folded under "More details". The help is removed: the application
+  already says that more than one answer can be chosen and counts the choices against
+  `max_answers`. Questions and questionnaires take a patch version.
+- The lists of unsafe situations, barriers and wanted changes in the mode
+  questionnaires are not changed here.

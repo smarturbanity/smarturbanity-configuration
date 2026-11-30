@@ -19,3 +19,8 @@ registration of the new questions in the shared pool; a native review of the six
 translated languages; the browser check `verify_response_choices.cjs` was adapted
 but not run; `verify_pilot_configuration.mjs` and `verify_questionnaire_languages.mjs`
 expect an application layout this candidate does not have and were not run. No push.
+
+Profile and mode questionnaires aligned: the reports and the profile store the same
+aid codes (`pushchair`, `walking_aid`, `white_cane_or_guide_dog`), the profile offers
+"White cane or guide dog", and nine questions lose a help that only said how to
+choose, so the focused view no longer folds it under "More details".
