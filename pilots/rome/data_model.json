@@ -65,6 +65,17 @@
           ]
         },
         {
+          "property": "crossing_type",
+          "cases": [
+            {"selectors": [{"property": "osm.crossing", "values": ["traffic_signals", "toucan", "pelican", "pegasus"]}, {"property": "osm.crossing:island", "values": ["yes"]}], "value": "signal_with_island"},
+            {"selectors": [{"property": "osm.crossing:signals", "values": ["yes"]}, {"property": "osm.crossing:island", "values": ["yes"]}], "value": "signal_with_island"},
+            {"selectors": [{"property": "osm.crossing", "values": ["traffic_signals", "toucan", "pelican", "pegasus"]}], "value": "signal"},
+            {"selectors": [{"property": "osm.crossing:signals", "values": ["yes"]}], "value": "signal"},
+            {"selectors": [{"property": "osm.crossing", "values": ["unmarked"]}], "value": "unmarked"},
+            {"selectors": [{"property": "osm.crossing:markings", "values": ["no"]}], "value": "unmarked"}
+          ]
+        },
+        {
           "property": "crossing_users",
           "cases": [
             {"selectors": [{"property": "osm.bicycle", "values": ["no", "dismount"]}], "value": "pedestrians_only"},
@@ -159,6 +170,7 @@
           "bike_access",
           "crossing_kind",
           "crossing_users",
+          "crossing_type",
           "osm.crossing:island",
           "osm.tactile_paving",
           "osm.traffic_signals:sound",

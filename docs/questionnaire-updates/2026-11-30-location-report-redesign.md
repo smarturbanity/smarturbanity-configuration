@@ -51,3 +51,12 @@ and showing where an intervention is needed and why. Both forms move from 6.0.0 
 - Translations other than Italian need a native review.
 
 The companion JSON lists every question with its version and hash.
+
+## Rome types and drawings
+
+The 13 drawings are in `forms/locationReports/assets/types/`: streets in section
+view, crossings from above. Rome's map proposes the crossing type only where the
+map data is enough: traffic lights, traffic lights with an island, no zebra
+crossing. Zebra crossings on a small street or an avenue, tram tracks, underpasses
+and all street types are chosen by the person until the street data (category,
+lanes, speed) is joined to the element.

@@ -14,7 +14,7 @@ answers by `show_if` and draws a picture on an answer button.
 Done: forms, translations, note, Rome settings; `verify_location_context.mjs`
 passes against the application candidate.
 
-Still open: the type drawings and the map attributes that propose the type; the
+Still open: the map proposes only three crossing types and no street type yet; the
 registration of the new questions in the shared pool; a native review of the six
 translated languages; the browser check `verify_response_choices.cjs` was adapted
 but not run; `verify_pilot_configuration.mjs` and `verify_questionnaire_languages.mjs`
