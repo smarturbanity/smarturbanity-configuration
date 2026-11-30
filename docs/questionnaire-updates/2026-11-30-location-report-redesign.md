@@ -1,0 +1,53 @@
+# Street and crossing reports: short citizen forms
+
+Decision (Lory, 2026-11-30): the street segment and the crossing report become short
+forms an average citizen answers in about a minute. They serve two goals at once:
+calibrating isochrones (who gets through, with what effort, why a route is chosen)
+and showing where an intervention is needed and why. Both forms move from 6.0.0 to
+7.0.0. Wording is under review and stays on its review branch until accepted.
+
+- **One report per way of getting around.** `report_mode` (one answer), then
+  `travel_companions` (stroller, children, walker or cane, white cane or guide dog,
+  bags or loads) and the frequency. They replace `assessment_perspective`,
+  `journey_context` and `trip_mobility_support`. The street form offers seven modes,
+  the crossing form the four that cross on the crossing.
+- **Street and crossing types.** `street_type` and `crossing_type` are proposed from
+  the map (`prefill_from`) and confirmed on a schematic drawing, one per type. The
+  lists and the drawings belong to the city; these are Rome's.
+- **Mode and type only filter the answers shown** (option `show_if`); nothing is
+  answered for the person. A filter on the type excludes values, so "I don't know"
+  keeps every answer.
+- **Getting through.** `can_pass` / `can_cross` (yes, with difficulty, no), then what
+  stops or slows the person. The technical block is gone: surface is "damaged
+  surface, hard going", width is "it is narrow", separators are
+  `separation_from_cars`.
+- **Choice.** `route_choice_reason`: by choice or no alternative.
+- **Safety is one pattern on every element:** `place_feeling` → `unsafe_when` →
+  `unsafe_reasons`, with concrete reasons about the place and about traffic. The
+  day/evening and traffic 1–5 scales are removed; no question is a numbered scale.
+- **Crossings add** `green_wait` (only with lights), `drivers_stop` (only without),
+  `vehicle_visibility` and `view_blockers`.
+- **Likes, dislikes, priority.** `place_likes` and `place_dislikes` on streets;
+  `fix_first` on both offers only what the person ticked before, plus "Nothing" and
+  "Other".
+- **Privacy.** Every question requires an answer and offers "Prefer not to say". The
+  health label is on the options that reveal it: wheelchair, walker or cane, white
+  cane or guide dog.
+- **Kept:** the frequency answers and stored values (`segment_use_frequency`,
+  `connection_use_frequency`, version 4.0.0: new wording, no numbered scale) and
+  `additional_comments` (now always asked).
+- **Rome:** the profile questions of the reports read `report_mode` and
+  `travel_companions`; cold or ice is hidden in "When?".
+
+## Open points
+
+- The new questions are not yet registered in the shared question pool.
+- Answers collected with 6.0.0 keep their old keys; map themes that read the old
+  1–5 answers need a mapping to the new ones.
+- The crossing form no longer asks about stairs, lifts or ramps as separate
+  connections; an underpass or footbridge is one crossing type.
+- "Do you pass here in another way too?" and the confirmation of earlier reports
+  ("still there / no longer there") are application features, not form questions.
+- Translations other than Italian need a native review.
+
+The companion JSON lists every question with its version and hash.
