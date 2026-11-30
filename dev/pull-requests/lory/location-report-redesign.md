@@ -27,9 +27,15 @@ choose, so the focused view no longer folds it under "More details".
 
 One travel questionnaire: `smarturbanity_your_travel` 3.0.0 replaces the fifteen mode
 questionnaires for citizens (they stay, coming soon). A frequency table per way of
-getting around, then one factor at a time with one row per way used; the frequency
-and factor tables show numbered answers with their legend (`answer_scale: likert`).
-Profile 4.0.0 drops `vehicles_used`. Checked in the preview up to the first factor
-question; the "rarely used" branch was not walked. `verify_survey_bundles.mjs`
+getting around, then one sensitivity table per way used (common indices, rows
+specific to the way; car and motorcycle keep the essential rows), a short table of
+favourable conditions and an optional question on the evening. The tables show
+numbered answers with their legend (`answer_scale: likert`) and "Don't know" as a
+separate button (`unscored`, needs the framework branch of the same name). The
+frequent trip also asks its duration and whether it feels shorter or longer.
+`docs/questionnaire-updates/2026-12-01-coherence-matrix.md` maps factor, index,
+questions and intervention. Profile 4.0.0 drops `vehicles_used`. Checked in the
+preview on the walking table, desktop and phone width; the other tables and the
+"rarely used" branch were not walked. `verify_survey_bundles.mjs`
 (271 !== 270) and the technical-file part of `verify_pilot_configuration.mjs` fail
 and were not addressed; `verify:pr` not run at Lory's request. No push.

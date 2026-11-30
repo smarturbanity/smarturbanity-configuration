@@ -108,6 +108,46 @@
             ]
           },
           {
+            "text": "At what times of day do you most often travel? (Select all that apply)",
+            "answer_key": "travel_times",
+            "question_type": "multiple_options",
+            "options": [
+              {
+                "text": "Before 7:00",
+                "value": "before_7"
+              },
+              {
+                "text": "7:00-10:00 (morning rush)",
+                "value": "7_10"
+              },
+              {
+                "text": "10:00-16:00 (daytime)",
+                "value": "10_16"
+              },
+              {
+                "text": "16:00-20:00 (afternoon and evening rush)",
+                "value": "16_20"
+              },
+              {
+                "text": "20:00-22:00 (evening)",
+                "value": "20_22"
+              },
+              {
+                "text": "After 22:00 (night)",
+                "value": "after_22"
+              },
+              {
+                "text": "Variable hours or shifts",
+                "value": "variable"
+              }
+            ],
+            "question_id": "travel_times",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "required": true,
+            "add_prefer_not_to_say": true
+          },
+          {
             "question_type": "matrix",
             "presentation": "scale",
             "text": "Why do you get around this way?",
@@ -518,67 +558,67 @@
       {
         "title": "What counts for you",
         "backgroundColor": "#f0f0f0",
-        "description": "<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>",
+        "description": "<p>For each way you get around: how much each condition weighs on your trip.</p>",
         "questions": [
           {
             "question_type": "matrix",
             "presentation": "scale",
-            "text": "Steps, missing kerb ramps and stairs: how much does it count for you?",
-            "answer_key": "factor_barriers",
-            "question_id": "factor_barriers",
+            "text": "When you walk, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_walk",
+            "question_id": "sensitivity_walk",
             "question_version": "1.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
               {
-                "key": "barriers_walk",
-                "label": "On foot",
+                "key": "sens_walk_traffic",
+                "label": "Walking close to moving vehicles"
+              },
+              {
+                "key": "sens_walk_crossing",
+                "label": "Crossing a busy street"
+              },
+              {
+                "key": "sens_walk_space",
+                "label": "Having little room to get through"
+              },
+              {
+                "key": "sens_walk_surface",
+                "label": "An uneven or damaged surface"
+              },
+              {
+                "key": "sens_walk_slope",
+                "label": "Going up a slope"
+              },
+              {
+                "key": "sens_walk_sidewalk_gap",
+                "label": "Finding the sidewalk interrupted"
+              },
+              {
+                "key": "sens_walk_isolated_day",
+                "label": "Passing through an isolated place by day"
+              },
+              {
+                "key": "sens_walk_isolated_evening",
+                "label": "Passing through an isolated place in the evening",
                 "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
+                  "travel_times": [
+                    "20_22",
+                    "after_22"
                   ]
                 }
               },
               {
-                "key": "barriers_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "key": "sens_walk_heat",
+                "label": "Intense heat along the way"
               },
               {
-                "key": "barriers_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "key": "sens_walk_noise",
+                "label": "Traffic noise"
               },
               {
-                "key": "barriers_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "barriers_transit",
-                "label": "By public transport",
-                "show_if": {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "key": "sens_walk_air",
+                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -586,6 +626,7 @@
                 "key": "weight",
                 "label": "How much?",
                 "type": "single_option",
+                "answer_scale": "likert",
                 "options": [
                   {
                     "value": "not_at_all",
@@ -596,739 +637,25 @@
                     "label": "A little"
                   },
                   {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Damaged surface and hard going: how much does it count for you?",
-            "answer_key": "factor_surface",
-            "question_id": "factor_surface",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "surface_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "surface_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "surface_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "surface_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "surface_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "surface_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "surface_motorcycle",
-                "label": "By motorcycle or moped",
-                "show_if": {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
                   },
                   {
                     "value": "a_lot",
                     "label": "A lot"
                   },
                   {
-                    "value": "change_route",
-                    "label": "It makes me change route"
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
                   }
-                ],
-                "answer_scale": "likert"
+                ]
               }
             ],
             "show_if": {
               "$any": [
                 {
                   "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Narrow space and obstacles: how much does it count for you?",
-            "answer_key": "factor_space",
-            "question_id": "factor_space",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "space_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "space_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "space_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "space_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "space_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "space_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Heavy or fast traffic: how much does it count for you?",
-            "answer_key": "factor_traffic",
-            "question_id": "factor_traffic",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "traffic_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_motorcycle",
-                "label": "By motorcycle or moped",
-                "show_if": {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "traffic_car_driver",
-                "label": "By car, driving",
-                "show_if": {
-                  "freq_car_driver": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_car_driver": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Difficult crossings: how much does it count for you?",
-            "answer_key": "factor_crossing",
-            "question_id": "factor_crossing",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "crossing_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "crossing_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "crossing_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "crossing_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "crossing_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "crossing_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Bikes and e-scooters passing close: how much does it count for you?",
-            "answer_key": "factor_bikes_scooters",
-            "question_id": "factor_bikes_scooters",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "bikes_scooters_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "bikes_scooters_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "bikes_scooters_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "bikes_scooters_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
                     "weekly",
                     "several_times_a_week"
                   ]
@@ -1351,782 +678,638 @@
           {
             "question_type": "matrix",
             "presentation": "scale",
-            "text": "Little light after dark: how much does it count for you?",
-            "answer_key": "factor_light",
-            "question_id": "factor_light",
+            "text": "When you move in a wheelchair, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_wheelchair",
+            "question_id": "sensitivity_wheelchair",
             "question_version": "1.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
               {
-                "key": "light_walk",
-                "label": "On foot",
+                "key": "sens_wheelchair_traffic",
+                "label": "Moving close to moving vehicles"
+              },
+              {
+                "key": "sens_wheelchair_crossing",
+                "label": "Crossing a busy street"
+              },
+              {
+                "key": "sens_wheelchair_space",
+                "label": "Having little room to get through"
+              },
+              {
+                "key": "sens_wheelchair_surface",
+                "label": "An uneven or damaged surface"
+              },
+              {
+                "key": "sens_wheelchair_slope",
+                "label": "Going up a slope"
+              },
+              {
+                "key": "sens_wheelchair_sidewalk_gap",
+                "label": "Finding the sidewalk interrupted"
+              },
+              {
+                "key": "sens_wheelchair_isolated_day",
+                "label": "Passing through an isolated place by day"
+              },
+              {
+                "key": "sens_wheelchair_isolated_evening",
+                "label": "Passing through an isolated place in the evening",
                 "show_if": {
+                  "travel_times": [
+                    "20_22",
+                    "after_22"
+                  ]
+                }
+              },
+              {
+                "key": "sens_wheelchair_heat",
+                "label": "Intense heat along the way"
+              },
+              {
+                "key": "sens_wheelchair_noise",
+                "label": "Traffic noise"
+              },
+              {
+                "key": "sens_wheelchair_air",
+                "label": "Polluted air"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "freq_wheelchair": [
+                "weekly",
+                "several_times_a_week"
+              ]
+            }
+          },
+          {
+            "question_type": "matrix",
+            "presentation": "scale",
+            "text": "When you cycle, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_bike",
+            "question_id": "sensitivity_bike",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "rows": [
+              {
+                "key": "sens_bike_traffic",
+                "label": "Cycling together with cars"
+              },
+              {
+                "key": "sens_bike_crossing",
+                "label": "Crossing a busy street"
+              },
+              {
+                "key": "sens_bike_space",
+                "label": "Having little room to get through"
+              },
+              {
+                "key": "sens_bike_surface",
+                "label": "An uneven or damaged surface"
+              },
+              {
+                "key": "sens_bike_slope",
+                "label": "Going up a slope"
+              },
+              {
+                "key": "sens_bike_cycle_gap",
+                "label": "Finding the cycle path interrupted"
+              },
+              {
+                "key": "sens_bike_isolated_day",
+                "label": "Passing through an isolated place by day"
+              },
+              {
+                "key": "sens_bike_isolated_evening",
+                "label": "Passing through an isolated place in the evening",
+                "show_if": {
+                  "travel_times": [
+                    "20_22",
+                    "after_22"
+                  ]
+                }
+              },
+              {
+                "key": "sens_bike_heat",
+                "label": "Intense heat along the way"
+              },
+              {
+                "key": "sens_bike_noise",
+                "label": "Traffic noise"
+              },
+              {
+                "key": "sens_bike_air",
+                "label": "Polluted air"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "freq_bike": [
+                "weekly",
+                "several_times_a_week"
+              ]
+            }
+          },
+          {
+            "question_type": "matrix",
+            "presentation": "scale",
+            "text": "When you ride an e-scooter, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_escooter",
+            "question_id": "sensitivity_escooter",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "rows": [
+              {
+                "key": "sens_escooter_traffic",
+                "label": "Riding together with cars"
+              },
+              {
+                "key": "sens_escooter_crossing",
+                "label": "Crossing a busy street"
+              },
+              {
+                "key": "sens_escooter_space",
+                "label": "Having little room to get through"
+              },
+              {
+                "key": "sens_escooter_surface",
+                "label": "An uneven or damaged surface"
+              },
+              {
+                "key": "sens_escooter_slope",
+                "label": "Going up a slope"
+              },
+              {
+                "key": "sens_escooter_cycle_gap",
+                "label": "Finding the cycle path interrupted"
+              },
+              {
+                "key": "sens_escooter_isolated_day",
+                "label": "Passing through an isolated place by day"
+              },
+              {
+                "key": "sens_escooter_isolated_evening",
+                "label": "Passing through an isolated place in the evening",
+                "show_if": {
+                  "travel_times": [
+                    "20_22",
+                    "after_22"
+                  ]
+                }
+              },
+              {
+                "key": "sens_escooter_heat",
+                "label": "Intense heat along the way"
+              },
+              {
+                "key": "sens_escooter_noise",
+                "label": "Traffic noise"
+              },
+              {
+                "key": "sens_escooter_air",
+                "label": "Polluted air"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "freq_escooter": [
+                "weekly",
+                "several_times_a_week"
+              ]
+            }
+          },
+          {
+            "question_type": "matrix",
+            "presentation": "scale",
+            "text": "When you use public transport, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_transit",
+            "question_id": "sensitivity_transit",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "rows": [
+              {
+                "key": "sens_transit_crowding",
+                "label": "Travelling on crowded vehicles"
+              },
+              {
+                "key": "sens_transit_transfer",
+                "label": "Changing vehicle with difficulty"
+              },
+              {
+                "key": "sens_transit_stop_day",
+                "label": "Waiting at an isolated stop by day"
+              },
+              {
+                "key": "sens_transit_stop_evening",
+                "label": "Waiting at an isolated stop in the evening",
+                "show_if": {
+                  "travel_times": [
+                    "20_22",
+                    "after_22"
+                  ]
+                }
+              },
+              {
+                "key": "sens_transit_heat_on_board",
+                "label": "Heat on board"
+              },
+              {
+                "key": "sens_transit_delays",
+                "label": "Unpredictable delays"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "freq_transit": [
+                "weekly",
+                "several_times_a_week"
+              ]
+            }
+          },
+          {
+            "question_type": "matrix",
+            "presentation": "scale",
+            "text": "When you drive a car, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_car",
+            "question_id": "sensitivity_car",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "rows": [
+              {
+                "key": "sens_car_congestion",
+                "label": "Heavy traffic and queues"
+              },
+              {
+                "key": "sens_car_uncertain_time",
+                "label": "Not knowing how long it will take"
+              },
+              {
+                "key": "sens_car_closed_streets",
+                "label": "Streets closed to vehicles and detours"
+              },
+              {
+                "key": "sens_car_parking",
+                "label": "Looking for parking"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "freq_car_driver": [
+                "weekly",
+                "several_times_a_week"
+              ]
+            }
+          },
+          {
+            "question_type": "matrix",
+            "presentation": "scale",
+            "text": "When you ride a motorcycle, how much do these conditions weigh on you?",
+            "answer_key": "sensitivity_motorcycle",
+            "question_id": "sensitivity_motorcycle",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "rows": [
+              {
+                "key": "sens_motorcycle_congestion",
+                "label": "Heavy traffic and queues"
+              },
+              {
+                "key": "sens_motorcycle_surface",
+                "label": "An uneven or damaged surface"
+              },
+              {
+                "key": "sens_motorcycle_closed_streets",
+                "label": "Streets closed to vehicles and detours"
+              },
+              {
+                "key": "sens_motorcycle_parking",
+                "label": "Looking for parking"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "freq_motorcycle": [
+                "weekly",
+                "several_times_a_week"
+              ]
+            }
+          },
+          {
+            "question_type": "matrix",
+            "presentation": "scale",
+            "text": "How much lighter do these make your trip?",
+            "answer_key": "sensitivity_benefits",
+            "question_id": "sensitivity_benefits",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "rows": [
+              {
+                "key": "sens_benefits_trees",
+                "label": "Trees and greenery along the way"
+              },
+              {
+                "key": "sens_benefits_beauty",
+                "label": "A beautiful, well-kept street"
+              },
+              {
+                "key": "sens_benefits_street_life",
+                "label": "Shops and people along the street"
+              }
+            ],
+            "columns": [
+              {
+                "key": "weight",
+                "label": "How much?",
+                "type": "single_option",
+                "answer_scale": "likert",
+                "options": [
+                  {
+                    "value": "not_at_all",
+                    "label": "Not at all"
+                  },
+                  {
+                    "value": "a_little",
+                    "label": "A little"
+                  },
+                  {
+                    "value": "quite_a_bit",
+                    "label": "Quite a bit"
+                  },
+                  {
+                    "value": "a_lot",
+                    "label": "A lot"
+                  },
+                  {
+                    "value": "dont_know",
+                    "label": "Don't know",
+                    "unscored": true
+                  }
+                ]
+              }
+            ],
+            "show_if": {
+              "$any": [
+                {
                   "freq_walk": [
                     "weekly",
                     "several_times_a_week"
                   ]
-                }
-              },
-              {
-                "key": "light_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "light_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
+                },
+                {
                   "freq_white_cane": [
                     "weekly",
                     "several_times_a_week"
                   ]
-                }
-              },
-              {
-                "key": "light_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
+                },
+                {
                   "freq_pushchair": [
                     "weekly",
                     "several_times_a_week"
                   ]
-                }
-              },
-              {
-                "key": "light_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
+                },
+                {
+                  "freq_wheelchair": [
+                    "weekly",
+                    "several_times_a_week"
+                  ]
+                },
+                {
                   "freq_bike": [
                     "weekly",
                     "several_times_a_week"
                   ]
-                }
-              },
-              {
-                "key": "light_escooter",
-                "label": "By e-scooter",
-                "show_if": {
+                },
+                {
                   "freq_escooter": [
                     "weekly",
                     "several_times_a_week"
                   ]
                 }
-              },
-              {
-                "key": "light_transit",
-                "label": "By public transport",
-                "show_if": {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
               ]
             }
           },
           {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Nobody around, or too many people: how much does it count for you?",
-            "answer_key": "factor_people",
-            "question_id": "factor_people",
+            "text": "In the evening, do you change anything to feel safer?",
+            "question_type": "multiple_options",
+            "answer_key": "evening_changes",
+            "question_id": "evening_changes",
             "question_version": "1.0.0",
             "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
+            "required": false,
+            "options": [
               {
-                "key": "people_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "text": "I take another route",
+                "value": "change_route"
               },
               {
-                "key": "people_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "text": "I go at another time",
+                "value": "change_time"
               },
               {
-                "key": "people_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "text": "I use another way of getting around",
+                "value": "change_mode"
               },
               {
-                "key": "people_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "text": "I go with someone",
+                "value": "go_accompanied"
               },
               {
-                "key": "people_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "text": "I give up going",
+                "value": "give_up"
               },
               {
-                "key": "people_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "people_transit",
-                "label": "By public transport",
-                "show_if": {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
+                "text": "I change nothing",
+                "value": "nothing"
               }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Trees and shade: how much does it count for you?",
-            "answer_key": "factor_green",
-            "question_id": "factor_green",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "green_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "green_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "green_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "green_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "green_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "green_transit",
-                "label": "By public transport",
-                "show_if": {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Noise and bad air: how much does it count for you?",
-            "answer_key": "factor_noise_air",
-            "question_id": "factor_noise_air",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "noise_air_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "noise_air_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "noise_air_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "noise_air_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "noise_air_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Cleanliness and beauty: how much does it count for you?",
-            "answer_key": "factor_clean_beauty",
-            "question_id": "factor_clean_beauty",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "clean_beauty_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "clean_beauty_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "clean_beauty_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "clean_beauty_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Shops, street life and benches: how much does it count for you?",
-            "answer_key": "factor_life",
-            "question_id": "factor_life",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "life_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "life_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "life_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "life_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "weight",
-                "label": "How much?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "not_at_all",
-                    "label": "Not at all"
-                  },
-                  {
-                    "value": "a_little",
-                    "label": "A little"
-                  },
-                  {
-                    "value": "a_lot",
-                    "label": "A lot"
-                  },
-                  {
-                    "value": "change_route",
-                    "label": "It makes me change route"
-                  }
-                ],
-                "answer_scale": "likert"
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
+            ]
           }
         ]
       },
@@ -3327,6 +2510,62 @@
             ]
           },
           {
+            "text": "About how long does it take?",
+            "question_type": "single_option",
+            "answer_key": "freq_trip_duration",
+            "question_id": "freq_trip_duration",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Less than 10 minutes",
+                "value": "lt_10min"
+              },
+              {
+                "text": "10 to 20 minutes",
+                "value": "10_20min"
+              },
+              {
+                "text": "20 to 40 minutes",
+                "value": "20_40min"
+              },
+              {
+                "text": "40 minutes to 1 hour",
+                "value": "40_60min"
+              },
+              {
+                "text": "More than 1 hour",
+                "value": "gt_60min"
+              }
+            ]
+          },
+          {
+            "text": "Does it feel shorter or longer than that?",
+            "question_type": "single_option",
+            "answer_key": "freq_trip_perceived",
+            "question_id": "freq_trip_perceived",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "It feels shorter",
+                "value": "shorter"
+              },
+              {
+                "text": "It feels about right",
+                "value": "about_right"
+              },
+              {
+                "text": "It feels longer",
+                "value": "longer"
+              }
+            ]
+          },
+          {
             "text": "Which travel mode do you most often use for your trips?",
             "answer_key": "usual_mode",
             "question_type": "single_option",
@@ -3467,46 +2706,6 @@
             "privacy_classification": "heightened_personal",
             "required": true,
             "add_prefer_not_to_say": true
-          },
-          {
-            "text": "At what times of day do you most often travel? (Select all that apply)",
-            "answer_key": "travel_times",
-            "question_type": "multiple_options",
-            "options": [
-              {
-                "text": "Before 7:00",
-                "value": "before_7"
-              },
-              {
-                "text": "7:00-10:00 (morning rush)",
-                "value": "7_10"
-              },
-              {
-                "text": "10:00-16:00 (daytime)",
-                "value": "10_16"
-              },
-              {
-                "text": "16:00-20:00 (afternoon and evening rush)",
-                "value": "16_20"
-              },
-              {
-                "text": "20:00-22:00 (evening)",
-                "value": "20_22"
-              },
-              {
-                "text": "After 22:00 (night)",
-                "value": "after_22"
-              },
-              {
-                "text": "Variable hours or shifts",
-                "value": "variable"
-              }
-            ],
-            "question_id": "travel_times",
-            "question_version": "2.1.0",
-            "privacy_classification": "heightened_personal",
-            "required": true,
-            "add_prefer_not_to_say": true
           }
         ]
       }
@@ -3597,12 +2796,10 @@
       "#Yes, but with difficulty": "Yes, but with difficulty",
       "#No": "No",
       "#What counts for you": "What counts for you",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>",
       "#How much?": "How much?",
       "#Not at all": "Not at all",
       "#A little": "A little",
       "#A lot": "A lot",
-      "#It makes me change route": "It makes me change route",
       "#The ways you use": "The ways you use",
       "#The ways you rarely use": "The ways you rarely use",
       "#About how far is it?": "About how far is it?",
@@ -3610,18 +2807,6 @@
       "#1 to 3 km": "1 to 3 km",
       "#3 to 10 km": "3 to 10 km",
       "#More than 10 km": "More than 10 km",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "Steps, missing kerb ramps and stairs: how much does it count for you?",
-      "#Damaged surface and hard going: how much does it count for you?": "Damaged surface and hard going: how much does it count for you?",
-      "#Narrow space and obstacles: how much does it count for you?": "Narrow space and obstacles: how much does it count for you?",
-      "#Heavy or fast traffic: how much does it count for you?": "Heavy or fast traffic: how much does it count for you?",
-      "#Difficult crossings: how much does it count for you?": "Difficult crossings: how much does it count for you?",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "Bikes and e-scooters passing close: how much does it count for you?",
-      "#Little light after dark: how much does it count for you?": "Little light after dark: how much does it count for you?",
-      "#Nobody around, or too many people: how much does it count for you?": "Nobody around, or too many people: how much does it count for you?",
-      "#Trees and shade: how much does it count for you?": "Trees and shade: how much does it count for you?",
-      "#Noise and bad air: how much does it count for you?": "Noise and bad air: how much does it count for you?",
-      "#Cleanliness and beauty: how much does it count for you?": "Cleanliness and beauty: how much does it count for you?",
-      "#Shops, street life and benches: how much does it count for you?": "Shops, street life and benches: how much does it count for you?",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "How far can you walk, or go in your wheelchair, without a long rest?",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "A long rest means stopping for more than about 5 minutes. A rough idea is enough.",
       "#Less than 500 metres (up to about 6 minutes)": "Less than 500 metres (up to about 6 minutes)",
@@ -3755,7 +2940,63 @@
       "#I feel unsafe riding in traffic": "I feel unsafe riding in traffic",
       "#Riding is uncomfortable (weather, effort, carrying things)": "Riding is uncomfortable (weather, effort, carrying things)",
       "#It costs too much (fuel, parking, insurance)": "It costs too much (fuel, parking, insurance)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>",
+      "#Quite a bit": "Quite a bit",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>For each way you get around: how much each condition weighs on your trip.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "When you walk, how much do these conditions weigh on you?",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "When you move in a wheelchair, how much do these conditions weigh on you?",
+      "#When you cycle, how much do these conditions weigh on you?": "When you cycle, how much do these conditions weigh on you?",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "When you ride an e-scooter, how much do these conditions weigh on you?",
+      "#When you use public transport, how much do these conditions weigh on you?": "When you use public transport, how much do these conditions weigh on you?",
+      "#When you drive a car, how much do these conditions weigh on you?": "When you drive a car, how much do these conditions weigh on you?",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "When you ride a motorcycle, how much do these conditions weigh on you?",
+      "#How much lighter do these make your trip?": "How much lighter do these make your trip?",
+      "#Walking close to moving vehicles": "Walking close to moving vehicles",
+      "#Moving close to moving vehicles": "Moving close to moving vehicles",
+      "#Cycling together with cars": "Cycling together with cars",
+      "#Riding together with cars": "Riding together with cars",
+      "#Crossing a busy street": "Crossing a busy street",
+      "#Having little room to get through": "Having little room to get through",
+      "#An uneven or damaged surface": "An uneven or damaged surface",
+      "#Going up a slope": "Going up a slope",
+      "#Finding the sidewalk interrupted": "Finding the sidewalk interrupted",
+      "#Finding the cycle path interrupted": "Finding the cycle path interrupted",
+      "#Passing through an isolated place by day": "Passing through an isolated place by day",
+      "#Passing through an isolated place in the evening": "Passing through an isolated place in the evening",
+      "#Intense heat along the way": "Intense heat along the way",
+      "#Traffic noise": "Traffic noise",
+      "#Polluted air": "Polluted air",
+      "#Travelling on crowded vehicles": "Travelling on crowded vehicles",
+      "#Changing vehicle with difficulty": "Changing vehicle with difficulty",
+      "#Waiting at an isolated stop by day": "Waiting at an isolated stop by day",
+      "#Waiting at an isolated stop in the evening": "Waiting at an isolated stop in the evening",
+      "#Heat on board": "Heat on board",
+      "#Unpredictable delays": "Unpredictable delays",
+      "#Heavy traffic and queues": "Heavy traffic and queues",
+      "#Not knowing how long it will take": "Not knowing how long it will take",
+      "#Streets closed to vehicles and detours": "Streets closed to vehicles and detours",
+      "#Looking for parking": "Looking for parking",
+      "#Trees and greenery along the way": "Trees and greenery along the way",
+      "#A beautiful, well-kept street": "A beautiful, well-kept street",
+      "#Shops and people along the street": "Shops and people along the street",
+      "#Don't know": "Don't know",
+      "#In the evening, do you change anything to feel safer?": "In the evening, do you change anything to feel safer?",
+      "#I take another route": "I take another route",
+      "#I go at another time": "I go at another time",
+      "#I use another way of getting around": "I use another way of getting around",
+      "#I go with someone": "I go with someone",
+      "#I give up going": "I give up going",
+      "#I change nothing": "I change nothing",
+      "#About how long does it take?": "About how long does it take?",
+      "#Less than 10 minutes": "Less than 10 minutes",
+      "#10 to 20 minutes": "10 to 20 minutes",
+      "#20 to 40 minutes": "20 to 40 minutes",
+      "#40 minutes to 1 hour": "40 minutes to 1 hour",
+      "#More than 1 hour": "More than 1 hour",
+      "#Does it feel shorter or longer than that?": "Does it feel shorter or longer than that?",
+      "#It feels shorter": "It feels shorter",
+      "#It feels about right": "It feels about right",
+      "#It feels longer": "It feels longer"
     },
     "it": {
       "#Thank you!": "Grazie!",
@@ -3841,12 +3082,10 @@
       "#Yes, but with difficulty": "Sì, ma con difficoltà",
       "#No": "No",
       "#What counts for you": "Cosa conta per te",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>Una cosa alla volta: quanto conta quando scegli che strada fare, per ogni modo in cui ti sposti.</p>",
       "#How much?": "Quanto?",
       "#Not at all": "Per niente",
       "#A little": "Un po'",
       "#A lot": "Molto",
-      "#It makes me change route": "Mi fa cambiare strada",
       "#The ways you use": "I modi che usi",
       "#The ways you rarely use": "I modi che usi poco",
       "#About how far is it?": "Più o meno quanto è lungo?",
@@ -3854,18 +3093,6 @@
       "#1 to 3 km": "Da 1 a 3 km",
       "#3 to 10 km": "Da 3 a 10 km",
       "#More than 10 km": "Più di 10 km",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "Gradini, scivoli mancanti e scale: quanto conta per te?",
-      "#Damaged surface and hard going: how much does it count for you?": "Fondo rovinato e fatica: quanto conta per te?",
-      "#Narrow space and obstacles: how much does it count for you?": "Poco spazio e ostacoli: quanto conta per te?",
-      "#Heavy or fast traffic: how much does it count for you?": "Traffico intenso o veloce: quanto conta per te?",
-      "#Difficult crossings: how much does it count for you?": "Attraversamenti difficili: quanto conta per te?",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "Bici e monopattini che passano vicino: quanto conta per te?",
-      "#Little light after dark: how much does it count for you?": "Poca luce di sera: quanto conta per te?",
-      "#Nobody around, or too many people: how much does it count for you?": "Nessuno in giro, o troppa gente: quanto conta per te?",
-      "#Trees and shade: how much does it count for you?": "Verde e ombra: quanto conta per te?",
-      "#Noise and bad air: how much does it count for you?": "Rumore e aria cattiva: quanto conta per te?",
-      "#Cleanliness and beauty: how much does it count for you?": "Pulizia e bellezza: quanto conta per te?",
-      "#Shops, street life and benches: how much does it count for you?": "Negozi, vita di strada e panchine: quanto conta per te?",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "Quanto riesci a camminare, o a muoverti in sedia a rotelle, senza fermarti per un lungo riposo?",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "Un riposo lungo significa fermarsi per più di 5 minuti circa. Basta un'idea approssimativa.",
       "#Less than 500 metres (up to about 6 minutes)": "Meno di 500 metri (fino a circa 6 minuti)",
@@ -3999,7 +3226,63 @@
       "#I feel unsafe riding in traffic": "Nel traffico non mi sento al sicuro",
       "#Riding is uncomfortable (weather, effort, carrying things)": "È scomodo (meteo, fatica, cose da portare)",
       "#It costs too much (fuel, parking, insurance)": "Costa troppo (carburante, parcheggio, assicurazione)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Come ti sposti, cosa conta per te lungo la strada e lo spostamento che fai più spesso.</p><p>La partecipazione è volontaria. Per proseguire, rispondi a ogni domanda visualizzata. Dove previsto, puoi scegliere “Preferisco non rispondere”. Le tue risposte non sono collegate al tuo nome e non vengono inviate a nessuna amministrazione pubblica.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Scopri di più su SmartUrbanity</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Come ti sposti, cosa conta per te lungo la strada e lo spostamento che fai più spesso.</p><p>La partecipazione è volontaria. Per proseguire, rispondi a ogni domanda visualizzata. Dove previsto, puoi scegliere “Preferisco non rispondere”. Le tue risposte non sono collegate al tuo nome e non vengono inviate a nessuna amministrazione pubblica.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Scopri di più su SmartUrbanity</a></p>",
+      "#Quite a bit": "Abbastanza",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>Per ogni modo in cui ti sposti: quanto ti pesa ogni condizione durante il tragitto.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "Quando cammini, quanto ti pesa incontrare queste condizioni?",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "Quando ti muovi in carrozzina, quanto ti pesa incontrare queste condizioni?",
+      "#When you cycle, how much do these conditions weigh on you?": "Quando vai in bici, quanto ti pesa incontrare queste condizioni?",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "Quando vai in monopattino, quanto ti pesa incontrare queste condizioni?",
+      "#When you use public transport, how much do these conditions weigh on you?": "Quando usi i mezzi pubblici, quanto ti pesa incontrare queste condizioni?",
+      "#When you drive a car, how much do these conditions weigh on you?": "Quando guidi l'auto, quanto ti pesa incontrare queste condizioni?",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "Quando vai in moto, quanto ti pesa incontrare queste condizioni?",
+      "#How much lighter do these make your trip?": "Quanto rendono più leggero il tuo tragitto queste cose?",
+      "#Walking close to moving vehicles": "Camminare vicino a veicoli in movimento",
+      "#Moving close to moving vehicles": "Muoverti vicino a veicoli in movimento",
+      "#Cycling together with cars": "Pedalare insieme alle auto",
+      "#Riding together with cars": "Viaggiare insieme alle auto",
+      "#Crossing a busy street": "Attraversare una strada trafficata",
+      "#Having little room to get through": "Avere poco spazio per passare",
+      "#An uneven or damaged surface": "Trovare il fondo irregolare o rovinato",
+      "#Going up a slope": "Affrontare una salita",
+      "#Finding the sidewalk interrupted": "Trovare il marciapiede interrotto",
+      "#Finding the cycle path interrupted": "Trovare la ciclabile interrotta",
+      "#Passing through an isolated place by day": "Passare in un luogo isolato di giorno",
+      "#Passing through an isolated place in the evening": "Passare in un luogo isolato di sera",
+      "#Intense heat along the way": "Il caldo intenso lungo il percorso",
+      "#Traffic noise": "Il rumore del traffico",
+      "#Polluted air": "L'aria inquinata",
+      "#Travelling on crowded vehicles": "Viaggiare su mezzi affollati",
+      "#Changing vehicle with difficulty": "Cambiare mezzo con difficoltà",
+      "#Waiting at an isolated stop by day": "Aspettare a una fermata isolata di giorno",
+      "#Waiting at an isolated stop in the evening": "Aspettare a una fermata isolata di sera",
+      "#Heat on board": "Il caldo a bordo",
+      "#Unpredictable delays": "Avere ritardi imprevedibili",
+      "#Heavy traffic and queues": "Trovare traffico e code",
+      "#Not knowing how long it will take": "Non sapere quanto ci metterai",
+      "#Streets closed to vehicles and detours": "Trovare strade chiuse ai veicoli e deviazioni",
+      "#Looking for parking": "Cercare parcheggio",
+      "#Trees and greenery along the way": "Alberi e verde lungo il percorso",
+      "#A beautiful, well-kept street": "Una strada bella e curata",
+      "#Shops and people along the street": "Negozi e gente lungo la strada",
+      "#Don't know": "Non so",
+      "#In the evening, do you change anything to feel safer?": "Di sera cambi qualcosa per sentirti più al sicuro?",
+      "#I take another route": "Cambio strada",
+      "#I go at another time": "Cambio orario",
+      "#I use another way of getting around": "Cambio modo di spostarmi",
+      "#I go with someone": "Mi faccio accompagnare",
+      "#I give up going": "Rinuncio a uscire",
+      "#I change nothing": "Non cambio niente",
+      "#About how long does it take?": "Quanto dura più o meno?",
+      "#Less than 10 minutes": "Meno di 10 minuti",
+      "#10 to 20 minutes": "Da 10 a 20 minuti",
+      "#20 to 40 minutes": "Da 20 a 40 minuti",
+      "#40 minutes to 1 hour": "Da 40 minuti a 1 ora",
+      "#More than 1 hour": "Più di 1 ora",
+      "#Does it feel shorter or longer than that?": "Ti sembra più corto o più lungo di così?",
+      "#It feels shorter": "Mi sembra più corto",
+      "#It feels about right": "Mi sembra giusto così",
+      "#It feels longer": "Mi sembra più lungo"
     },
     "fr": {
       "#Thank you!": "Merci !",
@@ -4085,12 +3368,10 @@
       "#Yes, but with difficulty": "Oui, mais difficilement",
       "#No": "Non",
       "#What counts for you": "Ce qui compte pour vous",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>Une chose à la fois : à quel point elle compte quand vous choisissez votre chemin, pour chaque façon de vous déplacer.</p>",
       "#How much?": "À quel point ?",
       "#Not at all": "Pas du tout",
       "#A little": "Un peu",
       "#A lot": "Beaucoup",
-      "#It makes me change route": "Cela me fait changer de chemin",
       "#The ways you use": "Les modes que vous utilisez",
       "#The ways you rarely use": "Les modes que vous utilisez peu",
       "#About how far is it?": "Quelle distance environ ?",
@@ -4098,18 +3379,6 @@
       "#1 to 3 km": "De 1 à 3 km",
       "#3 to 10 km": "De 3 à 10 km",
       "#More than 10 km": "Plus de 10 km",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "Marches, bateaux manquants et escaliers : à quel point cela compte-t-il pour vous ?",
-      "#Damaged surface and hard going: how much does it count for you?": "Revêtement abîmé et effort : à quel point cela compte-t-il pour vous ?",
-      "#Narrow space and obstacles: how much does it count for you?": "Peu d'espace et obstacles : à quel point cela compte-t-il pour vous ?",
-      "#Heavy or fast traffic: how much does it count for you?": "Circulation dense ou rapide : à quel point cela compte-t-il pour vous ?",
-      "#Difficult crossings: how much does it count for you?": "Traversées difficiles : à quel point cela compte-t-il pour vous ?",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "Vélos et trottinettes qui passent tout près : à quel point cela compte-t-il pour vous ?",
-      "#Little light after dark: how much does it count for you?": "Peu de lumière le soir : à quel point cela compte-t-il pour vous ?",
-      "#Nobody around, or too many people: how much does it count for you?": "Personne aux alentours, ou trop de monde : à quel point cela compte-t-il pour vous ?",
-      "#Trees and shade: how much does it count for you?": "Arbres et ombre : à quel point cela compte-t-il pour vous ?",
-      "#Noise and bad air: how much does it count for you?": "Bruit et mauvais air : à quel point cela compte-t-il pour vous ?",
-      "#Cleanliness and beauty: how much does it count for you?": "Propreté et beauté : à quel point cela compte-t-il pour vous ?",
-      "#Shops, street life and benches: how much does it count for you?": "Commerces, animation et bancs : à quel point cela compte-t-il pour vous ?",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "Jusqu'où pouvez-vous marcher, ou rouler en fauteuil roulant, sans faire une longue pause ?",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "Une longue pause, c'est s'arrêter plus de 5 minutes environ. Une idée approximative suffit.",
       "#Less than 500 metres (up to about 6 minutes)": "Moins de 500 mètres (jusqu'à environ 6 minutes)",
@@ -4243,7 +3512,63 @@
       "#I feel unsafe riding in traffic": "Je ne me sens pas en sécurité dans la circulation",
       "#Riding is uncomfortable (weather, effort, carrying things)": "C’est inconfortable (météo, effort, objets à transporter)",
       "#It costs too much (fuel, parking, insurance)": "Cela coûte trop cher (carburant, stationnement, assurance)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Votre façon de vous déplacer, ce qui compte pour vous en chemin et le trajet que vous faites le plus souvent.</p><p>La participation est volontaire. Pour continuer, répondez à chaque question affichée. Lorsque cette option est proposée, vous pouvez choisir « Je préfère ne pas répondre ». Vos réponses ne sont pas associées à votre nom et ne sont transmises à aucune administration.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">En savoir plus sur SmartUrbanity</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Votre façon de vous déplacer, ce qui compte pour vous en chemin et le trajet que vous faites le plus souvent.</p><p>La participation est volontaire. Pour continuer, répondez à chaque question affichée. Lorsque cette option est proposée, vous pouvez choisir « Je préfère ne pas répondre ». Vos réponses ne sont pas associées à votre nom et ne sont transmises à aucune administration.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">En savoir plus sur SmartUrbanity</a></p>",
+      "#Quite a bit": "Assez",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>Pour chaque façon de vous déplacer : à quel point chaque condition vous pèse pendant le trajet.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "Quand vous marchez, à quel point ces conditions vous pèsent-elles ?",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "Quand vous vous déplacez en fauteuil roulant, à quel point ces conditions vous pèsent-elles ?",
+      "#When you cycle, how much do these conditions weigh on you?": "Quand vous roulez à vélo, à quel point ces conditions vous pèsent-elles ?",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "Quand vous roulez en trottinette, à quel point ces conditions vous pèsent-elles ?",
+      "#When you use public transport, how much do these conditions weigh on you?": "Quand vous prenez les transports en commun, à quel point ces conditions vous pèsent-elles ?",
+      "#When you drive a car, how much do these conditions weigh on you?": "Quand vous conduisez une voiture, à quel point ces conditions vous pèsent-elles ?",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "Quand vous roulez à moto, à quel point ces conditions vous pèsent-elles ?",
+      "#How much lighter do these make your trip?": "À quel point ces éléments rendent-ils votre trajet plus léger ?",
+      "#Walking close to moving vehicles": "Marcher près de véhicules en mouvement",
+      "#Moving close to moving vehicles": "Vous déplacer près de véhicules en mouvement",
+      "#Cycling together with cars": "Rouler à vélo au milieu des voitures",
+      "#Riding together with cars": "Rouler au milieu des voitures",
+      "#Crossing a busy street": "Traverser une rue très fréquentée",
+      "#Having little room to get through": "Avoir peu de place pour passer",
+      "#An uneven or damaged surface": "Un sol irrégulier ou abîmé",
+      "#Going up a slope": "Monter une côte",
+      "#Finding the sidewalk interrupted": "Trouver le trottoir interrompu",
+      "#Finding the cycle path interrupted": "Trouver la piste cyclable interrompue",
+      "#Passing through an isolated place by day": "Passer dans un lieu isolé en journée",
+      "#Passing through an isolated place in the evening": "Passer dans un lieu isolé le soir",
+      "#Intense heat along the way": "La forte chaleur sur le trajet",
+      "#Traffic noise": "Le bruit de la circulation",
+      "#Polluted air": "L’air pollué",
+      "#Travelling on crowded vehicles": "Voyager dans des véhicules bondés",
+      "#Changing vehicle with difficulty": "Des correspondances difficiles",
+      "#Waiting at an isolated stop by day": "Attendre à un arrêt isolé en journée",
+      "#Waiting at an isolated stop in the evening": "Attendre à un arrêt isolé le soir",
+      "#Heat on board": "La chaleur à bord",
+      "#Unpredictable delays": "Des retards imprévisibles",
+      "#Heavy traffic and queues": "Les embouteillages et les files",
+      "#Not knowing how long it will take": "Ne pas savoir combien de temps cela prendra",
+      "#Streets closed to vehicles and detours": "Des rues fermées aux véhicules et des déviations",
+      "#Looking for parking": "Chercher une place de stationnement",
+      "#Trees and greenery along the way": "Des arbres et de la verdure sur le trajet",
+      "#A beautiful, well-kept street": "Une rue belle et bien entretenue",
+      "#Shops and people along the street": "Des commerces et du monde dans la rue",
+      "#Don't know": "Je ne sais pas",
+      "#In the evening, do you change anything to feel safer?": "Le soir, changez-vous quelque chose pour vous sentir plus en sécurité ?",
+      "#I take another route": "Je change d’itinéraire",
+      "#I go at another time": "Je change d’horaire",
+      "#I use another way of getting around": "Je change de mode de déplacement",
+      "#I go with someone": "Je me fais accompagner",
+      "#I give up going": "Je renonce à sortir",
+      "#I change nothing": "Je ne change rien",
+      "#About how long does it take?": "Combien de temps dure-t-il environ ?",
+      "#Less than 10 minutes": "Moins de 10 minutes",
+      "#10 to 20 minutes": "De 10 à 20 minutes",
+      "#20 to 40 minutes": "De 20 à 40 minutes",
+      "#40 minutes to 1 hour": "De 40 minutes à 1 heure",
+      "#More than 1 hour": "Plus d’1 heure",
+      "#Does it feel shorter or longer than that?": "Vous semble-t-il plus court ou plus long que cela ?",
+      "#It feels shorter": "Il me semble plus court",
+      "#It feels about right": "Il me semble juste",
+      "#It feels longer": "Il me semble plus long"
     },
     "de": {
       "#Thank you!": "Vielen Dank!",
@@ -4329,12 +3654,10 @@
       "#Yes, but with difficulty": "Ja, aber schwer",
       "#No": "Nein",
       "#What counts for you": "Was für Sie zählt",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>Eins nach dem anderen: wie sehr es zählt, wenn Sie Ihren Weg wählen, für jede Art, wie Sie unterwegs sind.</p>",
       "#How much?": "Wie sehr?",
       "#Not at all": "Gar nicht",
       "#A little": "Ein wenig",
       "#A lot": "Stark",
-      "#It makes me change route": "Ich ändere deshalb meinen Weg",
       "#The ways you use": "So sind Sie unterwegs",
       "#The ways you rarely use": "Was Sie selten nutzen",
       "#About how far is it?": "Wie weit ist er ungefähr?",
@@ -4342,18 +3665,6 @@
       "#1 to 3 km": "1 bis 3 km",
       "#3 to 10 km": "3 bis 10 km",
       "#More than 10 km": "Mehr als 10 km",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "Stufen, fehlende Bordsteinabsenkungen und Treppen: Wie sehr zählt das für Sie?",
-      "#Damaged surface and hard going: how much does it count for you?": "Beschädigter Belag und Anstrengung: Wie sehr zählt das für Sie?",
-      "#Narrow space and obstacles: how much does it count for you?": "Wenig Platz und Hindernisse: Wie sehr zählt das für Sie?",
-      "#Heavy or fast traffic: how much does it count for you?": "Dichter oder schneller Verkehr: Wie sehr zählt das für Sie?",
-      "#Difficult crossings: how much does it count for you?": "Schwierige Querungen: Wie sehr zählt das für Sie?",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "Fahrräder und E-Scooter, die dicht vorbeifahren: Wie sehr zählt das für Sie?",
-      "#Little light after dark: how much does it count for you?": "Wenig Licht bei Dunkelheit: Wie sehr zählt das für Sie?",
-      "#Nobody around, or too many people: how much does it count for you?": "Niemand in der Nähe oder zu viele Menschen: Wie sehr zählt das für Sie?",
-      "#Trees and shade: how much does it count for you?": "Bäume und Schatten: Wie sehr zählt das für Sie?",
-      "#Noise and bad air: how much does it count for you?": "Lärm und schlechte Luft: Wie sehr zählt das für Sie?",
-      "#Cleanliness and beauty: how much does it count for you?": "Sauberkeit und Schönheit: Wie sehr zählt das für Sie?",
-      "#Shops, street life and benches: how much does it count for you?": "Geschäfte, Leben auf der Straße und Bänke: Wie sehr zählt das für Sie?",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "Wie weit können Sie zu Fuß gehen oder mit dem Rollstuhl fahren, ohne lange Pause?",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "Eine lange Pause heißt: mehr als etwa 5 Minuten anhalten. Eine grobe Schätzung reicht.",
       "#Less than 500 metres (up to about 6 minutes)": "Weniger als 500 Meter (bis etwa 6 Minuten)",
@@ -4487,7 +3798,63 @@
       "#I feel unsafe riding in traffic": "Ich fühle mich im Verkehr unsicher",
       "#Riding is uncomfortable (weather, effort, carrying things)": "Das Fahren ist unbequem (Wetter, Anstrengung, Dinge transportieren)",
       "#It costs too much (fuel, parking, insurance)": "Es ist zu teuer (Kraftstoff, Parken, Versicherung)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Wie Sie unterwegs sind, was unterwegs für Sie zählt und der Weg, den Sie am häufigsten zurücklegen.</p><p>Die Teilnahme ist freiwillig. Um fortzufahren, beantworten Sie jede angezeigte Frage. Wo angeboten, können Sie „Keine Angabe“ wählen. Ihre Antworten werden nicht mit Ihrem Namen verknüpft und an keine Behörde weitergegeben.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Mehr über SmartUrbanity erfahren</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Wie Sie unterwegs sind, was unterwegs für Sie zählt und der Weg, den Sie am häufigsten zurücklegen.</p><p>Die Teilnahme ist freiwillig. Um fortzufahren, beantworten Sie jede angezeigte Frage. Wo angeboten, können Sie „Keine Angabe“ wählen. Ihre Antworten werden nicht mit Ihrem Namen verknüpft und an keine Behörde weitergegeben.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Mehr über SmartUrbanity erfahren</a></p>",
+      "#Quite a bit": "Ziemlich",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>Für jede Art, wie Sie unterwegs sind: wie sehr Sie jede Bedingung unterwegs belastet.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "Wenn Sie zu Fuß gehen: Wie sehr belasten Sie diese Bedingungen?",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "Wenn Sie im Rollstuhl unterwegs sind: Wie sehr belasten Sie diese Bedingungen?",
+      "#When you cycle, how much do these conditions weigh on you?": "Wenn Sie Rad fahren: Wie sehr belasten Sie diese Bedingungen?",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "Wenn Sie E-Scooter fahren: Wie sehr belasten Sie diese Bedingungen?",
+      "#When you use public transport, how much do these conditions weigh on you?": "Wenn Sie öffentliche Verkehrsmittel nutzen: Wie sehr belasten Sie diese Bedingungen?",
+      "#When you drive a car, how much do these conditions weigh on you?": "Wenn Sie Auto fahren: Wie sehr belasten Sie diese Bedingungen?",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "Wenn Sie Motorrad fahren: Wie sehr belasten Sie diese Bedingungen?",
+      "#How much lighter do these make your trip?": "Wie sehr machen diese Dinge Ihren Weg angenehmer?",
+      "#Walking close to moving vehicles": "Nah an fahrenden Fahrzeugen gehen",
+      "#Moving close to moving vehicles": "Nah an fahrenden Fahrzeugen unterwegs sein",
+      "#Cycling together with cars": "Zusammen mit Autos auf der Fahrbahn fahren",
+      "#Riding together with cars": "Zusammen mit Autos fahren",
+      "#Crossing a busy street": "Eine stark befahrene Straße überqueren",
+      "#Having little room to get through": "Wenig Platz zum Durchkommen haben",
+      "#An uneven or damaged surface": "Ein unebener oder beschädigter Belag",
+      "#Going up a slope": "Eine Steigung bewältigen",
+      "#Finding the sidewalk interrupted": "Ein unterbrochener Gehweg",
+      "#Finding the cycle path interrupted": "Ein unterbrochener Radweg",
+      "#Passing through an isolated place by day": "Tagsüber durch einen abgelegenen Ort kommen",
+      "#Passing through an isolated place in the evening": "Abends durch einen abgelegenen Ort kommen",
+      "#Intense heat along the way": "Große Hitze unterwegs",
+      "#Traffic noise": "Verkehrslärm",
+      "#Polluted air": "Verschmutzte Luft",
+      "#Travelling on crowded vehicles": "In überfüllten Fahrzeugen fahren",
+      "#Changing vehicle with difficulty": "Schwieriges Umsteigen",
+      "#Waiting at an isolated stop by day": "Tagsüber an einer abgelegenen Haltestelle warten",
+      "#Waiting at an isolated stop in the evening": "Abends an einer abgelegenen Haltestelle warten",
+      "#Heat on board": "Hitze im Fahrzeug",
+      "#Unpredictable delays": "Unvorhersehbare Verspätungen",
+      "#Heavy traffic and queues": "Dichter Verkehr und Staus",
+      "#Not knowing how long it will take": "Nicht wissen, wie lange es dauert",
+      "#Streets closed to vehicles and detours": "Für Fahrzeuge gesperrte Straßen und Umleitungen",
+      "#Looking for parking": "Parkplatz suchen",
+      "#Trees and greenery along the way": "Bäume und Grün am Weg",
+      "#A beautiful, well-kept street": "Eine schöne, gepflegte Straße",
+      "#Shops and people along the street": "Geschäfte und Menschen an der Straße",
+      "#Don't know": "Weiß nicht",
+      "#In the evening, do you change anything to feel safer?": "Ändern Sie abends etwas, um sich sicherer zu fühlen?",
+      "#I take another route": "Ich nehme einen anderen Weg",
+      "#I go at another time": "Ich gehe zu einer anderen Zeit",
+      "#I use another way of getting around": "Ich nutze ein anderes Verkehrsmittel",
+      "#I go with someone": "Ich gehe in Begleitung",
+      "#I give up going": "Ich verzichte darauf",
+      "#I change nothing": "Ich ändere nichts",
+      "#About how long does it take?": "Wie lange dauert er ungefähr?",
+      "#Less than 10 minutes": "Weniger als 10 Minuten",
+      "#10 to 20 minutes": "10 bis 20 Minuten",
+      "#20 to 40 minutes": "20 bis 40 Minuten",
+      "#40 minutes to 1 hour": "40 Minuten bis 1 Stunde",
+      "#More than 1 hour": "Mehr als 1 Stunde",
+      "#Does it feel shorter or longer than that?": "Kommt er Ihnen kürzer oder länger vor?",
+      "#It feels shorter": "Er kommt mir kürzer vor",
+      "#It feels about right": "Er kommt mir genauso lang vor",
+      "#It feels longer": "Er kommt mir länger vor"
     },
     "tr": {
       "#Thank you!": "Teşekkürler!",
@@ -4573,12 +3940,10 @@
       "#Yes, but with difficulty": "Evet, ama zorlukla",
       "#No": "Hayır",
       "#What counts for you": "Sizin için önemli olanlar",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>Her seferinde bir konu: yolunuzu seçerken ne kadar önemli olduğu, her yolculuk şekliniz için.</p>",
       "#How much?": "Ne kadar?",
       "#Not at all": "Hiç",
       "#A little": "Biraz",
       "#A lot": "Çok",
-      "#It makes me change route": "Yolumu değiştirtiyor",
       "#The ways you use": "Kullandığınız yollar",
       "#The ways you rarely use": "Az kullandığınız yollar",
       "#About how far is it?": "Yaklaşık ne kadar uzak?",
@@ -4586,18 +3951,6 @@
       "#1 to 3 km": "1-3 km",
       "#3 to 10 km": "3-10 km",
       "#More than 10 km": "10 km'den fazla",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "Basamaklar, eksik kaldırım rampaları ve merdivenler: sizin için ne kadar önemli?",
-      "#Damaged surface and hard going: how much does it count for you?": "Bozuk zemin ve yorgunluk: sizin için ne kadar önemli?",
-      "#Narrow space and obstacles: how much does it count for you?": "Dar alan ve engeller: sizin için ne kadar önemli?",
-      "#Heavy or fast traffic: how much does it count for you?": "Yoğun veya hızlı trafik: sizin için ne kadar önemli?",
-      "#Difficult crossings: how much does it count for you?": "Zor geçitler: sizin için ne kadar önemli?",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "Yakından geçen bisikletler ve scooterlar: sizin için ne kadar önemli?",
-      "#Little light after dark: how much does it count for you?": "Karanlıkta az ışık: sizin için ne kadar önemli?",
-      "#Nobody around, or too many people: how much does it count for you?": "Etrafta kimse yok veya çok kalabalık: sizin için ne kadar önemli?",
-      "#Trees and shade: how much does it count for you?": "Ağaçlar ve gölge: sizin için ne kadar önemli?",
-      "#Noise and bad air: how much does it count for you?": "Gürültü ve kötü hava: sizin için ne kadar önemli?",
-      "#Cleanliness and beauty: how much does it count for you?": "Temizlik ve güzellik: sizin için ne kadar önemli?",
-      "#Shops, street life and benches: how much does it count for you?": "Dükkânlar, sokak hayatı ve banklar: sizin için ne kadar önemli?",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "Uzun bir dinlenme olmadan ne kadar yürüyebilir veya tekerlekli sandalyenizle gidebilirsiniz?",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "Uzun dinlenme, yaklaşık 5 dakikadan uzun durmak demektir. Kabaca bir fikir yeterli.",
       "#Less than 500 metres (up to about 6 minutes)": "500 metreden az (yaklaşık 6 dakikaya kadar)",
@@ -4731,7 +4084,63 @@
       "#I feel unsafe riding in traffic": "Trafikte kendimi güvende hissetmiyorum",
       "#Riding is uncomfortable (weather, effort, carrying things)": "Sürmek rahatsız (hava, yorgunluk, eşya taşımak)",
       "#It costs too much (fuel, parking, insurance)": "Çok pahalı (yakıt, otopark, sigorta)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Nasıl yolculuk ettiğiniz, yolda sizin için önemli olanlar ve en sık yaptığınız yolculuk.</p><p>Katılım gönüllüdür. Devam etmek için gösterilen her soruyu yanıtlayın. Sunulduğu yerlerde “Belirtmek istemiyorum” seçeneğini seçebilirsiniz. Yanıtlarınız adınızla ilişkilendirilmez ve hiçbir kamu kurumuna gönderilmez.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">SmartUrbanity hakkında daha fazla bilgi edinin</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Nasıl yolculuk ettiğiniz, yolda sizin için önemli olanlar ve en sık yaptığınız yolculuk.</p><p>Katılım gönüllüdür. Devam etmek için gösterilen her soruyu yanıtlayın. Sunulduğu yerlerde “Belirtmek istemiyorum” seçeneğini seçebilirsiniz. Yanıtlarınız adınızla ilişkilendirilmez ve hiçbir kamu kurumuna gönderilmez.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">SmartUrbanity hakkında daha fazla bilgi edinin</a></p>",
+      "#Quite a bit": "Oldukça",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>Her ulaşım biçiminiz için: her koşul yolculukta sizi ne kadar zorluyor.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "Yürürken bu koşullar sizi ne kadar zorluyor?",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "Tekerlekli sandalyeyle hareket ederken bu koşullar sizi ne kadar zorluyor?",
+      "#When you cycle, how much do these conditions weigh on you?": "Bisiklet sürerken bu koşullar sizi ne kadar zorluyor?",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "Elektrikli scooter sürerken bu koşullar sizi ne kadar zorluyor?",
+      "#When you use public transport, how much do these conditions weigh on you?": "Toplu taşıma kullanırken bu koşullar sizi ne kadar zorluyor?",
+      "#When you drive a car, how much do these conditions weigh on you?": "Araba sürerken bu koşullar sizi ne kadar zorluyor?",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "Motosiklet sürerken bu koşullar sizi ne kadar zorluyor?",
+      "#How much lighter do these make your trip?": "Bunlar yolculuğunuzu ne kadar hafifletiyor?",
+      "#Walking close to moving vehicles": "Hareket eden araçların yakınında yürümek",
+      "#Moving close to moving vehicles": "Hareket eden araçların yakınında ilerlemek",
+      "#Cycling together with cars": "Arabalarla aynı yolda bisiklet sürmek",
+      "#Riding together with cars": "Arabalarla aynı yolda ilerlemek",
+      "#Crossing a busy street": "Yoğun trafikli bir caddeden karşıya geçmek",
+      "#Having little room to get through": "Geçmek için az yer olması",
+      "#An uneven or damaged surface": "Bozuk veya engebeli zemin",
+      "#Going up a slope": "Yokuş çıkmak",
+      "#Finding the sidewalk interrupted": "Kaldırımın kesintiye uğraması",
+      "#Finding the cycle path interrupted": "Bisiklet yolunun kesintiye uğraması",
+      "#Passing through an isolated place by day": "Gündüz ıssız bir yerden geçmek",
+      "#Passing through an isolated place in the evening": "Akşam ıssız bir yerden geçmek",
+      "#Intense heat along the way": "Yol boyunca aşırı sıcak",
+      "#Traffic noise": "Trafik gürültüsü",
+      "#Polluted air": "Kirli hava",
+      "#Travelling on crowded vehicles": "Kalabalık araçlarda yolculuk etmek",
+      "#Changing vehicle with difficulty": "Zor aktarma yapmak",
+      "#Waiting at an isolated stop by day": "Gündüz ıssız bir durakta beklemek",
+      "#Waiting at an isolated stop in the evening": "Akşam ıssız bir durakta beklemek",
+      "#Heat on board": "Araç içinde sıcak",
+      "#Unpredictable delays": "Öngörülemeyen gecikmeler",
+      "#Heavy traffic and queues": "Yoğun trafik ve kuyruklar",
+      "#Not knowing how long it will take": "Ne kadar süreceğini bilememek",
+      "#Streets closed to vehicles and detours": "Araçlara kapalı sokaklar ve sapmalar",
+      "#Looking for parking": "Park yeri aramak",
+      "#Trees and greenery along the way": "Yol boyunca ağaçlar ve yeşillik",
+      "#A beautiful, well-kept street": "Güzel ve bakımlı bir sokak",
+      "#Shops and people along the street": "Sokak boyunca dükkânlar ve insanlar",
+      "#Don't know": "Bilmiyorum",
+      "#In the evening, do you change anything to feel safer?": "Akşamları kendinizi daha güvende hissetmek için bir şeyi değiştiriyor musunuz?",
+      "#I take another route": "Başka bir yoldan giderim",
+      "#I go at another time": "Başka bir saatte giderim",
+      "#I use another way of getting around": "Başka bir ulaşım biçimi kullanırım",
+      "#I go with someone": "Biriyle birlikte giderim",
+      "#I give up going": "Gitmekten vazgeçerim",
+      "#I change nothing": "Hiçbir şeyi değiştirmem",
+      "#About how long does it take?": "Yaklaşık ne kadar sürüyor?",
+      "#Less than 10 minutes": "10 dakikadan az",
+      "#10 to 20 minutes": "10-20 dakika",
+      "#20 to 40 minutes": "20-40 dakika",
+      "#40 minutes to 1 hour": "40 dakika - 1 saat",
+      "#More than 1 hour": "1 saatten fazla",
+      "#Does it feel shorter or longer than that?": "Size bundan daha kısa mı, daha uzun mu geliyor?",
+      "#It feels shorter": "Daha kısa geliyor",
+      "#It feels about right": "Olduğu kadar geliyor",
+      "#It feels longer": "Daha uzun geliyor"
     },
     "fa": {
       "#Thank you!": "سپاسگزاریم!",
@@ -4817,12 +4226,10 @@
       "#Yes, but with difficulty": "بله، اما به‌سختی",
       "#No": "خیر",
       "#What counts for you": "آنچه برای شما مهم است",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>هر بار یک موضوع: هنگام انتخاب مسیر چقدر برایتان مهم است، برای هر روش رفت‌وآمد شما.</p>",
       "#How much?": "چقدر؟",
       "#Not at all": "اصلاً",
       "#A little": "کمی",
       "#A lot": "زیاد",
-      "#It makes me change route": "باعث می‌شود مسیرم را عوض کنم",
       "#The ways you use": "روش‌هایی که استفاده می‌کنید",
       "#The ways you rarely use": "روش‌هایی که کم استفاده می‌کنید",
       "#About how far is it?": "تقریباً چقدر راه است؟",
@@ -4830,18 +4237,6 @@
       "#1 to 3 km": "۱ تا ۳ کیلومتر",
       "#3 to 10 km": "۳ تا ۱۰ کیلومتر",
       "#More than 10 km": "بیش از ۱۰ کیلومتر",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "پله، نبودِ رمپ جدول و راه‌پله: چقدر برایتان مهم است؟",
-      "#Damaged surface and hard going: how much does it count for you?": "سطح خراب و خستگی: چقدر برایتان مهم است؟",
-      "#Narrow space and obstacles: how much does it count for you?": "فضای تنگ و موانع: چقدر برایتان مهم است؟",
-      "#Heavy or fast traffic: how much does it count for you?": "ترافیک سنگین یا سریع: چقدر برایتان مهم است؟",
-      "#Difficult crossings: how much does it count for you?": "گذرگاه‌های دشوار: چقدر برایتان مهم است؟",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "دوچرخه‌ها و اسکوترهایی که از نزدیک رد می‌شوند: چقدر برایتان مهم است؟",
-      "#Little light after dark: how much does it count for you?": "نور کم پس از تاریکی: چقدر برایتان مهم است؟",
-      "#Nobody around, or too many people: how much does it count for you?": "خلوت بودن یا شلوغی زیاد: چقدر برایتان مهم است؟",
-      "#Trees and shade: how much does it count for you?": "درخت و سایه: چقدر برایتان مهم است؟",
-      "#Noise and bad air: how much does it count for you?": "سروصدا و هوای بد: چقدر برایتان مهم است؟",
-      "#Cleanliness and beauty: how much does it count for you?": "پاکیزگی و زیبایی: چقدر برایتان مهم است؟",
-      "#Shops, street life and benches: how much does it count for you?": "مغازه‌ها، زندگی خیابانی و نیمکت‌ها: چقدر برایتان مهم است؟",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "چقدر راه را می‌توانید پیاده یا با ویلچر، بدون استراحت طولانی بروید؟",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "«استراحت طولانی» یعنی بیش از حدود ۵ دقیقه توقف. یک اندازه تقریبی کافی است.",
       "#Less than 500 metres (up to about 6 minutes)": "کمتر از ۵۰۰ متر (تا حدود ۶ دقیقه)",
@@ -4975,7 +4370,63 @@
       "#I feel unsafe riding in traffic": "در ترافیک احساس ناامنی می‌کنم",
       "#Riding is uncomfortable (weather, effort, carrying things)": "موتورسواری راحت نیست (آب‌وهوا، زحمت، حمل وسایل)",
       "#It costs too much (fuel, parking, insurance)": "هزینه‌اش زیاد است (سوخت، پارکینگ، بیمه)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>نحوه رفت‌وآمد شما، آنچه در مسیر برایتان مهم است و سفری که بیشتر انجام می‌دهید.</p><p>شرکت داوطلبانه است. برای ادامه، به هر پرسش نمایش‌داده‌شده پاسخ دهید. هر جا این گزینه وجود دارد، می‌توانید «ترجیح می‌دهم پاسخ ندهم» را انتخاب کنید. پاسخ‌های شما به نام شما مرتبط نمی‌شوند و به هیچ نهاد دولتی فرستاده نمی‌شوند.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">درباره SmartUrbanity بیشتر بدانید</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>نحوه رفت‌وآمد شما، آنچه در مسیر برایتان مهم است و سفری که بیشتر انجام می‌دهید.</p><p>شرکت داوطلبانه است. برای ادامه، به هر پرسش نمایش‌داده‌شده پاسخ دهید. هر جا این گزینه وجود دارد، می‌توانید «ترجیح می‌دهم پاسخ ندهم» را انتخاب کنید. پاسخ‌های شما به نام شما مرتبط نمی‌شوند و به هیچ نهاد دولتی فرستاده نمی‌شوند.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">درباره SmartUrbanity بیشتر بدانید</a></p>",
+      "#Quite a bit": "نسبتاً زیاد",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>برای هر شیوهٔ جابه‌جایی شما: هر وضعیت در مسیر چقدر برایتان سخت است.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "هنگام پیاده‌روی، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "هنگام حرکت با ویلچر، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#When you cycle, how much do these conditions weigh on you?": "هنگام دوچرخه‌سواری، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "هنگام استفاده از اسکوتر برقی، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#When you use public transport, how much do these conditions weigh on you?": "هنگام استفاده از حمل‌ونقل عمومی، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#When you drive a car, how much do these conditions weigh on you?": "هنگام رانندگی با خودرو، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "هنگام موتورسواری، این وضعیت‌ها چقدر برایتان سخت است؟",
+      "#How much lighter do these make your trip?": "این موارد چقدر مسیر شما را آسان‌تر و خوشایندتر می‌کند؟",
+      "#Walking close to moving vehicles": "راه رفتن نزدیک وسایل نقلیهٔ در حال حرکت",
+      "#Moving close to moving vehicles": "حرکت نزدیک وسایل نقلیهٔ در حال حرکت",
+      "#Cycling together with cars": "دوچرخه‌سواری در کنار خودروها",
+      "#Riding together with cars": "حرکت در کنار خودروها",
+      "#Crossing a busy street": "عبور از خیابان پرترافیک",
+      "#Having little room to get through": "کم بودن فضا برای عبور",
+      "#An uneven or damaged surface": "سطح ناهموار یا خراب",
+      "#Going up a slope": "بالا رفتن از سربالایی",
+      "#Finding the sidewalk interrupted": "قطع شدن پیاده‌رو",
+      "#Finding the cycle path interrupted": "قطع شدن مسیر دوچرخه",
+      "#Passing through an isolated place by day": "عبور از جای خلوت در روز",
+      "#Passing through an isolated place in the evening": "عبور از جای خلوت در شب",
+      "#Intense heat along the way": "گرمای شدید در مسیر",
+      "#Traffic noise": "سروصدای ترافیک",
+      "#Polluted air": "هوای آلوده",
+      "#Travelling on crowded vehicles": "سفر با وسایل نقلیهٔ شلوغ",
+      "#Changing vehicle with difficulty": "تعویض دشوار وسیلهٔ نقلیه",
+      "#Waiting at an isolated stop by day": "انتظار در ایستگاه خلوت در روز",
+      "#Waiting at an isolated stop in the evening": "انتظار در ایستگاه خلوت در شب",
+      "#Heat on board": "گرمای داخل وسیله",
+      "#Unpredictable delays": "تأخیرهای غیرقابل‌پیش‌بینی",
+      "#Heavy traffic and queues": "ترافیک سنگین و صف",
+      "#Not knowing how long it will take": "ندانستن اینکه چقدر طول می‌کشد",
+      "#Streets closed to vehicles and detours": "خیابان‌های بسته به روی وسایل نقلیه و مسیرهای انحرافی",
+      "#Looking for parking": "جست‌وجوی جای پارک",
+      "#Trees and greenery along the way": "درخت و فضای سبز در مسیر",
+      "#A beautiful, well-kept street": "خیابانی زیبا و مرتب",
+      "#Shops and people along the street": "مغازه‌ها و مردم در خیابان",
+      "#Don't know": "نمی‌دانم",
+      "#In the evening, do you change anything to feel safer?": "آیا شب‌ها برای احساس امنیت بیشتر چیزی را تغییر می‌دهید؟",
+      "#I take another route": "مسیر دیگری می‌روم",
+      "#I go at another time": "زمان دیگری می‌روم",
+      "#I use another way of getting around": "از شیوهٔ دیگری برای جابه‌جایی استفاده می‌کنم",
+      "#I go with someone": "با کسی همراه می‌شوم",
+      "#I give up going": "از رفتن صرف‌نظر می‌کنم",
+      "#I change nothing": "چیزی را تغییر نمی‌دهم",
+      "#About how long does it take?": "تقریباً چقدر طول می‌کشد؟",
+      "#Less than 10 minutes": "کمتر از ۱۰ دقیقه",
+      "#10 to 20 minutes": "۱۰ تا ۲۰ دقیقه",
+      "#20 to 40 minutes": "۲۰ تا ۴۰ دقیقه",
+      "#40 minutes to 1 hour": "۴۰ دقیقه تا ۱ ساعت",
+      "#More than 1 hour": "بیش از ۱ ساعت",
+      "#Does it feel shorter or longer than that?": "به نظرتان کوتاه‌تر از این است یا طولانی‌تر؟",
+      "#It feels shorter": "کوتاه‌تر به نظر می‌رسد",
+      "#It feels about right": "همین‌قدر به نظر می‌رسد",
+      "#It feels longer": "طولانی‌تر به نظر می‌رسد"
     },
     "hu": {
       "#Thank you!": "Köszönjük!",
@@ -5061,12 +4512,10 @@
       "#Yes, but with difficulty": "Igen, de nehezen",
       "#No": "Nem",
       "#What counts for you": "Mi számít Önnek",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>Egyszerre egy dolog: mennyire számít, amikor útvonalat választ, minden közlekedési módjánál.</p>",
       "#How much?": "Mennyire?",
       "#Not at all": "Egyáltalán nem",
       "#A little": "Kissé",
       "#A lot": "Nagyon",
-      "#It makes me change route": "Emiatt más útvonalat választok",
       "#The ways you use": "Amivel közlekedik",
       "#The ways you rarely use": "Amit ritkán használ",
       "#About how far is it?": "Körülbelül milyen messze van?",
@@ -5074,18 +4523,6 @@
       "#1 to 3 km": "1–3 km",
       "#3 to 10 km": "3–10 km",
       "#More than 10 km": "10 km-nél több",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "Lépcsőfokok, hiányzó szegélyrámpák és lépcsők: mennyire számít Önnek?",
-      "#Damaged surface and hard going: how much does it count for you?": "Rossz burkolat és fáradság: mennyire számít Önnek?",
-      "#Narrow space and obstacles: how much does it count for you?": "Szűk hely és akadályok: mennyire számít Önnek?",
-      "#Heavy or fast traffic: how much does it count for you?": "Sűrű vagy gyors forgalom: mennyire számít Önnek?",
-      "#Difficult crossings: how much does it count for you?": "Nehéz átkelések: mennyire számít Önnek?",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "Közel elhaladó kerékpárok és rollerek: mennyire számít Önnek?",
-      "#Little light after dark: how much does it count for you?": "Kevés fény sötétedés után: mennyire számít Önnek?",
-      "#Nobody around, or too many people: how much does it count for you?": "Senki a közelben, vagy túl sok ember: mennyire számít Önnek?",
-      "#Trees and shade: how much does it count for you?": "Fák és árnyék: mennyire számít Önnek?",
-      "#Noise and bad air: how much does it count for you?": "Zaj és rossz levegő: mennyire számít Önnek?",
-      "#Cleanliness and beauty: how much does it count for you?": "Tisztaság és szépség: mennyire számít Önnek?",
-      "#Shops, street life and benches: how much does it count for you?": "Üzletek, utcai élet és padok: mennyire számít Önnek?",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "Milyen messzire tud eljutni gyalog vagy kerekesszékkel hosszú pihenő nélkül?",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "A hosszú pihenő kb. 5 percnél hosszabb megállást jelent. Elég egy hozzávetőleges válasz.",
       "#Less than 500 metres (up to about 6 minutes)": "Kevesebb mint 500 méter (kb. 6 percig)",
@@ -5219,7 +4656,63 @@
       "#I feel unsafe riding in traffic": "A forgalomban nem érzem magam biztonságban",
       "#Riding is uncomfortable (weather, effort, carrying things)": "A rollerezés kényelmetlen (időjárás, megerőltetés, csomagok szállítása)",
       "#It costs too much (fuel, parking, insurance)": "Túl drága (üzemanyag, parkolás, biztosítás)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Hogyan közlekedik, mi számít Önnek útközben, és melyik utat teszi meg a leggyakrabban.</p><p>A részvétel önkéntes. A folytatáshoz válaszoljon minden megjelenő kérdésre. Ahol elérhető, választhatja az „Inkább nem válaszolok” lehetőséget. Válaszai nem kapcsolódnak a nevéhez, és semmilyen hatósághoz nem kerülnek.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">További információ a SmartUrbanity projektről</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Hogyan közlekedik, mi számít Önnek útközben, és melyik utat teszi meg a leggyakrabban.</p><p>A részvétel önkéntes. A folytatáshoz válaszoljon minden megjelenő kérdésre. Ahol elérhető, választhatja az „Inkább nem válaszolok” lehetőséget. Válaszai nem kapcsolódnak a nevéhez, és semmilyen hatósághoz nem kerülnek.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">További információ a SmartUrbanity projektről</a></p>",
+      "#Quite a bit": "Eléggé",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>Minden közlekedési módjára: mennyire terheli meg az egyes körülmények az útját.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "Gyalogláskor mennyire terhelik meg ezek a körülmények?",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "Kerekesszékkel közlekedve mennyire terhelik meg ezek a körülmények?",
+      "#When you cycle, how much do these conditions weigh on you?": "Kerékpározáskor mennyire terhelik meg ezek a körülmények?",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "E-rollerezéskor mennyire terhelik meg ezek a körülmények?",
+      "#When you use public transport, how much do these conditions weigh on you?": "Tömegközlekedéskor mennyire terhelik meg ezek a körülmények?",
+      "#When you drive a car, how much do these conditions weigh on you?": "Autóvezetéskor mennyire terhelik meg ezek a körülmények?",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "Motorozáskor mennyire terhelik meg ezek a körülmények?",
+      "#How much lighter do these make your trip?": "Mennyire teszik könnyebbé az útját ezek a dolgok?",
+      "#Walking close to moving vehicles": "Mozgó járművek közelében gyalogolni",
+      "#Moving close to moving vehicles": "Mozgó járművek közelében haladni",
+      "#Cycling together with cars": "Autók között kerékpározni",
+      "#Riding together with cars": "Autók között haladni",
+      "#Crossing a busy street": "Forgalmas úton átkelni",
+      "#Having little room to get through": "Kevés hely az áthaladáshoz",
+      "#An uneven or damaged surface": "Egyenetlen vagy sérült burkolat",
+      "#Going up a slope": "Emelkedőn felmenni",
+      "#Finding the sidewalk interrupted": "Megszakadó járda",
+      "#Finding the cycle path interrupted": "Megszakadó kerékpárút",
+      "#Passing through an isolated place by day": "Nappal elhagyatott helyen áthaladni",
+      "#Passing through an isolated place in the evening": "Este elhagyatott helyen áthaladni",
+      "#Intense heat along the way": "Nagy hőség útközben",
+      "#Traffic noise": "Közlekedési zaj",
+      "#Polluted air": "Szennyezett levegő",
+      "#Travelling on crowded vehicles": "Zsúfolt járműveken utazni",
+      "#Changing vehicle with difficulty": "Nehézkes átszállás",
+      "#Waiting at an isolated stop by day": "Nappal elhagyatott megállóban várni",
+      "#Waiting at an isolated stop in the evening": "Este elhagyatott megállóban várni",
+      "#Heat on board": "Hőség a járművön",
+      "#Unpredictable delays": "Kiszámíthatatlan késések",
+      "#Heavy traffic and queues": "Nagy forgalom és torlódás",
+      "#Not knowing how long it will take": "Nem tudni, mennyi ideig tart",
+      "#Streets closed to vehicles and detours": "Járművek elől lezárt utcák és terelések",
+      "#Looking for parking": "Parkolóhelyet keresni",
+      "#Trees and greenery along the way": "Fák és zöld az út mentén",
+      "#A beautiful, well-kept street": "Szép, gondozott utca",
+      "#Shops and people along the street": "Üzletek és emberek az utcán",
+      "#Don't know": "Nem tudom",
+      "#In the evening, do you change anything to feel safer?": "Este változtat valamin, hogy nagyobb biztonságban érezze magát?",
+      "#I take another route": "Más útvonalon megyek",
+      "#I go at another time": "Más időpontban megyek",
+      "#I use another way of getting around": "Más közlekedési módot választok",
+      "#I go with someone": "Valakivel együtt megyek",
+      "#I give up going": "Inkább nem megyek",
+      "#I change nothing": "Semmin nem változtatok",
+      "#About how long does it take?": "Körülbelül mennyi ideig tart?",
+      "#Less than 10 minutes": "Kevesebb mint 10 perc",
+      "#10 to 20 minutes": "10–20 perc",
+      "#20 to 40 minutes": "20–40 perc",
+      "#40 minutes to 1 hour": "40 perc – 1 óra",
+      "#More than 1 hour": "Több mint 1 óra",
+      "#Does it feel shorter or longer than that?": "Ennél rövidebbnek vagy hosszabbnak érzi?",
+      "#It feels shorter": "Rövidebbnek érzem",
+      "#It feels about right": "Éppen ennyinek érzem",
+      "#It feels longer": "Hosszabbnak érzem"
     },
     "ar": {
       "#Thank you!": "شكرًا لك!",
@@ -5305,12 +4798,10 @@
       "#Yes, but with difficulty": "نعم، لكن بصعوبة",
       "#No": "لا",
       "#What counts for you": "ما يهمك",
-      "#<p>One thing at a time: how much it counts when you choose which way to go, for each way you get around.</p>": "<p>أمر واحد في كل مرة: كم يهمك عند اختيار طريقك، لكل طريقة تتنقل بها.</p>",
       "#How much?": "كم؟",
       "#Not at all": "على الإطلاق",
       "#A little": "قليلًا",
       "#A lot": "كثيرًا",
-      "#It makes me change route": "تجعلني أغيّر طريقي",
       "#The ways you use": "الطرق التي تستخدمها",
       "#The ways you rarely use": "الطرق التي تستخدمها قليلًا",
       "#About how far is it?": "كم تبلغ المسافة تقريبًا؟",
@@ -5318,18 +4809,6 @@
       "#1 to 3 km": "من 1 إلى 3 كم",
       "#3 to 10 km": "من 3 إلى 10 كم",
       "#More than 10 km": "أكثر من 10 كم",
-      "#Steps, missing kerb ramps and stairs: how much does it count for you?": "الدرجات وغياب منحدرات الرصيف والسلالم: كم يهمك ذلك؟",
-      "#Damaged surface and hard going: how much does it count for you?": "سطح متضرر وجهد: كم يهمك ذلك؟",
-      "#Narrow space and obstacles: how much does it count for you?": "مساحة ضيقة وعوائق: كم يهمك ذلك؟",
-      "#Heavy or fast traffic: how much does it count for you?": "حركة مرور كثيفة أو سريعة: كم يهمك ذلك؟",
-      "#Difficult crossings: how much does it count for you?": "معابر صعبة: كم يهمك ذلك؟",
-      "#Bikes and e-scooters passing close: how much does it count for you?": "دراجات وسكوترات تمر قريبًا: كم يهمك ذلك؟",
-      "#Little light after dark: how much does it count for you?": "إضاءة قليلة بعد حلول الظلام: كم يهمك ذلك؟",
-      "#Nobody around, or too many people: how much does it count for you?": "لا أحد حولك، أو ازدحام شديد: كم يهمك ذلك؟",
-      "#Trees and shade: how much does it count for you?": "أشجار وظل: كم يهمك ذلك؟",
-      "#Noise and bad air: how much does it count for you?": "ضجيج وهواء سيئ: كم يهمك ذلك؟",
-      "#Cleanliness and beauty: how much does it count for you?": "النظافة والجمال: كم يهمك ذلك؟",
-      "#Shops, street life and benches: how much does it count for you?": "متاجر وحياة الشارع ومقاعد: كم يهمك ذلك؟",
       "#How far can you walk, or go in your wheelchair, without a long rest?": "ما المسافة التي يمكنك قطعها مشيًا أو بكرسي متحرك دون راحة طويلة؟",
       "#A long rest means stopping for more than about 5 minutes. A rough idea is enough.": "الراحة الطويلة تعني التوقف أكثر من 5 دقائق تقريبًا. يكفي تقدير تقريبي.",
       "#Less than 500 metres (up to about 6 minutes)": "أقل من 500 متر (حتى 6 دقائق تقريبًا)",
@@ -5463,7 +4942,63 @@
       "#I feel unsafe riding in traffic": "أشعر بعدم الأمان عند القيادة وسط حركة المرور",
       "#Riding is uncomfortable (weather, effort, carrying things)": "القيادة غير مريحة (الطقس، الجهد، حمل الأغراض)",
       "#It costs too much (fuel, parking, insurance)": "تكلفتها مرتفعة جدًا (الوقود، الركن، التأمين)",
-      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>كيف تتنقل، وما يهمك في الطريق، والرحلة التي تقوم بها أكثر من غيرها.</p><p>المشاركة طوعية. للمتابعة، أجب عن كل سؤال ظاهر. حيثما يتوفر الخيار، يمكنك اختيار «أفضّل عدم الإجابة». لا ترتبط إجاباتك باسمك ولا تُرسل إلى أي جهة حكومية.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">مزيد من المعلومات عن SmartUrbanity</a></p>"
+      "#<p>How you get around, what counts for you on the way and the trip you make most often.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>كيف تتنقل، وما يهمك في الطريق، والرحلة التي تقوم بها أكثر من غيرها.</p><p>المشاركة طوعية. للمتابعة، أجب عن كل سؤال ظاهر. حيثما يتوفر الخيار، يمكنك اختيار «أفضّل عدم الإجابة». لا ترتبط إجاباتك باسمك ولا تُرسل إلى أي جهة حكومية.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">مزيد من المعلومات عن SmartUrbanity</a></p>",
+      "#Quite a bit": "إلى حد ما",
+      "#<p>For each way you get around: how much each condition weighs on your trip.</p>": "<p>لكل طريقة تتنقل بها: إلى أي حد يثقل عليك كل ظرف أثناء الرحلة.</p>",
+      "#When you walk, how much do these conditions weigh on you?": "عندما تمشي، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#When you move in a wheelchair, how much do these conditions weigh on you?": "عندما تتنقل بالكرسي المتحرك، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#When you cycle, how much do these conditions weigh on you?": "عندما تركب الدراجة، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#When you ride an e-scooter, how much do these conditions weigh on you?": "عندما تركب السكوتر الكهربائي، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#When you use public transport, how much do these conditions weigh on you?": "عندما تستخدم النقل العام، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#When you drive a car, how much do these conditions weigh on you?": "عندما تقود السيارة، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#When you ride a motorcycle, how much do these conditions weigh on you?": "عندما تركب الدراجة النارية، إلى أي حد تثقل عليك هذه الظروف؟",
+      "#How much lighter do these make your trip?": "إلى أي حد تجعل هذه الأشياء رحلتك أخف؟",
+      "#Walking close to moving vehicles": "المشي قرب مركبات متحركة",
+      "#Moving close to moving vehicles": "التنقل قرب مركبات متحركة",
+      "#Cycling together with cars": "ركوب الدراجة بين السيارات",
+      "#Riding together with cars": "السير بين السيارات",
+      "#Crossing a busy street": "عبور شارع مزدحم بالسيارات",
+      "#Having little room to get through": "ضيق المساحة للمرور",
+      "#An uneven or damaged surface": "أرضية غير مستوية أو متضررة",
+      "#Going up a slope": "صعود منحدر",
+      "#Finding the sidewalk interrupted": "انقطاع الرصيف",
+      "#Finding the cycle path interrupted": "انقطاع مسار الدراجات",
+      "#Passing through an isolated place by day": "المرور بمكان منعزل نهارًا",
+      "#Passing through an isolated place in the evening": "المرور بمكان منعزل مساءً",
+      "#Intense heat along the way": "الحر الشديد على الطريق",
+      "#Traffic noise": "ضجيج المرور",
+      "#Polluted air": "الهواء الملوث",
+      "#Travelling on crowded vehicles": "السفر في مركبات مزدحمة",
+      "#Changing vehicle with difficulty": "صعوبة تبديل وسيلة النقل",
+      "#Waiting at an isolated stop by day": "الانتظار في موقف منعزل نهارًا",
+      "#Waiting at an isolated stop in the evening": "الانتظار في موقف منعزل مساءً",
+      "#Heat on board": "الحر داخل المركبة",
+      "#Unpredictable delays": "تأخيرات غير متوقعة",
+      "#Heavy traffic and queues": "الازدحام والطوابير",
+      "#Not knowing how long it will take": "عدم معرفة كم ستستغرق",
+      "#Streets closed to vehicles and detours": "شوارع مغلقة أمام المركبات وتحويلات",
+      "#Looking for parking": "البحث عن موقف",
+      "#Trees and greenery along the way": "أشجار وخضرة على الطريق",
+      "#A beautiful, well-kept street": "شارع جميل ومعتنى به",
+      "#Shops and people along the street": "متاجر وناس على طول الشارع",
+      "#Don't know": "لا أعرف",
+      "#In the evening, do you change anything to feel safer?": "هل تغيّر شيئًا في المساء لتشعر بأمان أكثر؟",
+      "#I take another route": "أسلك طريقًا آخر",
+      "#I go at another time": "أذهب في وقت آخر",
+      "#I use another way of getting around": "أستخدم وسيلة تنقل أخرى",
+      "#I go with someone": "أذهب برفقة أحد",
+      "#I give up going": "أمتنع عن الخروج",
+      "#I change nothing": "لا أغيّر شيئًا",
+      "#About how long does it take?": "كم يستغرق تقريبًا؟",
+      "#Less than 10 minutes": "أقل من 10 دقائق",
+      "#10 to 20 minutes": "من 10 إلى 20 دقيقة",
+      "#20 to 40 minutes": "من 20 إلى 40 دقيقة",
+      "#40 minutes to 1 hour": "من 40 دقيقة إلى ساعة",
+      "#More than 1 hour": "أكثر من ساعة",
+      "#Does it feel shorter or longer than that?": "هل يبدو لك أقصر أم أطول من ذلك؟",
+      "#It feels shorter": "يبدو لي أقصر",
+      "#It feels about right": "يبدو لي كما هو",
+      "#It feels longer": "يبدو لي أطول"
     }
   },
   "id": "smarturbanity_your_travel",

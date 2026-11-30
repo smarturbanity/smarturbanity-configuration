@@ -85,21 +85,38 @@ questionnaires stay in the project, listed as coming soon and not offered.
 - **How often, per way.** `mode_frequency` is one table: on foot, in a wheelchair,
   with a white cane or guide dog, with a pushchair, bike, e-scooter, public transport,
   car driving, car as a passenger, motorcycle. A way is "used" from weekly up.
-- **Used ways.** `mode_use_reason` and `mode_alternative`, then twelve `factor_*`
-  questions, one thing at a time with one row per way the person uses: steps and
-  stairs, surface, space, traffic, crossings, bikes and e-scooters, light, people,
-  trees and shade, noise and air, cleanliness and beauty, shops and benches. The
-  answers are not at all, a little, a lot, it makes me change route, shown as numbers
-  with a legend, like the frequency table. A table row
-  carries its own `show_if`.
+- **Used ways.** `mode_use_reason` and `mode_alternative`, then one `sensitivity_*`
+  table per way the person uses (decision 2026-12-01): walking (also with a white
+  cane or a pushchair), wheelchair, bike, e-scooter (bike rows, to validate), public
+  transport, car driving, motorcycle. The indices are common, the rows are concrete
+  and specific to the way: "When you walk, how much do these conditions weigh on
+  you?" with rows such as walking close to moving vehicles, crossing a busy street,
+  little room, damaged surface, a slope, the sidewalk interrupted, an isolated place
+  by day, intense heat, traffic noise, polluted air. Car and motorcycle keep the
+  essential rows: queues, unpredictable time, closed streets, parking, surface.
+  Answers are not at all, a little, quite a bit, a lot, shown as numbers with a
+  legend, plus "Don't know" as a separate button (`unscored: true` on the option)
+  that stays out of the numbered legend. A table row carries its own `show_if`.
+- **Evening.** `travel_times` moves to the first section; the evening rows (isolated
+  place, isolated stop) are shown only to people who travel after 20:00.
+  `evening_changes` (optional) asks what the person changes in the evening.
+- **Favourable conditions.** `sensitivity_benefits`, same scale, "How much lighter do
+  these make your trip?": trees and greenery, a beautiful well-kept street, shops and
+  people. Walking, wheelchair, bike and e-scooter only.
+- The mapping from factor to index, question and intervention is in
+  `2026-12-01-coherence-matrix.md`.
 - **Lory's mode questions reused as written** (text, answers, versions): seventeen for
   the ways used, six `not_*_reasons` for the ways rarely or never used. Only their
   condition changed: it now reads the frequency table.
-- **Most frequent trip** keeps its questions and gains `freq_trip_distance`.
+- **Most frequent trip** keeps its questions and gains `freq_trip_distance`,
+  `freq_trip_duration` and `freq_trip_perceived` (it feels shorter, about right,
+  longer): the first measure of the perceived difference on a real trip.
 - **Profile 4.0.0** no longer asks `vehicles_used`; the frequency table replaces it.
 - **Campaigns.** The travel questionnaire is in the profile campaign of every pilot;
   Rome's walking campaign is closed.
 
-Open: the way used for each trip purpose is not asked yet; the new wording needs a
+Open: the wording and the four-point scale of the sensitivity questions must be
+tested with citizens; expert ratings (WP7) are only a starting reference, the weights
+come from the survey and the trips; the way used for each trip purpose is not asked yet; the new wording needs a
 native review in every language but Italian; answers already given to
 `vehicles_used` and to the walking questionnaire keep their old keys.
