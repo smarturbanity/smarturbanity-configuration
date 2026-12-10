@@ -119,11 +119,9 @@ per-pilot index or separate service-subtype copy.
 
 A pilot marked `"status": "draft"` in the CityMaaS pilot list is a draft: CityMaaS offers it only in
 development and test, never in production. Karlsruhe, İzmir, Lyon and the Greater Zurich Area
-are drafts with only their identity, language, map centre and the shared consent and
-publication rules; each grows its own topic files as its pilot is prepared.
+are drafts with only their identity, language, map centre and the shared consent
+rules; each grows its own topic files as its pilot is prepared.
 
-`definitions/perception_publication.json` is a part of every pilot, so that each pilot reads the
-rules for publishing place perceptions, which the DPO approves, from this repository without copies.
 The research consent wording, its languages and the participant-code service ship with CityMaaS
 (`Projects/SmartUrbanity/Configuration/defaults.json`); each pilot's `application.json` keeps only
 the consent version, withdrawal contact and age limit.
