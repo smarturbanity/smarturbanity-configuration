@@ -6,6 +6,10 @@ Citizens no longer rate a place inside a radius. They mark a point and say wheth
 
 The Rome pilot sets how many days a temporary obstacle reported on a point stays on the map: `data_model.point_reports.temporary_obstacle_visible_days`, 30.
 
+The Rome calendar gains the campaign `rome_point_report`: the point report opens to everyone in the study area on 1 February 2027, with no end date.
+
+This branch also contains the whole of `lory/location-report-redesign` (short street and crossing forms, Rome type drawings, one travel questionnaire), so it is the only configuration branch to merge.
+
 Requires the companion PlanEasy Framework branch `lory/hub-element-report`; merge the two together.
 
 Validation: every tracked JSON parses; the framework's Access Hub tests run against this branch.
