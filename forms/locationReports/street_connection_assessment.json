@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "Street Connection Assessment – User Friendly",
     "questionnaire_id": "street_connection_assessment",
-    "questionnaire_version": "7.0.0",
+    "questionnaire_version": "7.1.0",
     "project": "SmartUrbanity",
     "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/street_connection_assessment.svg",
     "image_alt": "#Crossroads with zebra crossings and a check mark",
@@ -1016,6 +1016,40 @@
             ]
           },
           {
+            "text": "How urgent is it to improve this crossing?",
+            "answer_key": "connection_improvement_importance",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": true,
+            "question_id": "connection_improvement_importance",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "add_prefer_not_to_say": true,
+            "options": [
+              {
+                "text": "Not urgent",
+                "value": "1_not_urgent"
+              },
+              {
+                "text": "Slightly urgent",
+                "value": "2_slightly_urgent"
+              },
+              {
+                "text": "Moderately urgent",
+                "value": "3_moderately_urgent"
+              },
+              {
+                "text": "Urgent",
+                "value": "4_urgent"
+              },
+              {
+                "text": "Very urgent",
+                "value": "5_very_urgent"
+              }
+            ]
+          },
+          {
             "text": "Anything else you want to add?",
             "help": "Please do not write names or other personal data.",
             "answer_key": "additional_comments",
@@ -1124,7 +1158,13 @@
       "#What would you fix first?": "What would you fix first?",
       "#Nothing": "Nothing",
       "#Anything else you want to add?": "Anything else you want to add?",
-      "#Please do not write names or other personal data.": "Please do not write names or other personal data."
+      "#Please do not write names or other personal data.": "Please do not write names or other personal data.",
+      "#How urgent is it to improve this crossing?": "How urgent is it to improve this crossing?",
+      "#Not urgent": "Not urgent",
+      "#Slightly urgent": "Slightly urgent",
+      "#Moderately urgent": "Moderately urgent",
+      "#Urgent": "Urgent",
+      "#Very urgent": "Very urgent"
     },
     "it": {
       "#Street Connection Assessment – User Friendly": "Valutazione di un attraversamento",
@@ -1219,7 +1259,13 @@
       "#What would you fix first?": "Cosa sistemeresti per primo?",
       "#Nothing": "Niente",
       "#Anything else you want to add?": "Vuoi aggiungere altro?",
-      "#Please do not write names or other personal data.": "Per favore non scrivere nomi o altri dati personali."
+      "#Please do not write names or other personal data.": "Per favore non scrivere nomi o altri dati personali.",
+      "#How urgent is it to improve this crossing?": "Quanto è urgente migliorare questo attraversamento?",
+      "#Not urgent": "Non urgente",
+      "#Slightly urgent": "Poco urgente",
+      "#Moderately urgent": "Abbastanza urgente",
+      "#Urgent": "Urgente",
+      "#Very urgent": "Molto urgente"
     },
     "fr": {
       "#Street Connection Assessment – User Friendly": "Évaluer une traversée",
@@ -1314,7 +1360,13 @@
       "#What would you fix first?": "Que faudrait-il arranger en premier ?",
       "#Nothing": "Rien",
       "#Anything else you want to add?": "Souhaitez-vous ajouter autre chose ?",
-      "#Please do not write names or other personal data.": "Merci de ne pas écrire de noms ni d’autres données personnelles."
+      "#Please do not write names or other personal data.": "Merci de ne pas écrire de noms ni d’autres données personnelles.",
+      "#How urgent is it to improve this crossing?": "À quel point est-il urgent d’améliorer ce passage piéton ?",
+      "#Not urgent": "Pas urgent",
+      "#Slightly urgent": "Peu urgent",
+      "#Moderately urgent": "Modérément urgent",
+      "#Urgent": "Urgent",
+      "#Very urgent": "Très urgent"
     },
     "de": {
       "#Street Connection Assessment – User Friendly": "Eine Querung bewerten",
@@ -1409,7 +1461,13 @@
       "#What would you fix first?": "Was würden Sie zuerst in Ordnung bringen?",
       "#Nothing": "Nichts",
       "#Anything else you want to add?": "Möchten Sie noch etwas hinzufügen?",
-      "#Please do not write names or other personal data.": "Bitte schreiben Sie keine Namen oder anderen persönlichen Daten."
+      "#Please do not write names or other personal data.": "Bitte schreiben Sie keine Namen oder anderen persönlichen Daten.",
+      "#How urgent is it to improve this crossing?": "Wie dringend muss dieser Übergang verbessert werden?",
+      "#Not urgent": "Nicht dringend",
+      "#Slightly urgent": "Wenig dringend",
+      "#Moderately urgent": "Mäßig dringend",
+      "#Urgent": "Dringend",
+      "#Very urgent": "Sehr dringend"
     },
     "tr": {
       "#Street Connection Assessment – User Friendly": "Bir geçidi değerlendirin",
@@ -1504,7 +1562,13 @@
       "#What would you fix first?": "İlk önce neyi düzeltirdiniz?",
       "#Nothing": "Hiçbir şey",
       "#Anything else you want to add?": "Eklemek istediğiniz başka bir şey var mı?",
-      "#Please do not write names or other personal data.": "Lütfen isim veya başka kişisel bilgi yazmayın."
+      "#Please do not write names or other personal data.": "Lütfen isim veya başka kişisel bilgi yazmayın.",
+      "#How urgent is it to improve this crossing?": "Bu geçidin iyileştirilmesi ne kadar acil?",
+      "#Not urgent": "Acil değil",
+      "#Slightly urgent": "Biraz acil",
+      "#Moderately urgent": "Orta derecede acil",
+      "#Urgent": "Acil",
+      "#Very urgent": "Çok acil"
     },
     "fa": {
       "#Street Connection Assessment – User Friendly": "ارزیابی یک گذرگاه",
@@ -1599,7 +1663,13 @@
       "#What would you fix first?": "اول چه چیزی را درست می‌کردید؟",
       "#Nothing": "هیچ‌چیز",
       "#Anything else you want to add?": "آیا می‌خواهید چیز دیگری اضافه کنید؟",
-      "#Please do not write names or other personal data.": "لطفاً نام یا اطلاعات شخصی دیگر ننویسید."
+      "#Please do not write names or other personal data.": "لطفاً نام یا اطلاعات شخصی دیگر ننویسید.",
+      "#How urgent is it to improve this crossing?": "بهبود این گذرگاه چقدر فوری است؟",
+      "#Not urgent": "فوری نیست",
+      "#Slightly urgent": "کمی فوری",
+      "#Moderately urgent": "با فوریت متوسط",
+      "#Urgent": "فوری",
+      "#Very urgent": "بسیار فوری"
     },
     "hu": {
       "#Street Connection Assessment – User Friendly": "Egy átkelőhely értékelése",
@@ -1694,7 +1764,13 @@
       "#What would you fix first?": "Mit javítana meg először?",
       "#Nothing": "Semmi",
       "#Anything else you want to add?": "Szeretne még valamit hozzátenni?",
-      "#Please do not write names or other personal data.": "Kérjük, ne írjon neveket vagy más személyes adatot."
+      "#Please do not write names or other personal data.": "Kérjük, ne írjon neveket vagy más személyes adatot.",
+      "#How urgent is it to improve this crossing?": "Mennyire sürgős ennek az átkelőnek a javítása?",
+      "#Not urgent": "Nem sürgős",
+      "#Slightly urgent": "Kissé sürgős",
+      "#Moderately urgent": "Közepesen sürgős",
+      "#Urgent": "Sürgős",
+      "#Very urgent": "Nagyon sürgős"
     },
     "ar": {
       "#Street Connection Assessment – User Friendly": "تقييم معبر",
@@ -1789,7 +1865,13 @@
       "#What would you fix first?": "ما الذي يجب إصلاحه أولاً برأيك؟",
       "#Nothing": "لا شيء",
       "#Anything else you want to add?": "هل من شيء آخر يمكن إضافته؟",
-      "#Please do not write names or other personal data.": "يُرجى عدم كتابة أسماء أو بيانات شخصية أخرى."
+      "#Please do not write names or other personal data.": "يُرجى عدم كتابة أسماء أو بيانات شخصية أخرى.",
+      "#How urgent is it to improve this crossing?": "ما مدى إلحاح تحسين هذا المعبر؟",
+      "#Not urgent": "غير عاجل",
+      "#Slightly urgent": "عاجل قليلًا",
+      "#Moderately urgent": "متوسط الإلحاح",
+      "#Urgent": "عاجل",
+      "#Very urgent": "عاجل جدًا"
     }
   },
   "id": "Street Connection",
