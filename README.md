@@ -88,7 +88,7 @@ subject can be read and edited on its own:
 | --- | --- |
 | `pilots/rome/rome.json` | Pilot identity (`pilot_id`, `pilot_identity`), mode selection, questionnaire catalogue, and the links to the other files: `application_config`, `content.dataset_files` and its `parts`. |
 | `pilots/rome/map.json` | Map look: initial view and zoom limits (`map`). |
-| `pilots/rome/data_model.json` | Data model and its preparation: area groups, package properties, model preparation parameters (`data_model`). |
+| `pilots/rome/data_model.json` | Data model and its preparation: area groups, package properties, model preparation parameters, days a temporary obstacle reported on a point stays on the map (`data_model`). |
 | `pilots/rome/services.json` | Embedded dataset of the pilot's service subtypes (`datasets.service_subtypes`). |
 | `pilots/rome/contribution_forms.json` | Which form opens for each kind of contribution (`content.form_workflows`). |
 | `pilots/rome/application.json` | Technical settings: language, Movesion, answer storage, consent and questionnaires, and its `parts`. `rome.json` references it through `application_config`. |
@@ -119,11 +119,9 @@ per-pilot index or separate service-subtype copy.
 
 A pilot marked `"status": "draft"` in the CityMaaS pilot list is a draft: CityMaaS offers it only in
 development and test, never in production. Karlsruhe, İzmir, Lyon and the Greater Zurich Area
-are drafts with only their identity, language, map centre and the shared consent and
-publication rules; each grows its own topic files as its pilot is prepared.
+are drafts with only their identity, language, map centre and the shared consent
+rules; each grows its own topic files as its pilot is prepared.
 
-`definitions/perception_publication.json` is a part of every pilot, so that each pilot reads the
-rules for publishing place perceptions, which the DPO approves, from this repository without copies.
 The research consent wording, its languages and the participant-code service ship with CityMaaS
 (`Projects/SmartUrbanity/Configuration/defaults.json`); each pilot's `application.json` keeps only
 the consent version, withdrawal contact and age limit.

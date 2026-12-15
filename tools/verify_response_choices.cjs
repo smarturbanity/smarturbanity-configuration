@@ -21,7 +21,7 @@ async function main() {
       const form = JSON.parse(fs.readFileSync(path.join(root, 'forms', name + '.json')));
       const id = form.questionnaire.questionnaire_id;
       const questions = form.questionnaire.sections.flatMap(section => section.questions);
-      const targets = id === 'smarturbanity_your_profile' ? ['mobility_support_used'] : ['journey_context', 'trip_mobility_support', 'personal_day_unsafe', 'personal_evening_unsafe'];
+      const targets = id === 'smarturbanity_your_profile' ? ['mobility_support_used'] : ['travel_companions'];
       const page = await browser.newPage({viewport: {width: 430, height: 932}, serviceWorkers: 'block'});
       page.gateReloaded = true;
       const {errors} = await openQuestionnaire(browser, 'http://127.0.0.1:' + fixture.server.address().port, fixture.root, fixture.fixtures, {enabled: false}, page, form);

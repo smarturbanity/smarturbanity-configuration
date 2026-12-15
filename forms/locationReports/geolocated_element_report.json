@@ -1,0 +1,781 @@
+{
+  "questionnaire": {
+    "name": "Report about a point",
+    "questionnaire_id": "smarturbanity_geolocated_element_report",
+    "questionnaire_version": "1.0.0",
+    "project": "SmartUrbanity",
+    "estimated_minutes": 1,
+    "options": {
+      "review_mode": true
+    },
+    "welcome_page": {
+      "title": "Report about a point",
+      "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/smarturbanity_geolocated_element_report.svg",
+      "image_alt": "#Map pin with a warning sign",
+      "description": "<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>"
+    },
+    "final_page": {
+      "title": "Thank you!",
+      "description": "<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>"
+    },
+    "title": "SmartUrbanity - Report about a point",
+    "sections": [
+      {
+        "title": "This point",
+        "questions": [
+          {
+            "text": "What do you want to tell us about this point?",
+            "answer_key": "point_report_kind",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "point_report_kind",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "options": [
+              {
+                "text": "Something is missing here",
+                "value": "missing"
+              },
+              {
+                "text": "There is an obstacle here",
+                "value": "obstacle"
+              },
+              {
+                "text": "There is something useful here",
+                "value": "useful"
+              }
+            ]
+          },
+          {
+            "text": "What is missing?",
+            "answer_key": "missing_element_type",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "missing_element_type",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "missing"
+              ]
+            },
+            "options": [
+              {
+                "text": "Public toilet",
+                "value": "SE_01"
+              },
+              {
+                "text": "Drinking water",
+                "value": "SE_02"
+              },
+              {
+                "text": "A place to sit or rest",
+                "value": "SE_03"
+              },
+              {
+                "text": "Bicycle parking",
+                "value": "SE_04"
+              },
+              {
+                "text": "Bicycle repair point",
+                "value": "SE_05"
+              },
+              {
+                "text": "Charging point",
+                "value": "SE_06"
+              },
+              {
+                "text": "Shelter from rain or sun",
+                "value": "SE_07"
+              },
+              {
+                "text": "Signs or information",
+                "value": "SE_08"
+              },
+              {
+                "text": "Parking space for people with disabilities",
+                "value": "SE_09"
+              },
+              {
+                "text": "Ramp",
+                "value": "ramp"
+              },
+              {
+                "text": "Lift or stairlift",
+                "value": "lift_or_stairlift"
+              },
+              {
+                "text": "Something else",
+                "value": "SE_10"
+              }
+            ]
+          },
+          {
+            "text": "What else?",
+            "answer_key": "missing_element_type_other",
+            "question_type": "text",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "missing_element_type_other",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "missing"
+              ],
+              "missing_element_type": [
+                "SE_10"
+              ]
+            }
+          },
+          {
+            "text": "What kind of obstacle is it?",
+            "answer_key": "obstacle_type",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "obstacle_type",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "obstacle"
+              ]
+            },
+            "options": [
+              {
+                "text": "A step or kerb",
+                "value": "step_or_kerb"
+              },
+              {
+                "text": "A narrow or broken pavement",
+                "value": "narrow_or_broken_pavement"
+              },
+              {
+                "text": "Something in the way",
+                "value": "obstacle_on_path"
+              },
+              {
+                "text": "A difficult crossing",
+                "value": "difficult_crossing"
+              },
+              {
+                "text": "Works or a closure",
+                "value": "works_or_closure"
+              },
+              {
+                "text": "Something else",
+                "value": "other"
+              }
+            ]
+          },
+          {
+            "text": "What else?",
+            "answer_key": "obstacle_type_other",
+            "question_type": "text",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "obstacle_type_other",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "obstacle"
+              ],
+              "obstacle_type": [
+                "other"
+              ]
+            }
+          },
+          {
+            "text": "Is it always there?",
+            "answer_key": "obstacle_duration",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "obstacle_duration",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "obstacle"
+              ]
+            },
+            "options": [
+              {
+                "text": "Yes, it is permanent",
+                "value": "permanent"
+              },
+              {
+                "text": "No, it is temporary",
+                "value": "temporary"
+              }
+            ]
+          },
+          {
+            "text": "What is here?",
+            "answer_key": "useful_element_type",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "useful_element_type",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "useful"
+              ]
+            },
+            "options": [
+              {
+                "text": "Public toilet",
+                "value": "SE_01"
+              },
+              {
+                "text": "Drinking water",
+                "value": "SE_02"
+              },
+              {
+                "text": "A place to sit or rest",
+                "value": "SE_03"
+              },
+              {
+                "text": "Bicycle parking",
+                "value": "SE_04"
+              },
+              {
+                "text": "Bicycle repair point",
+                "value": "SE_05"
+              },
+              {
+                "text": "Charging point",
+                "value": "SE_06"
+              },
+              {
+                "text": "Shelter from rain or sun",
+                "value": "SE_07"
+              },
+              {
+                "text": "Signs or information",
+                "value": "SE_08"
+              },
+              {
+                "text": "Parking space for people with disabilities",
+                "value": "SE_09"
+              },
+              {
+                "text": "Ramp",
+                "value": "ramp"
+              },
+              {
+                "text": "Lift or stairlift",
+                "value": "lift_or_stairlift"
+              },
+              {
+                "text": "Something else",
+                "value": "SE_10"
+              }
+            ]
+          },
+          {
+            "text": "What else?",
+            "answer_key": "useful_element_type_other",
+            "question_type": "text",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "useful_element_type_other",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "useful"
+              ],
+              "useful_element_type": [
+                "SE_10"
+              ]
+            }
+          },
+          {
+            "text": "Can it be used?",
+            "answer_key": "useful_element_state",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "useful_element_state",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "useful"
+              ]
+            },
+            "options": [
+              {
+                "text": "Yes, it works",
+                "value": "works"
+              },
+              {
+                "text": "No, it cannot be used",
+                "value": "not_usable"
+              }
+            ]
+          },
+          {
+            "text": "Who is it a problem for? (Select all that apply)",
+            "answer_key": "affected_people",
+            "question_type": "multiple_options",
+            "required": false,
+            "checks_inline": false,
+            "question_id": "affected_people",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": false,
+            "show_if": {
+              "point_report_kind": [
+                "missing",
+                "obstacle"
+              ]
+            },
+            "options": [
+              {
+                "text": "People using a wheelchair or a walker",
+                "value": "wheelchair_or_walker"
+              },
+              {
+                "text": "People with a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "People who see poorly",
+                "value": "low_vision"
+              },
+              {
+                "text": "People who walk with difficulty",
+                "value": "walking_difficulty"
+              },
+              {
+                "text": "Everyone",
+                "value": "everyone",
+                "exclusive": true
+              }
+            ]
+          },
+          {
+            "text": "Do you want to add anything?",
+            "answer_key": "point_report_note",
+            "question_type": "textarea",
+            "required": false,
+            "checks_inline": false,
+            "question_id": "point_report_note",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": false
+          }
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "en": {
+      "code": "en",
+      "#Report about a point": "Report about a point",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - Report about a point",
+      "#Map pin with a warning sign": "Map pin with a warning sign",
+      "#This point": "This point",
+      "#What do you want to tell us about this point?": "What do you want to tell us about this point?",
+      "#Something is missing here": "Something is missing here",
+      "#There is an obstacle here": "There is an obstacle here",
+      "#There is something useful here": "There is something useful here",
+      "#What is missing?": "What is missing?",
+      "#What is here?": "What is here?",
+      "#Public toilet": "Public toilet",
+      "#Drinking water": "Drinking water",
+      "#A place to sit or rest": "A place to sit or rest",
+      "#Bicycle parking": "Bicycle parking",
+      "#Bicycle repair point": "Bicycle repair point",
+      "#Charging point": "Charging point",
+      "#Shelter from rain or sun": "Shelter from rain or sun",
+      "#Signs or information": "Signs or information",
+      "#Parking space for people with disabilities": "Parking space for people with disabilities",
+      "#Ramp": "Ramp",
+      "#Lift or stairlift": "Lift or stairlift",
+      "#Something else": "Something else",
+      "#What else?": "What else?",
+      "#What kind of obstacle is it?": "What kind of obstacle is it?",
+      "#A step or kerb": "A step or kerb",
+      "#A narrow or broken pavement": "A narrow or broken pavement",
+      "#Something in the way": "Something in the way",
+      "#A difficult crossing": "A difficult crossing",
+      "#Works or a closure": "Works or a closure",
+      "#Is it always there?": "Is it always there?",
+      "#Yes, it is permanent": "Yes, it is permanent",
+      "#No, it is temporary": "No, it is temporary",
+      "#Can it be used?": "Can it be used?",
+      "#Yes, it works": "Yes, it works",
+      "#No, it cannot be used": "No, it cannot be used",
+      "#Who is it a problem for? (Select all that apply)": "Who is it a problem for? (Select all that apply)",
+      "#People using a wheelchair or a walker": "People using a wheelchair or a walker",
+      "#People with a pushchair": "People with a pushchair",
+      "#People who see poorly": "People who see poorly",
+      "#People who walk with difficulty": "People who walk with difficulty",
+      "#Everyone": "Everyone",
+      "#Do you want to add anything?": "Do you want to add anything?",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>",
+      "#Thank you!": "Thank you!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>"
+    },
+    "it": {
+      "code": "it",
+      "#Report about a point": "Segnalazione su un punto",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - Segnalazione su un punto",
+      "#Map pin with a warning sign": "Segnaposto sulla mappa con un segnale di avviso",
+      "#This point": "Questo punto",
+      "#What do you want to tell us about this point?": "Cosa vuoi dirci di questo punto?",
+      "#Something is missing here": "Qui manca qualcosa",
+      "#There is an obstacle here": "Qui c'è un ostacolo",
+      "#There is something useful here": "Qui c'è qualcosa di utile",
+      "#What is missing?": "Cosa manca?",
+      "#What is here?": "Cosa c'è?",
+      "#Public toilet": "Bagno pubblico",
+      "#Drinking water": "Acqua da bere",
+      "#A place to sit or rest": "Un posto per sedersi o riposare",
+      "#Bicycle parking": "Parcheggio per bici",
+      "#Bicycle repair point": "Punto per riparare la bici",
+      "#Charging point": "Punto di ricarica",
+      "#Shelter from rain or sun": "Riparo da pioggia o sole",
+      "#Signs or information": "Indicazioni o informazioni",
+      "#Parking space for people with disabilities": "Parcheggio per persone con disabilità",
+      "#Ramp": "Rampa",
+      "#Lift or stairlift": "Ascensore o montascale",
+      "#Something else": "Altro",
+      "#What else?": "Che cosa?",
+      "#What kind of obstacle is it?": "Che ostacolo è?",
+      "#A step or kerb": "Gradino o scalino",
+      "#A narrow or broken pavement": "Marciapiede stretto o rotto",
+      "#Something in the way": "Ostacolo sul passaggio",
+      "#A difficult crossing": "Attraversamento difficile",
+      "#Works or a closure": "Cantiere o chiusura",
+      "#Is it always there?": "C'è sempre?",
+      "#Yes, it is permanent": "Sì, è fisso",
+      "#No, it is temporary": "No, è temporaneo",
+      "#Can it be used?": "Si può usare?",
+      "#Yes, it works": "Sì, funziona",
+      "#No, it cannot be used": "No, non è utilizzabile",
+      "#Who is it a problem for? (Select all that apply)": "Per chi è un problema? (Puoi scegliere più risposte)",
+      "#People using a wheelchair or a walker": "Chi usa la sedia a rotelle o il deambulatore",
+      "#People with a pushchair": "Chi ha un passeggino",
+      "#People who see poorly": "Chi vede poco",
+      "#People who walk with difficulty": "Chi cammina con fatica",
+      "#Everyone": "Tutti",
+      "#Do you want to add anything?": "Vuoi aggiungere qualcosa?",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Dicci cosa manca, cosa ostacola o cosa aiuta in questo punto. Richiede meno di un minuto.</p><p>La partecipazione è volontaria. Le tue risposte non contengono il tuo nome. Inserisci il tuo indirizzo email quando accedi, ma non viene mai salvato: nelle analisi è sostituito da un codice che non rivela chi sei, così che le tue risposte ai diversi questionari SmartUrbanity possano essere analizzate insieme. Il punto che segni sulla mappa viene salvato insieme alle tue risposte.</p><p>Dopo l'invio, le tue risposte restano nella ricerca SmartUrbanity. Poi, dall'app, puoi preparare un fascicolo, cioè un documento con la tua segnalazione e il punto che hai segnato, da inviare all'ufficio responsabile di questo luogo.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Scopri di più su SmartUrbanity</a></p><p>La partecipazione è volontaria. Per proseguire, rispondi a ogni domanda visualizzata. Dove previsto, puoi scegliere “Preferisco non rispondere”.</p>",
+      "#Thank you!": "Grazie!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Grazie, le tue risposte sono state salvate e restano nella ricerca SmartUrbanity. Ora, dall'app, puoi preparare un fascicolo, cioè un documento con la tua segnalazione e il punto che hai segnato, da inviare all'ufficio responsabile di questo luogo.</p>"
+    },
+    "fr": {
+      "code": "fr",
+      "#Report about a point": "Signalement sur un point",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - Signalement sur un point",
+      "#Map pin with a warning sign": "Repère de carte avec un panneau d’avertissement",
+      "#This point": "Ce point",
+      "#What do you want to tell us about this point?": "Que voulez-vous nous dire sur ce point ?",
+      "#Something is missing here": "Il manque quelque chose ici",
+      "#There is an obstacle here": "Il y a un obstacle ici",
+      "#There is something useful here": "Il y a quelque chose d’utile ici",
+      "#What is missing?": "Que manque-t-il ?",
+      "#What is here?": "Qu’y a-t-il ici ?",
+      "#Public toilet": "Toilettes publiques",
+      "#Drinking water": "Eau potable",
+      "#A place to sit or rest": "Un endroit pour s’asseoir ou se reposer",
+      "#Bicycle parking": "Stationnement vélo",
+      "#Bicycle repair point": "Point de réparation vélo",
+      "#Charging point": "Point de recharge",
+      "#Shelter from rain or sun": "Abri contre la pluie ou le soleil",
+      "#Signs or information": "Signalétique ou informations",
+      "#Parking space for people with disabilities": "Place de stationnement pour personnes handicapées",
+      "#Ramp": "Rampe",
+      "#Lift or stairlift": "Ascenseur ou monte-escalier",
+      "#Something else": "Autre chose",
+      "#What else?": "Quoi d’autre ?",
+      "#What kind of obstacle is it?": "De quel obstacle s’agit-il ?",
+      "#A step or kerb": "Une marche ou une bordure",
+      "#A narrow or broken pavement": "Trottoir étroit ou abîmé",
+      "#Something in the way": "Quelque chose sur le passage",
+      "#A difficult crossing": "Une traversée difficile",
+      "#Works or a closure": "Travaux ou fermeture",
+      "#Is it always there?": "Est-il toujours là ?",
+      "#Yes, it is permanent": "Oui, il est permanent",
+      "#No, it is temporary": "Non, il est temporaire",
+      "#Can it be used?": "Est-il utilisable ?",
+      "#Yes, it works": "Oui, cela fonctionne",
+      "#No, it cannot be used": "Non, il est inutilisable",
+      "#Who is it a problem for? (Select all that apply)": "Pour qui est-ce un problème ? (Plusieurs réponses possibles)",
+      "#People using a wheelchair or a walker": "Les personnes en fauteuil roulant ou avec un déambulateur",
+      "#People with a pushchair": "Les personnes avec une poussette",
+      "#People who see poorly": "Les personnes qui voient mal",
+      "#People who walk with difficulty": "Les personnes qui marchent difficilement",
+      "#Everyone": "Tout le monde",
+      "#Do you want to add anything?": "Voulez-vous ajouter quelque chose ?",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Dites-nous ce qui manque, ce qui gêne ou ce qui aide à cet endroit. Cela prend moins d’une minute.</p><p>La participation est volontaire. Vos réponses ne contiennent pas votre nom. Vous indiquez votre adresse e-mail lorsque vous vous connectez, mais elle n’est jamais enregistrée : dans les analyses, elle est remplacée par un code qui ne révèle pas qui vous êtes, afin que vos réponses aux différents questionnaires SmartUrbanity puissent être analysées ensemble. Le lieu que vous indiquez sur la carte est enregistré avec vos réponses.</p><p>Après l’envoi, vos réponses restent dans la recherche SmartUrbanity. Ensuite, depuis l’application, vous pouvez préparer un dossier, c’est-à-dire un document avec votre signalement et le lieu indiqué, à envoyer au service responsable de ce lieu.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">En savoir plus sur SmartUrbanity</a></p><p>La participation est volontaire. Pour continuer, répondez à chaque question affichée. Lorsque cette option est proposée, vous pouvez choisir « Je préfère ne pas répondre ».</p>",
+      "#Thank you!": "Merci !",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Merci, vos réponses ont été enregistrées et restent dans la recherche SmartUrbanity. Vous pouvez maintenant préparer depuis l’application un dossier, c’est-à-dire un document avec votre signalement et le lieu indiqué, à envoyer au service responsable de ce lieu.</p>"
+    },
+    "de": {
+      "code": "de",
+      "#Report about a point": "Meldung zu einem Punkt",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - Meldung zu einem Punkt",
+      "#Map pin with a warning sign": "Kartenmarkierung mit einem Warnzeichen",
+      "#This point": "Dieser Punkt",
+      "#What do you want to tell us about this point?": "Was möchten Sie uns zu diesem Punkt sagen?",
+      "#Something is missing here": "Hier fehlt etwas",
+      "#There is an obstacle here": "Hier ist ein Hindernis",
+      "#There is something useful here": "Hier gibt es etwas Nützliches",
+      "#What is missing?": "Was fehlt?",
+      "#What is here?": "Was gibt es hier?",
+      "#Public toilet": "Öffentliche Toilette",
+      "#Drinking water": "Trinkwasser",
+      "#A place to sit or rest": "Ein Platz zum Sitzen oder Ausruhen",
+      "#Bicycle parking": "Fahrradabstellplatz",
+      "#Bicycle repair point": "Fahrrad-Reparaturstation",
+      "#Charging point": "Ladepunkt",
+      "#Shelter from rain or sun": "Schutz vor Regen oder Sonne",
+      "#Signs or information": "Wegweiser oder Informationen",
+      "#Parking space for people with disabilities": "Parkplatz für Menschen mit Behinderung",
+      "#Ramp": "Rampe",
+      "#Lift or stairlift": "Aufzug oder Treppenlift",
+      "#Something else": "Etwas anderes",
+      "#What else?": "Was sonst?",
+      "#What kind of obstacle is it?": "Was für ein Hindernis ist es?",
+      "#A step or kerb": "Stufe oder Bordstein",
+      "#A narrow or broken pavement": "Schmaler oder kaputter Gehweg",
+      "#Something in the way": "Etwas im Weg",
+      "#A difficult crossing": "Schwierige Querung",
+      "#Works or a closure": "Baustelle oder Sperrung",
+      "#Is it always there?": "Ist es immer da?",
+      "#Yes, it is permanent": "Ja, dauerhaft",
+      "#No, it is temporary": "Nein, vorübergehend",
+      "#Can it be used?": "Kann man es benutzen?",
+      "#Yes, it works": "Ja, es funktioniert",
+      "#No, it cannot be used": "Nein, es ist nicht nutzbar",
+      "#Who is it a problem for? (Select all that apply)": "Für wen ist das ein Problem? (Mehrfachauswahl möglich)",
+      "#People using a wheelchair or a walker": "Menschen mit Rollstuhl oder Rollator",
+      "#People with a pushchair": "Menschen mit Kinderwagen",
+      "#People who see poorly": "Menschen, die schlecht sehen",
+      "#People who walk with difficulty": "Menschen, die schlecht zu Fuß sind",
+      "#Everyone": "Alle",
+      "#Do you want to add anything?": "Möchten Sie etwas hinzufügen?",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Sagen Sie uns, was an diesem Punkt fehlt, stört oder hilft. Es dauert weniger als eine Minute.</p><p>Die Teilnahme ist freiwillig. Ihre Antworten enthalten Ihren Namen nicht. Sie geben Ihre E-Mail-Adresse bei der Anmeldung an, sie wird jedoch nie gespeichert: In den Auswertungen wird sie durch einen Code ersetzt, der nicht verrät, wer Sie sind, damit Ihre Antworten auf verschiedene SmartUrbanity-Fragebögen gemeinsam ausgewertet werden können. Der Ort, den Sie auf der Karte markieren, wird mit Ihren Antworten gespeichert.</p><p>Nach dem Absenden bleiben Ihre Antworten in der SmartUrbanity-Forschung. Anschließend können Sie in der App ein Nachweispaket vorbereiten, also ein Dokument mit Ihrer Meldung und dem markierten Ort, das Sie an die für diesen Ort zuständige Stelle senden können.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Mehr über SmartUrbanity erfahren</a></p><p>Die Teilnahme ist freiwillig. Um fortzufahren, beantworten Sie jede angezeigte Frage. Wo angeboten, können Sie „Keine Angabe“ wählen.</p>",
+      "#Thank you!": "Vielen Dank!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Vielen Dank, Ihre Antworten wurden gespeichert und bleiben in der SmartUrbanity-Forschung. Sie können jetzt in der App ein Nachweispaket vorbereiten, also ein Dokument mit Ihrer Meldung und dem markierten Ort, das Sie an die für diesen Ort zuständige Stelle senden können.</p>"
+    },
+    "tr": {
+      "code": "tr",
+      "#Report about a point": "Bir nokta hakkında bildirim",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - Bir nokta hakkında bildirim",
+      "#Map pin with a warning sign": "Uyarı işaretli harita iğnesi",
+      "#This point": "Bu nokta",
+      "#What do you want to tell us about this point?": "Bu nokta hakkında bize ne söylemek istersiniz?",
+      "#Something is missing here": "Burada bir şey eksik",
+      "#There is an obstacle here": "Burada bir engel var",
+      "#There is something useful here": "Burada yararlı bir şey var",
+      "#What is missing?": "Ne eksik?",
+      "#What is here?": "Burada ne var?",
+      "#Public toilet": "Umumi tuvalet",
+      "#Drinking water": "İçme suyu",
+      "#A place to sit or rest": "Oturacak veya dinlenecek bir yer",
+      "#Bicycle parking": "Bisiklet parkı",
+      "#Bicycle repair point": "Bisiklet tamir noktası",
+      "#Charging point": "Şarj noktası",
+      "#Shelter from rain or sun": "Yağmurdan veya güneşten korunak",
+      "#Signs or information": "Yönlendirme veya bilgi",
+      "#Parking space for people with disabilities": "Engelliler için park yeri",
+      "#Ramp": "Rampa",
+      "#Lift or stairlift": "Asansör veya merdiven asansörü",
+      "#Something else": "Başka bir şey",
+      "#What else?": "Başka ne?",
+      "#What kind of obstacle is it?": "Ne tür bir engel?",
+      "#A step or kerb": "Basamak veya kaldırım kenarı",
+      "#A narrow or broken pavement": "Dar veya bozuk kaldırım",
+      "#Something in the way": "Yolda bir engel",
+      "#A difficult crossing": "Zor bir geçit",
+      "#Works or a closure": "Çalışma veya kapanma",
+      "#Is it always there?": "Her zaman orada mı?",
+      "#Yes, it is permanent": "Evet, kalıcı",
+      "#No, it is temporary": "Hayır, geçici",
+      "#Can it be used?": "Kullanılabiliyor mu?",
+      "#Yes, it works": "Evet, çalışıyor",
+      "#No, it cannot be used": "Hayır, kullanılamıyor",
+      "#Who is it a problem for? (Select all that apply)": "Kimler için sorun? (Birden fazla seçebilirsiniz)",
+      "#People using a wheelchair or a walker": "Tekerlekli sandalye veya yürüteç kullananlar",
+      "#People with a pushchair": "Bebek arabası olanlar",
+      "#People who see poorly": "Az görenler",
+      "#People who walk with difficulty": "Yürümekte zorlananlar",
+      "#Everyone": "Herkes",
+      "#Do you want to add anything?": "Eklemek istediğiniz bir şey var mı?",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Bu noktada neyin eksik olduğunu, neyin engel olduğunu veya neyin yardımcı olduğunu bize söyleyin. Bir dakikadan az sürer.</p><p>Katılım gönüllüdür. Yanıtlarınız adınızı içermez. Giriş yaparken e-posta adresinizi verirsiniz, ancak bu adres hiçbir zaman saklanmaz: analizlerde kim olduğunuzu göstermeyen bir kodla değiştirilir; böylece farklı SmartUrbanity anketlerine verdiğiniz yanıtlar birlikte analiz edilebilir. Haritada işaretlediğiniz yer, yanıtlarınızla birlikte kaydedilir.</p><p>Gönderdikten sonra yanıtlarınız SmartUrbanity araştırmasında kalır. Ardından uygulamadan, bildiriminizi ve işaretlediğiniz yeri içeren bir belge olan kanıt dosyasını hazırlayıp bu yerden sorumlu birime gönderebilirsiniz.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">SmartUrbanity hakkında daha fazla bilgi edinin</a></p><p>Katılım gönüllüdür. Devam etmek için gösterilen her soruyu yanıtlayın. Sunulduğu yerlerde “Belirtmek istemiyorum” seçeneğini seçebilirsiniz.</p>",
+      "#Thank you!": "Teşekkürler!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Teşekkürler, yanıtlarınız kaydedildi ve SmartUrbanity araştırmasında kalır. Şimdi uygulamadan, bildiriminizi ve işaretlediğiniz yeri içeren bir belge olan kanıt dosyasını hazırlayıp bu yerden sorumlu birime gönderebilirsiniz.</p>"
+    },
+    "fa": {
+      "code": "fa",
+      "#Report about a point": "گزارش درباره یک نقطه",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - گزارش درباره یک نقطه",
+      "#Map pin with a warning sign": "نشانگر نقشه با علامت هشدار",
+      "#This point": "این نقطه",
+      "#What do you want to tell us about this point?": "درباره این نقطه چه می‌خواهید به ما بگویید؟",
+      "#Something is missing here": "اینجا چیزی کم است",
+      "#There is an obstacle here": "اینجا مانعی هست",
+      "#There is something useful here": "اینجا چیز مفیدی هست",
+      "#What is missing?": "چه چیزی کم است؟",
+      "#What is here?": "اینجا چه هست؟",
+      "#Public toilet": "سرویس بهداشتی عمومی",
+      "#Drinking water": "آب آشامیدنی",
+      "#A place to sit or rest": "جایی برای نشستن یا استراحت",
+      "#Bicycle parking": "پارکینگ دوچرخه",
+      "#Bicycle repair point": "محل تعمیر دوچرخه",
+      "#Charging point": "محل شارژ",
+      "#Shelter from rain or sun": "سرپناه در برابر باران یا آفتاب",
+      "#Signs or information": "تابلو راهنما یا اطلاعات",
+      "#Parking space for people with disabilities": "جای پارک برای افراد دارای معلولیت",
+      "#Ramp": "رمپ",
+      "#Lift or stairlift": "آسانسور یا بالابر پله",
+      "#Something else": "چیز دیگر",
+      "#What else?": "چه چیز دیگری؟",
+      "#What kind of obstacle is it?": "چه نوع مانعی است؟",
+      "#A step or kerb": "پله یا لبه جدول",
+      "#A narrow or broken pavement": "پیاده‌رو باریک یا خراب",
+      "#Something in the way": "چیزی سر راه",
+      "#A difficult crossing": "گذرگاه دشوار",
+      "#Works or a closure": "کارگاه یا بسته بودن",
+      "#Is it always there?": "همیشه آنجاست؟",
+      "#Yes, it is permanent": "بله، دائمی است",
+      "#No, it is temporary": "نه، موقتی است",
+      "#Can it be used?": "قابل استفاده است؟",
+      "#Yes, it works": "بله، کار می‌کند",
+      "#No, it cannot be used": "نه، قابل استفاده نیست",
+      "#Who is it a problem for? (Select all that apply)": "برای چه کسانی مشکل است؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#People using a wheelchair or a walker": "افرادی که از ویلچر یا واکر استفاده می‌کنند",
+      "#People with a pushchair": "افرادی که کالسکه دارند",
+      "#People who see poorly": "افراد کم‌بینا",
+      "#People who walk with difficulty": "افرادی که به سختی راه می‌روند",
+      "#Everyone": "همه",
+      "#Do you want to add anything?": "می‌خواهید چیزی اضافه کنید؟",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>به ما بگویید در این نقطه چه چیزی کم است، چه چیزی مانع است یا چه چیزی کمک می‌کند. کمتر از یک دقیقه زمان می‌برد.</p><p>مشارکت داوطلبانه است. پاسخ‌های شما نام شما را در بر ندارند. هنگام ورود، نشانی ایمیل خود را وارد می‌کنید، اما هرگز ذخیره نمی‌شود: در تحلیل‌ها با کدی جایگزین می‌شود که هویت شما را آشکار نمی‌کند، تا پاسخ‌های شما به پرسشنامه‌های مختلف SmartUrbanity بتوانند با هم تحلیل شوند. مکانی که روی نقشه مشخص می‌کنید همراه با پاسخ‌های شما ذخیره می‌شود.</p><p>پس از ارسال، پاسخ‌های شما در پژوهش SmartUrbanity باقی می‌مانند. سپس می‌توانید از طریق برنامه، پرونده‌ای از مستندات، یعنی سندی شامل گزارش شما و مکانی که مشخص کرده‌اید، آماده کنید تا برای اداره‌ی مسئول این مکان بفرستید.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">درباره SmartUrbanity بیشتر بدانید</a></p><p>شرکت داوطلبانه است. برای ادامه، به هر پرسش نمایش‌داده‌شده پاسخ دهید. هر جا این گزینه وجود دارد، می‌توانید «ترجیح می‌دهم پاسخ ندهم» را انتخاب کنید.</p>",
+      "#Thank you!": "سپاسگزاریم!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>سپاس، پاسخ‌های شما ذخیره شد و در پژوهش SmartUrbanity باقی می‌ماند. اکنون می‌توانید از طریق برنامه، پرونده‌ای از مستندات، یعنی سندی شامل گزارش شما و مکانی که مشخص کرده‌اید، آماده کنید تا برای اداره‌ی مسئول این مکان بفرستید.</p>"
+    },
+    "hu": {
+      "code": "hu",
+      "#Report about a point": "Bejelentés egy pontról",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - Bejelentés egy pontról",
+      "#Map pin with a warning sign": "Térképjelölő figyelmeztető jellel",
+      "#This point": "Ez a pont",
+      "#What do you want to tell us about this point?": "Mit szeretne elmondani erről a pontról?",
+      "#Something is missing here": "Itt hiányzik valami",
+      "#There is an obstacle here": "Itt akadály van",
+      "#There is something useful here": "Itt van valami hasznos",
+      "#What is missing?": "Mi hiányzik?",
+      "#What is here?": "Mi van itt?",
+      "#Public toilet": "Nyilvános illemhely",
+      "#Drinking water": "Ivóvíz",
+      "#A place to sit or rest": "Hely a leüléshez vagy pihenéshez",
+      "#Bicycle parking": "Kerékpártároló",
+      "#Bicycle repair point": "Kerékpárjavító pont",
+      "#Charging point": "Töltőpont",
+      "#Shelter from rain or sun": "Menedék eső vagy nap ellen",
+      "#Signs or information": "Útbaigazítás vagy tájékoztatás",
+      "#Parking space for people with disabilities": "Parkolóhely fogyatékossággal élőknek",
+      "#Ramp": "Rámpa",
+      "#Lift or stairlift": "Lift vagy lépcsőlift",
+      "#Something else": "Valami más",
+      "#What else?": "Mi más?",
+      "#What kind of obstacle is it?": "Milyen akadály?",
+      "#A step or kerb": "Lépcső vagy szegély",
+      "#A narrow or broken pavement": "Keskeny vagy törött járda",
+      "#Something in the way": "Valami útban van",
+      "#A difficult crossing": "Nehéz átkelés",
+      "#Works or a closure": "Építkezés vagy lezárás",
+      "#Is it always there?": "Mindig ott van?",
+      "#Yes, it is permanent": "Igen, állandó",
+      "#No, it is temporary": "Nem, ideiglenes",
+      "#Can it be used?": "Használható?",
+      "#Yes, it works": "Igen, működik",
+      "#No, it cannot be used": "Nem, nem használható",
+      "#Who is it a problem for? (Select all that apply)": "Kinek jelent problémát? (Több válasz is jelölhető)",
+      "#People using a wheelchair or a walker": "Kerekesszéket vagy járókeretet használók",
+      "#People with a pushchair": "Babakocsival közlekedők",
+      "#People who see poorly": "Gyengénlátók",
+      "#People who walk with difficulty": "Nehezen járók",
+      "#Everyone": "Mindenki",
+      "#Do you want to add anything?": "Szeretne hozzátenni valamit?",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Mondja el, mi hiányzik, mi akadályoz vagy mi segít ezen a ponton. Kevesebb mint egy percet vesz igénybe.</p><p>A részvétel önkéntes. Válaszai nem tartalmazzák a nevét. Bejelentkezéskor megadja e-mail-címét, de azt soha nem tároljuk: az elemzésekben egy olyan kód helyettesíti, amely nem fedi fel, ki Ön, így a különböző SmartUrbanity kérdőívekre adott válaszait együtt lehet elemezni. A térképen megjelölt helyet a válaszaival együtt mentjük.</p><p>Elküldés után válaszai a SmartUrbanity kutatásban maradnak. Ezután az alkalmazásban összeállíthat egy dokumentációs csomagot, vagyis egy dokumentumot a bejelentésével és a megjelölt hellyel, amelyet elküldhet a helyért felelős hivatalnak.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Tudjon meg többet a SmartUrbanity projektről</a></p><p>A részvétel önkéntes. A folytatáshoz válaszoljon minden megjelenő kérdésre. Ahol elérhető, választhatja az „Inkább nem válaszolok” lehetőséget.</p>",
+      "#Thank you!": "Köszönjük!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Köszönjük, válaszait mentettük, és azok a SmartUrbanity kutatásban maradnak. Most az alkalmazásban összeállíthat egy dokumentációs csomagot, vagyis egy dokumentumot a bejelentésével és a megjelölt hellyel, amelyet elküldhet a helyért felelős hivatalnak.</p>"
+    },
+    "ar": {
+      "code": "ar",
+      "#Report about a point": "بلاغ عن نقطة",
+      "#SmartUrbanity - Report about a point": "SmartUrbanity - بلاغ عن نقطة",
+      "#Map pin with a warning sign": "دبوس خريطة مع علامة تحذير",
+      "#This point": "هذه النقطة",
+      "#What do you want to tell us about this point?": "ماذا تود أن تخبرنا عن هذه النقطة؟",
+      "#Something is missing here": "ينقص شيء هنا",
+      "#There is an obstacle here": "يوجد عائق هنا",
+      "#There is something useful here": "يوجد شيء مفيد هنا",
+      "#What is missing?": "ما الذي ينقص؟",
+      "#What is here?": "ماذا يوجد هنا؟",
+      "#Public toilet": "مرحاض عام",
+      "#Drinking water": "مياه شرب",
+      "#A place to sit or rest": "مكان للجلوس أو الراحة",
+      "#Bicycle parking": "موقف دراجات",
+      "#Bicycle repair point": "نقطة إصلاح دراجات",
+      "#Charging point": "نقطة شحن",
+      "#Shelter from rain or sun": "مأوى من المطر أو الشمس",
+      "#Signs or information": "لافتات أو معلومات",
+      "#Parking space for people with disabilities": "موقف لذوي الإعاقة",
+      "#Ramp": "منحدر",
+      "#Lift or stairlift": "مصعد أو مصعد درج",
+      "#Something else": "شيء آخر",
+      "#What else?": "ماذا أيضاً؟",
+      "#What kind of obstacle is it?": "ما نوع العائق؟",
+      "#A step or kerb": "درجة أو حافة رصيف",
+      "#A narrow or broken pavement": "رصيف ضيق أو متضرر",
+      "#Something in the way": "شيء يعترض الطريق",
+      "#A difficult crossing": "عبور صعب",
+      "#Works or a closure": "أشغال أو إغلاق",
+      "#Is it always there?": "هل هو موجود دائماً؟",
+      "#Yes, it is permanent": "نعم، دائم",
+      "#No, it is temporary": "لا، مؤقت",
+      "#Can it be used?": "هل يمكن استخدامه؟",
+      "#Yes, it works": "نعم، يعمل",
+      "#No, it cannot be used": "لا، غير صالح للاستخدام",
+      "#Who is it a problem for? (Select all that apply)": "لمن يمثل مشكلة؟ (يمكن اختيار أكثر من إجابة)",
+      "#People using a wheelchair or a walker": "مستخدمو الكرسي المتحرك أو المشّاية",
+      "#People with a pushchair": "من لديهم عربة أطفال",
+      "#People who see poorly": "ضعاف البصر",
+      "#People who walk with difficulty": "من يمشون بصعوبة",
+      "#Everyone": "الجميع",
+      "#Do you want to add anything?": "هل تود إضافة شيء؟",
+      "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>يُرجى إخبارنا بما ينقص أو يعيق أو يساعد في هذه النقطة. يستغرق الأمر أقل من دقيقة.</p><p>المشاركة طوعية. لا تتضمن إجاباتك اسمك. يُدخَل عنوان بريدك الإلكتروني عند تسجيل الدخول، لكنه لا يُحفظ أبدًا: ففي التحليلات يُستبدل برمز لا يكشف هويتك، بحيث يمكن تحليل إجاباتك على استبيانات SmartUrbanity المختلفة معًا. يُحفظ المكان المحدد على الخريطة مع إجاباتك.</p><p>بعد الإرسال، تبقى إجاباتك ضمن بحث SmartUrbanity. بعد ذلك، يمكنك من التطبيق إعداد ملف أدلة، أي مستند يتضمن بلاغك والمكان المحدد، لإرساله إلى الجهة المسؤولة عن هذا المكان.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">المزيد من المعلومات عن SmartUrbanity</a></p><p>المشاركة طوعية. للمتابعة، أجب عن كل سؤال ظاهر. حيثما يتوفر الخيار، يمكنك اختيار «أفضّل عدم الإجابة».</p>",
+      "#Thank you!": "شكرًا لك!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>شكرًا لك، تم حفظ إجاباتك وهي تبقى ضمن بحث SmartUrbanity. يمكنك الآن من التطبيق إعداد ملف أدلة، أي مستند يتضمن بلاغك والمكان المحدد، لإرساله إلى الجهة المسؤولة عن هذا المكان.</p>"
+    }
+  },
+  "id": "smarturbanity_geolocated_element_report",
+  "db_set": "questionnaires",
+  "response_format": "planeasy.response",
+  "response_schema_version": "2.0",
+  "response_kind": "spatial_contribution",
+  "default_language": "en"
+}

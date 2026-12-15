@@ -18,7 +18,7 @@ const readWhole = file => {
 };
 const pilotFile = read('pilots/rome/rome.json');
 const applicationFile = read('pilots/rome/application.json');
-assert.deepEqual(pilotFile.parts, ['./pilots/rome/map.json', './pilots/rome/data_model.json', './pilots/rome/services.json', './pilots/rome/contribution_forms.json', './definitions/perception_publication.json']);
+assert.deepEqual(pilotFile.parts, ['./pilots/rome/map.json', './pilots/rome/data_model.json', './pilots/rome/services.json', './pilots/rome/contribution_forms.json']);
 assert.deepEqual(applicationFile.parts, ['./pilots/rome/app_look.json', './pilots/rome/reports.json']);
 const pilot = JSON.parse(JSON.stringify(readWhole('pilots/rome/rome.json')));
 const application = JSON.parse(JSON.stringify(readWhole('pilots/rome/application.json')));

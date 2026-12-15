@@ -15,6 +15,9 @@
       }
     },
     "data_bbox_buffer_meters": 1000,
+    "point_reports": {
+      "temporary_obstacle_visible_days": 30
+    },
     "data_bbox": [
       12.22488438786681,
       41.82752843573868,
@@ -62,6 +65,17 @@
             {"selectors": [{"property": "osm.crossing:markings", "values": ["no"]}], "value": "unmarked"},
             {"selectors": [{"property": "osm.crossing", "values": ["marked", "zebra", "uncontrolled"]}], "value": "marked_no_signal"},
             {"selectors": [{"property": "osm.crossing:markings", "values": ["yes", "zebra", "lines", "dashes", "dots", "ladder", "ladder:skewed", "ladder:paired", "surface", "pictograms"]}], "value": "marked_no_signal"}
+          ]
+        },
+        {
+          "property": "crossing_type",
+          "cases": [
+            {"selectors": [{"property": "osm.crossing", "values": ["traffic_signals", "toucan", "pelican", "pegasus"]}, {"property": "osm.crossing:island", "values": ["yes"]}], "value": "signal_with_island"},
+            {"selectors": [{"property": "osm.crossing:signals", "values": ["yes"]}, {"property": "osm.crossing:island", "values": ["yes"]}], "value": "signal_with_island"},
+            {"selectors": [{"property": "osm.crossing", "values": ["traffic_signals", "toucan", "pelican", "pegasus"]}], "value": "signal"},
+            {"selectors": [{"property": "osm.crossing:signals", "values": ["yes"]}], "value": "signal"},
+            {"selectors": [{"property": "osm.crossing", "values": ["unmarked"]}], "value": "unmarked"},
+            {"selectors": [{"property": "osm.crossing:markings", "values": ["no"]}], "value": "unmarked"}
           ]
         },
         {
@@ -159,6 +173,7 @@
           "bike_access",
           "crossing_kind",
           "crossing_users",
+          "crossing_type",
           "osm.crossing:island",
           "osm.tactile_paving",
           "osm.traffic_signals:sound",
