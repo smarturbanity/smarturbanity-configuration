@@ -13,3 +13,7 @@ This branch also contains the whole of `lory/location-report-redesign` (short st
 Requires the companion PlanEasy Framework branch `lory/hub-element-report`; merge the two together.
 
 Validation: every tracked JSON parses; the framework's Access Hub tests run against this branch.
+
+The street, crossing and improvement forms open at the versions the redesign published
+(7.0.0, 7.0.0 and 4.0.1): `pilots/rome/contribution_forms.json` still named the old ones,
+so the application refused them.
