@@ -48,6 +48,17 @@ const schedule = read('pilots/rome/survey_campaigns.json');
 for (const container of Object.values(schedule.containers)) {
   for (const id of container.campaignIds) assert.ok(schedule.campaigns[id], 'Unknown campaign: ' + id);
 }
+// The other pilots have not started: every form is listed as coming soon and none can be answered yet.
+for (const other of ['izmir', 'karlsruhe', 'lyon', 'zurich']) {
+  const otherSchedule = read(`pilots/${other}/survey_campaigns.json`);
+  assert.deepEqual(read(`pilots/${other}/${other}.json`).content.dataset_files, [`./pilots/${other}/survey_campaigns.json`]);
+  assert.equal(otherSchedule.pilot_id, other);
+  assert.deepEqual(Object.keys(otherSchedule.campaigns), Object.keys(schedule.campaigns).map(id => id.replace(/^rome_/, other + '_')));
+  for (const campaign of Object.values(otherSchedule.campaigns)) {
+    assert.equal(campaign.enabled, false);
+    assert.equal(campaign.publication_state, 'coming-soon');
+  }
+}
 for (const obsolete of ['base.json', 'manifests', 'pilots/rome/index.json', 'pilots/rome/service_subtypes.json']) {
   assert.equal(fs.existsSync(path.join(root, obsolete)), false, 'Retired source still present: ' + obsolete);
 }
