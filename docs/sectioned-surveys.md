@@ -40,8 +40,7 @@ are unchanged. This change does not activate a pilot campaign or deploy the app.
 ## Edit and verify
 
 Edit the current sectioned JSON files directly. There is no composition builder or
-second set of source forms or separate inventory. The verifier reads the catalogue
-and the current questionnaire files directly.
+second set of source forms or separate inventory.
 
 The bundle and language verifiers written for CityMaaS were removed on
 17 December 2026: they counted a fixed number of questions and read files the
