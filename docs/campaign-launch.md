@@ -45,6 +45,6 @@ normal/debug/review combinations; gallery rendering is verified in the app.
 # Report and service blocks
 
 The pilot application configuration owns `settings.applications.smart_urbanity_access_together.accessTogether.contentsAvailability`.
-The existing generic menu and direct-entry guard consume these category booleans: `services`, `connections` and, since 17 December 2026, `streets` are available; `experiences` remains coming soon.
+The existing generic menu and direct-entry guard consume these category booleans: `services`, `connections` and, since 17 December 2026, `streets` are available. There is no `experiences` category any more: point reports are a choice of **Report something here** in Crossings and Streets (`reports.json` routes).
 This moves the current rollout policy to its source without closing previously authorized features. The app must not maintain a second pilot-specific availability list.
 
