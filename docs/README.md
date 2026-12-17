@@ -14,9 +14,8 @@ compatibility or migrations. This is a [definitive decision](open-issues-decisio
 
 The 16 sectioned mode questionnaires under `forms/surveys/` are the sole source
 of their questions and translations. Small source forms, composition specifications
-and their builder have been removed. Edit the active files directly and run the
-sectioned-survey verifier, which reads the catalogue and active files directly.
-There is no separate inventory to maintain.
+and their builder have been removed. Edit the active files directly; there is no
+separate inventory to maintain.
 
 ## Decision and change history
 

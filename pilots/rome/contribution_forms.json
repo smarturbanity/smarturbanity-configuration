@@ -13,7 +13,7 @@
         "target_entity_group": "segments",
         "questionnaire": {
           "id": "street_segment_assessment",
-          "version": "7.0.0",
+          "version": "7.1.0",
           "path": {
             "url": "./forms/locationReports/street_segment_assessment.json"
           }
@@ -39,7 +39,7 @@
         "target_entity_group": "connections",
         "questionnaire": {
           "id": "street_connection_assessment",
-          "version": "7.0.0",
+          "version": "7.1.0",
           "path": {
             "url": "./forms/locationReports/street_connection_assessment.json"
           }
@@ -55,7 +55,7 @@
       },
       {
         "id": "missing_network_link_report",
-        "enabled": true,
+        "enabled": false,
         "publication_state": "published",
         "view_id": "infrastructure",
         "contribution_type": "report",
@@ -105,7 +105,7 @@
       },
       {
         "id": "missing_network_connection_report",
-        "enabled": true,
+        "enabled": false,
         "publication_state": "published",
         "view_id": "infrastructure",
         "contribution_type": "report",
@@ -226,15 +226,15 @@
         "response_destination": {
           "type": "database",
           "server": "smarturbanity_spatial_address",
-          "path": "/api/v1/entity-groups/services",
+          "path": "/api/v1/entity-groups/feedback_contributions",
           "map_response": "entity_group_record",
-          "collection": "services",
+          "collection": "feedback_contributions",
           "envelope": "array"
         }
       },
       {
         "id": "improvement_proposal",
-        "enabled": true,
+        "enabled": false,
         "publication_state": "published",
         "view_id": "infrastructure",
         "contribution_type": "proposal",
