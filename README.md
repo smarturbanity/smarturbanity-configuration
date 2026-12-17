@@ -118,7 +118,7 @@ directory; the files in `definitions/` are read by their own paths. There is no 
 per-pilot index or separate service-subtype copy.
 
 A pilot marked `"status": "draft"` in the CityMaaS pilot list is a draft: CityMaaS offers it only in
-development and test, never in production. Karlsruhe, İzmir, Lyon and the Greater Zurich Area
+development and test, never in production. Karlsruhe, İzmir, Lyon and Thurgau (Greater Zurich Area)
 are drafts with only their identity, language, map centre and the shared consent
 rules; each grows its own topic files as its pilot is prepared.
 
@@ -414,7 +414,7 @@ When a form is offered is pilot configuration, not part of the form. Each pilot 
 - `area` limits a campaign to a place: `{"type": "circle", "center": {"lat": ..., "lon": ...}, "radius_m": ...}` or `{"type": "area_group", "area_group_id": ..., "area_ids": [...]}` from `data_model.area_groups`.
 - When at least one active campaign is `exclusive`, only the forms of the active exclusive campaigns are offered; otherwise the forms of all active campaigns are offered. Campaigns sharing a `group` belong to the same event. If a form is in several active campaigns, the one with the highest `priority` decides its window.
 - `publication_state: "coming-soon"` keeps a campaign closed with the label **Coming soon** and no date, whatever its window; remove it to let the dates decide.
-- İzmir, Karlsruhe, Lyon and Zurich have not started: their calendars carry a placeholder start date (1 March 2027) and the same campaigns as Rome, all marked `coming-soon`, so their forms appear as coming soon and none can be answered. Replace the date and remove `coming-soon` when each pilot is scheduled.
+- İzmir, Karlsruhe, Lyon and Thurgau have not started: their calendars carry a placeholder start date (1 March 2027) and the same campaigns as Rome, all marked `coming-soon`, so their forms appear as coming soon and none can be answered. Replace the date and remove `coming-soon` when each pilot is scheduled.
 - While `pilot_period.start_date` is `null`, every campaign without dates of its own is open. Debug and review modes in the application code show every form, marked with its schedule status.
 - A form card shows when its window ends ("until 24 Oct", "extended until ...", "opens on ...", "always available") and the form's `estimated_minutes`. Responses should record the id of the campaign through which the form was shown in their `campaign` metadata.
 
