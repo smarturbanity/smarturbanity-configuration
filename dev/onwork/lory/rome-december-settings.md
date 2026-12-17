@@ -7,7 +7,8 @@ Streets open in Access Together; the point-report campaign opens on 17 December
 2026; fault reports, the missing connection and path reports (with the closed
 passage route that uses the same form) and the improvement proposal are off; Rome
 sets the "What can I reach" time bands to 5, 15, 30 and 60 minutes in
-`accessibility_thresholds.reach_minutes`.
+`accessibility_thresholds.reach_minutes`. The street and crossing workflows name
+version 7.1.0, matching their forms since the improvement-priority question.
 
 Completed. Checked: the PlanEasy configuration tests read this folder
 (SMARTURBANITY_CONFIGURATION) and pass, except the one that lists Rome's report

@@ -9,7 +9,10 @@ Source: `lory/rome-december-settings`. Target: `main`.
 3. **Fewer report types.** "Report something here" no longer offers a fault for the
    office, a closed passage, a missing connection or path, or an improvement idea;
    the three forms behind them are disabled. They may return with the Digital Lab.
-4. **Time bands.** "What can I reach" offers 5, 15, 30 and 60 minutes in Rome
+4. **Street and crossing assessments load.** Their workflows name version 7.1.0,
+   the version of the forms since the improvement-priority question; with 7.0.0
+   the applications would refuse the newer forms.
+5. **Time bands.** "What can I reach" offers 5, 15, 30 and 60 minutes in Rome
    (`accessibility_thresholds.reach_minutes`).
 
 Needs the PlanEasy release from `lory/december-decisions-alignment`: older code
