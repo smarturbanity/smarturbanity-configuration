@@ -37,8 +37,8 @@ Verified locally against CityMaaS candidate 9806e2ca796b3ea8ec5778c4c64abf7fd48f
 - Survey bundles, language ownership, illustrations and six mutation/regression
   tests pass. Existing location-context and trip-company checks are also run.
 
-Reproduce with `node tools/verify_profile_browser.cjs <CityMaaS checkout>` and
-`node tools/verify_profile_app.cjs <CityMaaS checkout> <local Access Together URL>`.
+The scripts used for these checks needed the archived CityMaaS checkout and
+were removed on 17 December 2026; PlanEasy's tests now cover the profile.
 Set `CHROME_PATH` only when using an installed Chrome instead of Playwright's
 browser. The full-page check requires the app's local preview already running;
 it does not change that preview's source configuration or pin. Local screenshots

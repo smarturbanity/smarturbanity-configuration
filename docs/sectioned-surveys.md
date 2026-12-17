@@ -43,15 +43,9 @@ Edit the current sectioned JSON files directly. There is no composition builder 
 second set of source forms or separate inventory. The verifier reads the catalogue
 and the current questionnaire files directly.
 
-`node tools/verify_survey_bundles.mjs <path-to-QuestionnaireConditions.js>` checks
-the actual consumer's conditions, conditional order and total question coverage, distinct translated
-option labels, privacy text, catalogue/campaign links and follow-up cycles. It also
-rejects extra mode questionnaire files outside the 16 current forms. Pass the maintained
-CityMaaS `CityMaasRoot/Questionnaires/QuestionnaireConditions.js`.
-
-`node tools/verify_survey_bundles.test.mjs <path-to-QuestionnaireConditions.js>`
-runs isolated regression checks for a valid catalogue, a reintroduced small form,
-a lost question and a broken screening gate.
+The bundle and language verifiers written for CityMaaS were removed on
+17 December 2026: they counted a fixed number of questions and read files the
+archived CityMaaS checkout had, so they no longer ran against PlanEasy.
 
 Cleanup checkpoint `7c4ade6` kept all 16 active files byte-identical, with 51 sections,
 258 questions, 38 total catalogue forms and eight languages. Profile, household,
@@ -97,6 +91,4 @@ wording, custom answers and their translations remain owned by the survey files.
 This also applies when the standard choice is explicitly written in the schema:
 its translation still belongs to the framework. Keep its answer value unchanged.
 
-`node tools/verify_questionnaire_languages.mjs <path-to-QuestionnaireRevision.js>`
-uses the actual app text tags, checks survey English text coverage and verifies
-that standard choices are supplied by the framework for every survey language.
+PlanEasy supplies the standard choices in every survey language.

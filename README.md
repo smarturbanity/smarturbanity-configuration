@@ -134,8 +134,6 @@ embedded `datasets` and code-owned defaults. Readers that expect the former
 receive the same code-owned defaults separately from this repository. This branch
 does not update or deploy either consumer.
 
-See [the migration and verification record](docs/pilot-configuration-refresh.md).
-
 ## Shared definitions
 
 `definitions/` contains configuration that belongs to the common SmartUrbanity model rather than to a specific pilot.
