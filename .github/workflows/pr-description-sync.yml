@@ -1,0 +1,39 @@
+name: PR description sync
+
+# Copies dev/pull-requests/<branch>.md into the pull request description, between markers.
+# A hand edit is kept: on "edited" it runs only while the description is empty or still has the markers.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-description-sync-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.pull_request.body == null || github.event.pull_request.body == '' ||
+      contains(github.event.pull_request.body, '<!-- PR_SUMMARY_START -->'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            dev/pull-requests
+            tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy the description
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/pr-description.mjs

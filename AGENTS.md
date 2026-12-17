@@ -19,6 +19,13 @@ start from `origin/main` and a remote branch that diverged. New images such as s
 and figures are allowed. Full checks run only on the final version before merge, when Lory
 asks. Lory opens and merges the pull requests.
 
+`dev/pull-requests/<owner>/<purpose>.md` is the source of the pull request description; never
+write the description on GitHub. It syncs between `<!-- PR_SUMMARY_START -->` markers, keeping
+text outside them: after each successful `node tools/agent-push.mjs` (with `gh`, when a pull
+request is open; otherwise an INFO line) and on pull request events through
+`.github/workflows/pr-description-sync.yml`. Updating the branch's own open pull request
+description is the only GitHub write agents make.
+
 ## Pull request descriptions
 
 Pull request descriptions (`dev/pull-requests/<branch>.md`) are written to be read in 30 seconds, also by a reader with ADHD:

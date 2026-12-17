@@ -2,6 +2,7 @@ import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import fs from "node:fs";
 import path from "node:path";
+import {updateOpenPullRequest} from "./pr-description.mjs";
 
 const DESTINATION = "https://github.com/smarturbanity/smarturbanity-configuration.git";
 const PRIVATE_PATH = /(?:^|\/)(?:\.env(?!\.example(?:$|\/))(?:\.[^/]*)?|\.local|\.tmp|\.aws|\.ssh|\.cache|\.worktrees|Datafiles|node_modules|coverage|logs?|dist|build)(?:\/|$)|(?:^|\/)(?:id_rsa|id_ed25519|credentials[^/]*)$|\.(?:pem|p12|pfx|key|jsonl|bundle|sqlite|db|log|tmp|bak)$/i;
@@ -73,6 +74,7 @@ function main(args) {
   if (checkpoint(root, branch).head !== first.head) throw Error("Branch changed before push");
   if (git(root, ["push", "origin", branch], true).status !== 0) throw Error("Push rejected; no force or repair attempted");
   console.log(`PUSHED · origin/${branch} · ${first.head}`);
+  console.log(updateOpenPullRequest(root, branch, first.head, DESTINATION.replace(/^https:\/\/github\.com\/|\.git$/g, "")));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
