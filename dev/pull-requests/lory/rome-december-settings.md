@@ -12,9 +12,11 @@ Source: `lory/rome-december-settings`. Target: `main`.
 4. **Street and crossing assessments load.** Their workflows name version 7.1.0,
    the version of the forms since the improvement-priority question; with 7.0.0
    the applications would refuse the newer forms.
-5. **Time bands.** "What can I reach" offers 5, 15, 30 and 60 minutes in Rome
-   (`accessibility_thresholds.reach_minutes`).
+5. **Time bands.** "What can I reach" and Reach Explorer offer 5, 15, 30 and 60
+   minutes in Rome, 15 first (`accessibility_thresholds.reach_minutes`).
 
 Needs the PlanEasy release from `lory/december-decisions-alignment`: older code
-ignores the time bands and keeps Streets locked. `versions.json` is unchanged:
+ignores the time bands and keeps Streets locked. Services without a source keep
+counting as confirmed in Rome until someone doubts them (the default of
+`access_lab.services.count_unsourced`). `versions.json` is unchanged:
 installations read this commit only when their row moves to it.
