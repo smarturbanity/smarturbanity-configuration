@@ -18,3 +18,14 @@ JSON, files over 5 MiB, links and submodules, unsafe filenames, a branch that do
 start from `origin/main` and a remote branch that diverged. New images such as screenshots
 and figures are allowed. Full checks run only on the final version before merge, when Lory
 asks. Lory opens and merges the pull requests.
+
+## Pull request descriptions
+
+Pull request descriptions (`dev/pull-requests/<branch>.md`) are written to be read in 30 seconds, also by a reader with ADHD:
+
+1. One top sentence on what changes for the people who use it.
+2. A "What you need to do" checklist: merge order, prerequisites, decisions, or "Nothing".
+3. Short headed sections of at most about five bullets, each starting with a **bold key phrase**, one idea per short sentence.
+4. No paragraph over two or three lines; plain words.
+5. Technical names (branches, commits, files, commands) only in a final collapsed `<details>` block.
+6. Honest checks, for example "Not yet verified; full checks on the final version".
