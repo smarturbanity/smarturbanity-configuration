@@ -18,6 +18,7 @@ JSON, files over 5 MiB, links and submodules, unsafe filenames, a branch that do
 start from `origin/main` and a remote branch that diverged. New images such as screenshots
 and figures are allowed. Full checks run only on the final version before merge, when Lory
 asks. Lory opens and merges the pull requests.
+Fixing a failing test: rerun only that test at once (for example Playwright `--grep` or `file:line`), not its whole spec or suite, and run the affected set once at the end. One passing run is enough: never repeat runs to prove stability; report a test that looks flaky instead.
 
 `dev/pull-requests/<owner>/<purpose>.md` is the source of the pull request description; never
 write the description on GitHub. It syncs between `<!-- PR_SUMMARY_START -->` markers, keeping
