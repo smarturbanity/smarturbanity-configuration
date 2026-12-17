@@ -14,6 +14,10 @@ Source: `lory/rome-december-settings`. Target: `main`.
    the applications would refuse the newer forms.
 5. **Time bands.** "What can I reach" and Reach Explorer offer 5, 15, 30 and 60
    minutes in Rome, 15 first (`accessibility_thresholds.reach_minutes`).
+6. **Service opportunities go with the other contributions.** The published
+   questionnaire `smarturbanity_service_opportunities` is saved in
+   `feedback_contributions` like every other questionnaire, no longer in
+   `/entity-groups/services`; the spatial mock drops its diversion separately.
 
 Needs the PlanEasy release from `lory/december-decisions-alignment`: older code
 ignores the time bands and keeps Streets locked. Services without a source keep
