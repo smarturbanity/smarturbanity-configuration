@@ -18,9 +18,23 @@ Source: `lory/rome-december-settings`. Target: `main`.
    questionnaire `smarturbanity_service_opportunities` is saved in
    `feedback_contributions` like every other questionnaire, no longer in
    `/entity-groups/services`; the spatial mock drops its diversion separately.
+7. **The pilot dates open the campaigns.** The survey campaigns of every pilot
+   no longer carry `enabled`: a campaign opens on the pilot start date, or on
+   its own dates, and `coming-soon` keeps the unfinished ones closed. Keys that
+   only repeated the defaults (`priority: 0`, empty windows, `area: null`,
+   `exclusive: false`, empty containers, `end_date: null`, `config_version`) are
+   gone. Nothing changes for people in Rome; in the four pilots not yet started
+   the profile questionnaires now name their campaign.
+8. **Old files removed.** The working notes and texts of merged branches, the
+   checks that needed the archived CityMaaS checkout, the questionnaire list page
+   with its assets, and three notes of finished work. No application or the
+   spatial mock read any of them.
+9. **Branch names.** A new `AGENTS.md` asks agents to name every branch
+   `<owner>/<purpose>` and its folder `<owner>--<purpose>`.
 
 Needs the PlanEasy release from `lory/december-decisions-alignment`: older code
-ignores the time bands and keeps Streets locked. Services without a source keep
+ignores the time bands and keeps Streets locked, and code that ignores `coming-soon`
+would open the campaigns that no longer say `enabled: false`. Services without a source keep
 counting as confirmed in Rome until someone doubts them (the default of
 `access_lab.services.count_unsourced`). `versions.json` is unchanged:
 installations read this commit only when their row moves to it.
