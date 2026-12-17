@@ -19,14 +19,13 @@ form belongs to exactly one campaign.
   metadata, never campaign names or questionnaire-ID prefixes. This does not
   change availability or automatically hide general campaigns when filtering.
 
-- `enabled: false` continues to deny starting a form, including through direct
-  links or follow-up offers. `publication_state: "coming-soon"` on a disabled
-  campaign explicitly requests the label **Coming soon**, without an opening date.
+- `publication_state: "coming-soon"` keeps a campaign closed, including through
+  direct links or follow-up offers, and requests the label **Coming soon**,
+  without an opening date. The campaigns no longer carry `enabled`: the pilot
+  start date and the campaign window decide the rest.
 - This publication metadata does not grant access and is not a scheduled opening.
   The renderer can expose such a campaign as `upcoming` with `startsOn: null`;
   it must not substitute the pilot start date or invent another date.
-- Missing publication metadata preserves existing campaign behavior. A disabled
-  campaign without this metadata is not automatically a coming-soon campaign.
 - Debug visibility is application-code policy. The pilot must not carry a
   `show_all_in_debug` option. Normal availability remains controlled by the
   campaign calendar; the app owns its debug/review preview behavior and tests.
@@ -34,18 +33,15 @@ form belongs to exactly one campaign.
   in normal use. A closed follow-up must not be offered after profile or first
   walking submission outside the code-owned debug/review behavior.
 
-The current application adapter needs the generic coming-soon presentation
-support. Older consumers safely keep these disabled campaigns closed but may hide
-them. Application rendering, integration, bundle pin and app verification belong
+The application must support `coming-soon` (PlanEasy does): a consumer that
+ignores it would open these campaigns now that they no longer carry `enabled: false`. Application rendering, integration, bundle pin and app verification belong
 to the app owner. This source change does not deploy the app, change answers or
 storage, or activate the separate pilot-configuration refactoring branch.
 
 ## Verification
 
-Run `node tools/verify_campaign_launch.mjs <CityMaaS-checkout>` to exercise the
-actual campaign consumer against all catalogue entries, verify that follow-up
-targets remain closed, and check normal/debug/review combinations and dates
-before/after the pilot start. Gallery rendering is verified in the app integration.
+PlanEasy's campaign tests exercise the consumer, the follow-up targets and the
+normal/debug/review combinations; gallery rendering is verified in the app.
 # Report and service blocks
 
 The pilot application configuration owns `settings.applications.smart_urbanity_access_together.accessTogether.contentsAvailability`.
