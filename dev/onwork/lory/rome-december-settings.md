@@ -1,0 +1,17 @@
+# Apply the 17 December 2026 decisions to the Rome configuration
+
+Owner: Lory. Scope: the Rome pilot files only. The primary checkout stays on main.
+Branch `lory/rome-december-settings` from main 1100418.
+
+Streets open in Access Together; the point-report campaign opens on 17 December
+2026; fault reports, the missing connection and path reports (with the closed
+passage route that uses the same form) and the improvement proposal are off; Rome
+sets the "What can I reach" time bands to 5, 15, 30 and 60 minutes in
+`accessibility_thresholds.reach_minutes`.
+
+Completed. Checked: the PlanEasy configuration tests read this folder
+(SMARTURBANITY_CONFIGURATION) and pass, except the one that lists Rome's report
+routes, which expects the old list until PlanEasy moves its pin. The repository
+tools expect the old CityMaaS application layout and were not run. Open: the
+PlanEasy release that reads `reach_minutes` and opens Streets
+(`lory/december-decisions-alignment`); `versions.json` moves only after it.

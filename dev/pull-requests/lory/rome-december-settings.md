@@ -1,0 +1,17 @@
+# Apply the 17 December 2026 decisions to the Rome configuration
+
+Source: `lory/rome-december-settings`. Target: `main`.
+
+1. **Streets open.** People in Rome can open Streets in Access Together and assess
+   a street after saying it is there, like a crossing.
+2. **Point reports open now.** The Rome point-report campaign starts on 17 December
+   2026 instead of 1 February 2027, so the form is accepted today.
+3. **Fewer report types.** "Report something here" no longer offers a fault for the
+   office, a closed passage, a missing connection or path, or an improvement idea;
+   the three forms behind them are disabled. They may return with the Digital Lab.
+4. **Time bands.** "What can I reach" offers 5, 15, 30 and 60 minutes in Rome
+   (`accessibility_thresholds.reach_minutes`).
+
+Needs the PlanEasy release from `lory/december-decisions-alignment`: older code
+ignores the time bands and keeps Streets locked. `versions.json` is unchanged:
+installations read this commit only when their row moves to it.

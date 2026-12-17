@@ -49,6 +49,6 @@ before/after the pilot start. Gallery rendering is verified in the app integrati
 # Report and service blocks
 
 The pilot application configuration owns `settings.applications.smart_urbanity_access_together.accessTogether.contentsAvailability`.
-The existing generic menu and direct-entry guard consume these category booleans: `services` and `connections` remain available; `experiences` and `streets` remain coming soon.
+The existing generic menu and direct-entry guard consume these category booleans: `services`, `connections` and, since 17 December 2026, `streets` are available; `experiences` remains coming soon.
 This moves the current rollout policy to its source without closing previously authorized features. The app must not maintain a second pilot-specific availability list.
 
