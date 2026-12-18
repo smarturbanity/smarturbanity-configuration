@@ -2,7 +2,8 @@ After "No, correct it" on a street or a crossing in Rome, people now say what is
 
 ## What you need to do
 
-- [ ] **Merge after the app check.** The app must open the right form for a street and for a crossing; nothing else is needed in the app.
+- [ ] **Merge when you like.** The app already opens the right form for a street and for a crossing.
+- [ ] **Know one app gap.** Access Together still makes every crossing question required, so there the last question is not optional yet. A small app change fixes it.
 - [ ] **Then move versions.json** to this commit for Rome.
 
 ## What changes for citizens
