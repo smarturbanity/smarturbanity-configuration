@@ -1,0 +1,684 @@
+{
+    "questionnaire": {
+        "name": "Fix this crossing",
+        "questionnaire_id": "smarturbanity_connection_correction_report",
+        "questionnaire_version": "1.0.0",
+        "project": "SmartUrbanity",
+        "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/smarturbanity_missing_network_element_report.svg",
+        "image_alt": "#Street with a missing section and a plus sign",
+        "estimated_minutes": 1,
+        "options": {
+            "review_mode": true
+        },
+        "sections": [
+            {
+                "title": "Fix this crossing",
+                "questions": [
+                    {
+                        "text": "What is wrong with this crossing?",
+                        "answer_key": "correction_reason",
+                        "question_type": "single_option",
+                        "checks_inline": false,
+                        "required": true,
+                        "options": [
+                            {
+                                "text": "It is not there",
+                                "value": "not_there"
+                            },
+                            {
+                                "text": "It is closed or blocked for now (roadworks, construction site)",
+                                "value": "temporarily_closed"
+                            },
+                            {
+                                "text": "It is in the wrong place",
+                                "value": "wrong_location"
+                            },
+                            {
+                                "text": "Some of its information is wrong (type of crossing)",
+                                "value": "wrong_information"
+                            },
+                            {
+                                "text": "It is hard or impossible to cross",
+                                "value": "not_accessible"
+                            }
+                        ],
+                        "question_id": "crossing_correction_reason",
+                        "question_version": "1.0.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true
+                    }
+                ]
+            },
+            {
+                "title": "A few quick details",
+                "questions": [
+                    {
+                        "text": "How did you find out?",
+                        "answer_key": "closed_source",
+                        "question_type": "single_option",
+                        "show_if": {
+                            "correction_reason": [
+                                "not_there"
+                            ]
+                        },
+                        "checks_inline": false,
+                        "required": true,
+                        "options": [
+                            {
+                                "text": "I saw it on site",
+                                "value": "on_site"
+                            },
+                            {
+                                "text": "Someone told me (neighbours, shopkeepers)",
+                                "value": "told_by_someone"
+                            },
+                            {
+                                "text": "I have known for a while, I live or work here",
+                                "value": "local_knowledge"
+                            },
+                            {
+                                "text": "Official source or website",
+                                "value": "official_source"
+                            },
+                            {
+                                "text": "Other",
+                                "value": "other"
+                            }
+                        ],
+                        "question_id": "closed_source",
+                        "question_version": "2.1.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true
+                    },
+                    {
+                        "text": "Do you know until when it is closed?",
+                        "answer_key": "closed_until",
+                        "question_type": "text",
+                        "show_if": {
+                            "correction_reason": [
+                                "temporarily_closed"
+                            ]
+                        },
+                        "required": true,
+                        "question_id": "closed_until",
+                        "question_version": "2.1.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true
+                    },
+                    {
+                        "text": "How far is it from the marked place?",
+                        "answer_key": "location_distance",
+                        "question_type": "single_option",
+                        "show_if": {
+                            "correction_reason": [
+                                "wrong_location"
+                            ]
+                        },
+                        "checks_inline": false,
+                        "required": true,
+                        "options": [
+                            {
+                                "text": "Less than 50 m",
+                                "value": "less_than_50m"
+                            },
+                            {
+                                "text": "50–200 m",
+                                "value": "50_200m"
+                            },
+                            {
+                                "text": "200–500 m",
+                                "value": "200_500m"
+                            },
+                            {
+                                "text": "More than 500 m",
+                                "value": "more_than_500m"
+                            }
+                        ],
+                        "question_id": "location_distance",
+                        "question_version": "3.0.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true,
+                        "add_i_dont_know": true,
+                        "answer_scale": "score"
+                    },
+                    {
+                        "text": "Where is it really?",
+                        "answer_key": "real_location",
+                        "question_type": "text",
+                        "show_if": {
+                            "correction_reason": [
+                                "wrong_location"
+                            ]
+                        },
+                        "required": true,
+                        "placeholder": "Address or a short description",
+                        "question_id": "real_location",
+                        "question_version": "2.1.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true
+                    },
+                    {
+                        "text": "What kind of crossing is this?",
+                        "answer_key": "crossing_type",
+                        "question_type": "single_option",
+                        "checks_inline": false,
+                        "required": true,
+                        "question_id": "crossing_type",
+                        "question_version": "1.0.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true,
+                        "add_i_dont_know": true,
+                        "prefill_from": "element.crossing_type",
+                        "help": "We suggest the kind of crossing from the map: confirm it or change it.",
+                        "options": [
+                            {
+                                "text": "Zebra crossing without traffic lights on a small street",
+                                "value": "zebra_small_street",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            },
+                            {
+                                "text": "Zebra crossing without traffic lights on an avenue",
+                                "value": "zebra_avenue",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            },
+                            {
+                                "text": "Traffic lights",
+                                "value": "signal",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            },
+                            {
+                                "text": "Traffic lights with an island in the middle",
+                                "value": "signal_with_island",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            },
+                            {
+                                "text": "Crossing over tram tracks",
+                                "value": "tram_tracks",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            },
+                            {
+                                "text": "Underpass or footbridge",
+                                "value": "underpass_or_overpass",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            },
+                            {
+                                "text": "Junction without a zebra crossing",
+                                "value": "unmarked",
+                                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+                            }
+                        ],
+                        "show_if": {
+                            "correction_reason": [
+                                "wrong_information"
+                            ]
+                        }
+                    },
+                    {
+                        "text": "What is the correct information?",
+                        "answer_key": "correct_information",
+                        "question_type": "textarea",
+                        "show_if": {
+                            "correction_reason": [
+                                "wrong_information"
+                            ]
+                        },
+                        "required": true,
+                        "question_id": "correct_information",
+                        "question_version": "2.1.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true
+                    },
+                    {
+                        "text": "What stops you?",
+                        "answer_key": "crossing_barriers",
+                        "question_type": "multiple_options",
+                        "checks_inline": false,
+                        "required": true,
+                        "question_id": "crossing_barriers",
+                        "question_version": "1.0.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true,
+                        "show_if": {
+                            "correction_reason": [
+                                "not_accessible"
+                            ]
+                        },
+                        "add_other": true,
+                        "options": [
+                            {
+                                "text": "Kerb ramp missing, blocked or broken",
+                                "value": "kerb_ramp_problem"
+                            },
+                            {
+                                "text": "Steps or stairs",
+                                "value": "steps_or_stairs"
+                            },
+                            {
+                                "text": "Steep ramp",
+                                "value": "steep_ramp"
+                            },
+                            {
+                                "text": "Lift or escalator out of order",
+                                "value": "lift_or_escalator_broken"
+                            },
+                            {
+                                "text": "No tactile path",
+                                "value": "no_tactile_path"
+                            },
+                            {
+                                "text": "Traffic lights without sound",
+                                "value": "signal_without_sound"
+                            },
+                            {
+                                "text": "Cars on the crossing",
+                                "value": "cars_on_crossing"
+                            },
+                            {
+                                "text": "Faded markings",
+                                "value": "faded_markings"
+                            },
+                            {
+                                "text": "Green light too short",
+                                "value": "green_too_short"
+                            }
+                        ]
+                    },
+                    {
+                        "text": "What should reviewers know about this location?",
+                        "answer_key": "observation_details",
+                        "question_type": "textarea",
+                        "required": false,
+                        "question_id": "observation_details",
+                        "question_version": "2.1.0",
+                        "privacy_classification": "heightened_personal",
+                        "add_prefer_not_to_say": true
+                    }
+                ]
+            }
+        ]
+    },
+    "languages": {
+        "en": {
+            "code": "en",
+            "#Fix this crossing": "Fix this crossing",
+            "#Street with a missing section and a plus sign": "Street with a missing section and a plus sign",
+            "#What is wrong with this crossing?": "What is wrong with this crossing?",
+            "#It is not there": "It is not there",
+            "#It is closed or blocked for now (roadworks, construction site)": "It is closed or blocked for now (roadworks, construction site)",
+            "#It is in the wrong place": "It is in the wrong place",
+            "#Some of its information is wrong (type of crossing)": "Some of its information is wrong (type of crossing)",
+            "#It is hard or impossible to cross": "It is hard or impossible to cross",
+            "#A few quick details": "A few quick details",
+            "#How did you find out?": "How did you find out?",
+            "#I saw it on site": "I saw it on site",
+            "#Someone told me (neighbours, shopkeepers)": "Someone told me (neighbours, shopkeepers)",
+            "#I have known for a while, I live or work here": "I have known for a while, I live or work here",
+            "#Official source or website": "Official source or website",
+            "#Other": "Other",
+            "#Do you know until when it is closed?": "Do you know until when it is closed?",
+            "#How far is it from the marked place?": "How far is it from the marked place?",
+            "#Less than 50 m": "Less than 50 m",
+            "#50–200 m": "50–200 m",
+            "#200–500 m": "200–500 m",
+            "#More than 500 m": "More than 500 m",
+            "#Where is it really?": "Where is it really?",
+            "#Address or a short description": "Address or a short description",
+            "#What kind of crossing is this?": "What kind of crossing is this?",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "We suggest the kind of crossing from the map: confirm it or change it.",
+            "#Zebra crossing without traffic lights on a small street": "Zebra crossing without traffic lights on a small street",
+            "#Zebra crossing without traffic lights on an avenue": "Zebra crossing without traffic lights on an avenue",
+            "#Traffic lights": "Traffic lights",
+            "#Traffic lights with an island in the middle": "Traffic lights with an island in the middle",
+            "#Crossing over tram tracks": "Crossing over tram tracks",
+            "#Underpass or footbridge": "Underpass or footbridge",
+            "#Junction without a zebra crossing": "Junction without a zebra crossing",
+            "#What is the correct information?": "What is the correct information?",
+            "#What stops you?": "What stops you?",
+            "#Kerb ramp missing, blocked or broken": "Kerb ramp missing, blocked or broken",
+            "#Steps or stairs": "Steps or stairs",
+            "#Steep ramp": "Steep ramp",
+            "#Lift or escalator out of order": "Lift or escalator out of order",
+            "#No tactile path": "No tactile path",
+            "#Traffic lights without sound": "Traffic lights without sound",
+            "#Cars on the crossing": "Cars on the crossing",
+            "#Faded markings": "Faded markings",
+            "#Green light too short": "Green light too short",
+            "#What should reviewers know about this location?": "What should reviewers know about this location?"
+        },
+        "it": {
+            "code": "it",
+            "#Fix this crossing": "Correggi questo attraversamento",
+            "#Street with a missing section and a plus sign": "Strada con un tratto mancante e un segno più",
+            "#What is wrong with this crossing?": "Cosa non va in questo attraversamento?",
+            "#It is not there": "Non c'è",
+            "#It is closed or blocked for now (roadworks, construction site)": "Per ora è chiuso o bloccato (lavori, cantiere)",
+            "#It is in the wrong place": "È nel posto sbagliato",
+            "#Some of its information is wrong (type of crossing)": "Alcune sue informazioni sono sbagliate (tipo di attraversamento)",
+            "#It is hard or impossible to cross": "È difficile o impossibile attraversare",
+            "#A few quick details": "Qualche dettaglio rapido",
+            "#How did you find out?": "Come l'hai saputo?",
+            "#I saw it on site": "L'ho visto di persona",
+            "#Someone told me (neighbours, shopkeepers)": "Me l'ha detto qualcuno (persone del vicinato, commercianti)",
+            "#I have known for a while, I live or work here": "Lo so da tempo, abito o lavoro qui",
+            "#Official source or website": "Fonte ufficiale o sito web",
+            "#Other": "Altro",
+            "#Do you know until when it is closed?": "Sai fino a quando resta chiuso?",
+            "#How far is it from the marked place?": "Quanto dista dal punto segnato?",
+            "#Less than 50 m": "Meno di 50 m",
+            "#50–200 m": "50–200 m",
+            "#200–500 m": "200–500 m",
+            "#More than 500 m": "Più di 500 m",
+            "#Where is it really?": "Dov'è davvero?",
+            "#Address or a short description": "Indirizzo o breve descrizione",
+            "#What kind of crossing is this?": "Che attraversamento è?",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "Ti proponiamo il tipo di attraversamento dalla mappa: confermalo o cambialo.",
+            "#Zebra crossing without traffic lights on a small street": "Strisce senza semaforo su una strada piccola",
+            "#Zebra crossing without traffic lights on an avenue": "Strisce senza semaforo su un viale",
+            "#Traffic lights": "Semaforo",
+            "#Traffic lights with an island in the middle": "Semaforo con isola in mezzo",
+            "#Crossing over tram tracks": "Con binari del tram",
+            "#Underpass or footbridge": "Sottopasso o sovrappasso",
+            "#Junction without a zebra crossing": "Incrocio senza strisce",
+            "#What is the correct information?": "Qual è l'informazione corretta?",
+            "#What stops you?": "Cosa te lo impedisce?",
+            "#Kerb ramp missing, blocked or broken": "Discesa mancante, bloccata o rotta",
+            "#Steps or stairs": "Gradini o scale",
+            "#Steep ramp": "Rampa ripida",
+            "#Lift or escalator out of order": "Ascensore o scala mobile guasti",
+            "#No tactile path": "Manca il percorso tattile",
+            "#Traffic lights without sound": "Semaforo senza suono",
+            "#Cars on the crossing": "Auto sulle strisce",
+            "#Faded markings": "Strisce sbiadite",
+            "#Green light too short": "Verde troppo corto",
+            "#What should reviewers know about this location?": "Cosa dovrebbe sapere il gruppo di revisione su questo luogo?"
+        },
+        "fr": {
+            "code": "fr",
+            "#Fix this crossing": "Corriger cette traversée",
+            "#Street with a missing section and a plus sign": "Rue avec un tronçon manquant et un signe plus",
+            "#What is wrong with this crossing?": "Qu’est-ce qui ne va pas avec cette traversée ?",
+            "#It is not there": "Elle n’existe pas",
+            "#It is closed or blocked for now (roadworks, construction site)": "Elle est fermée ou bloquée pour le moment (travaux, chantier)",
+            "#It is in the wrong place": "Elle est au mauvais endroit",
+            "#Some of its information is wrong (type of crossing)": "Certaines de ses informations sont fausses (type de traversée)",
+            "#It is hard or impossible to cross": "Il est difficile ou impossible de traverser",
+            "#A few quick details": "Quelques précisions rapides",
+            "#How did you find out?": "Comment l’avez-vous appris ?",
+            "#I saw it on site": "Je l’ai vu sur place",
+            "#Someone told me (neighbours, shopkeepers)": "Quelqu’un me l’a dit (voisinage, commerces)",
+            "#I have known for a while, I live or work here": "Je le sais depuis un moment, j’habite ou je travaille ici",
+            "#Official source or website": "Source officielle ou site web",
+            "#Other": "Autre",
+            "#Do you know until when it is closed?": "Savez-vous jusqu’à quand elle est fermée ?",
+            "#How far is it from the marked place?": "À quelle distance se trouve-t-elle du point indiqué ?",
+            "#Less than 50 m": "Moins de 50 m",
+            "#50–200 m": "50 à 200 m",
+            "#200–500 m": "200 à 500 m",
+            "#More than 500 m": "Plus de 500 m",
+            "#Where is it really?": "Où se trouve-t-elle réellement ?",
+            "#Address or a short description": "Adresse ou courte description",
+            "#What kind of crossing is this?": "De quel type de traversée s'agit-il ?",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "Nous vous proposons le type de traversée d'après la carte : confirmez-le ou modifiez-le.",
+            "#Zebra crossing without traffic lights on a small street": "Passage piéton sans feux sur une petite rue",
+            "#Zebra crossing without traffic lights on an avenue": "Passage piéton sans feux sur une avenue",
+            "#Traffic lights": "Feux",
+            "#Traffic lights with an island in the middle": "Feux avec un îlot au milieu",
+            "#Crossing over tram tracks": "Traversée de voies de tram",
+            "#Underpass or footbridge": "Passage souterrain ou passerelle",
+            "#Junction without a zebra crossing": "Carrefour sans passage piéton",
+            "#What is the correct information?": "Quelle est l’information correcte ?",
+            "#What stops you?": "Qu'est-ce qui vous en empêche ?",
+            "#Kerb ramp missing, blocked or broken": "Trottoir abaissé absent, bloqué ou abîmé",
+            "#Steps or stairs": "Marches ou escaliers",
+            "#Steep ramp": "Rampe raide",
+            "#Lift or escalator out of order": "Ascenseur ou escalier mécanique en panne",
+            "#No tactile path": "Pas de bande de guidage au sol",
+            "#Traffic lights without sound": "Feux sans signal sonore",
+            "#Cars on the crossing": "Voitures sur le passage piéton",
+            "#Faded markings": "Marquage effacé",
+            "#Green light too short": "Feu vert trop court",
+            "#What should reviewers know about this location?": "Que devraient savoir les personnes chargées de la vérification à propos de cet endroit ?"
+        },
+        "de": {
+            "code": "de",
+            "#Fix this crossing": "Diesen Übergang korrigieren",
+            "#Street with a missing section and a plus sign": "Straße mit einem fehlenden Abschnitt und einem Pluszeichen",
+            "#What is wrong with this crossing?": "Was stimmt mit diesem Übergang nicht?",
+            "#It is not there": "Es gibt ihn nicht",
+            "#It is closed or blocked for now (roadworks, construction site)": "Er ist vorübergehend gesperrt oder blockiert (Bauarbeiten, Baustelle)",
+            "#It is in the wrong place": "Er ist an der falschen Stelle",
+            "#Some of its information is wrong (type of crossing)": "Einige Angaben sind falsch (Art des Übergangs)",
+            "#It is hard or impossible to cross": "Man kommt nur schwer oder gar nicht über die Straße",
+            "#A few quick details": "Ein paar kurze Angaben",
+            "#How did you find out?": "Woher wissen Sie es?",
+            "#I saw it on site": "Ich habe es vor Ort gesehen",
+            "#Someone told me (neighbours, shopkeepers)": "Jemand hat es mir gesagt (Menschen aus der Nachbarschaft, Geschäftsinhabende)",
+            "#I have known for a while, I live or work here": "Ich weiß es schon länger, ich wohne oder arbeite hier",
+            "#Official source or website": "Offizielle Quelle oder Website",
+            "#Other": "Sonstiges",
+            "#Do you know until when it is closed?": "Wissen Sie, bis wann er geschlossen ist?",
+            "#How far is it from the marked place?": "Wie weit ist er von der markierten Stelle entfernt?",
+            "#Less than 50 m": "Weniger als 50 m",
+            "#50–200 m": "50–200 m",
+            "#200–500 m": "200–500 m",
+            "#More than 500 m": "Mehr als 500 m",
+            "#Where is it really?": "Wo ist er wirklich?",
+            "#Address or a short description": "Adresse oder kurze Beschreibung",
+            "#What kind of crossing is this?": "Was für ein Übergang ist das?",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "Wir schlagen die Art des Übergangs anhand der Karte vor: Bestätigen oder ändern Sie sie.",
+            "#Zebra crossing without traffic lights on a small street": "Zebrastreifen ohne Ampel an einer kleinen Straße",
+            "#Zebra crossing without traffic lights on an avenue": "Zebrastreifen ohne Ampel an einer breiten Straße",
+            "#Traffic lights": "Ampel",
+            "#Traffic lights with an island in the middle": "Ampel mit Mittelinsel",
+            "#Crossing over tram tracks": "Übergang über Straßenbahngleise",
+            "#Underpass or footbridge": "Unterführung oder Fußgängerbrücke",
+            "#Junction without a zebra crossing": "Kreuzung ohne Zebrastreifen",
+            "#What is the correct information?": "Was ist die richtige Angabe?",
+            "#What stops you?": "Was hindert Sie?",
+            "#Kerb ramp missing, blocked or broken": "Abgesenkter Bordstein fehlt, ist blockiert oder kaputt",
+            "#Steps or stairs": "Stufen oder Treppen",
+            "#Steep ramp": "Steile Rampe",
+            "#Lift or escalator out of order": "Aufzug oder Rolltreppe außer Betrieb",
+            "#No tactile path": "Kein Leitstreifen für Blinde",
+            "#Traffic lights without sound": "Ampel ohne Tonsignal",
+            "#Cars on the crossing": "Autos auf dem Übergang",
+            "#Faded markings": "Verblasste Markierung",
+            "#Green light too short": "Grün zu kurz",
+            "#What should reviewers know about this location?": "Was sollten die Prüfenden über diesen Ort wissen?"
+        },
+        "tr": {
+            "code": "tr",
+            "#Fix this crossing": "Bu geçidi düzelt",
+            "#Street with a missing section and a plus sign": "Eksik bir bölümü ve artı işareti olan sokak",
+            "#What is wrong with this crossing?": "Bu geçitte yanlış olan ne?",
+            "#It is not there": "Yok",
+            "#It is closed or blocked for now (roadworks, construction site)": "Şu an kapalı veya engellenmiş (yol çalışması, şantiye)",
+            "#It is in the wrong place": "Yanlış yerde",
+            "#Some of its information is wrong (type of crossing)": "Bazı bilgileri yanlış (geçit türü)",
+            "#It is hard or impossible to cross": "Karşıya geçmek zor veya imkânsız",
+            "#A few quick details": "Birkaç kısa ayrıntı",
+            "#How did you find out?": "Bunu nasıl öğrendiniz?",
+            "#I saw it on site": "Yerinde gördüm",
+            "#Someone told me (neighbours, shopkeepers)": "Biri söyledi (komşular, esnaf)",
+            "#I have known for a while, I live or work here": "Bir süredir biliyorum, burada oturuyorum veya çalışıyorum",
+            "#Official source or website": "Resmî kaynak veya web sitesi",
+            "#Other": "Diğer",
+            "#Do you know until when it is closed?": "Ne zamana kadar kapalı olduğunu biliyor musunuz?",
+            "#How far is it from the marked place?": "İşaretlenen yerden ne kadar uzakta?",
+            "#Less than 50 m": "50 m'den az",
+            "#50–200 m": "50–200 m",
+            "#200–500 m": "200–500 m",
+            "#More than 500 m": "500 m'den fazla",
+            "#Where is it really?": "Gerçekte nerede?",
+            "#Address or a short description": "Adres veya kısa açıklama",
+            "#What kind of crossing is this?": "Burası nasıl bir geçit?",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "Geçit türünü haritadan öneriyoruz: onaylayın veya değiştirin.",
+            "#Zebra crossing without traffic lights on a small street": "Küçük bir sokakta ışıksız yaya geçidi",
+            "#Zebra crossing without traffic lights on an avenue": "Bir caddede ışıksız yaya geçidi",
+            "#Traffic lights": "Trafik ışığı",
+            "#Traffic lights with an island in the middle": "Ortasında yaya adası olan trafik ışığı",
+            "#Crossing over tram tracks": "Tramvay raylarının üzerinden geçit",
+            "#Underpass or footbridge": "Alt geçit veya üst geçit",
+            "#Junction without a zebra crossing": "Yaya geçidi olmayan kavşak",
+            "#What is the correct information?": "Doğru bilgi nedir?",
+            "#What stops you?": "Sizi ne engelliyor?",
+            "#Kerb ramp missing, blocked or broken": "Kaldırım rampası yok, kapalı veya kırık",
+            "#Steps or stairs": "Basamaklar veya merdivenler",
+            "#Steep ramp": "Dik rampa",
+            "#Lift or escalator out of order": "Asansör veya yürüyen merdiven bozuk",
+            "#No tactile path": "Görme engelliler için kabartmalı yol yok",
+            "#Traffic lights without sound": "Sesli uyarısı olmayan trafik ışığı",
+            "#Cars on the crossing": "Yaya geçidinde arabalar",
+            "#Faded markings": "Silinmiş çizgiler",
+            "#Green light too short": "Yeşil ışık çok kısa",
+            "#What should reviewers know about this location?": "İnceleyenler bu konum hakkında ne bilmeli?"
+        },
+        "fa": {
+            "code": "fa",
+            "#Fix this crossing": "اصلاح این گذرگاه",
+            "#Street with a missing section and a plus sign": "خیابانی با یک بخش ناقص و علامت به‌علاوه",
+            "#What is wrong with this crossing?": "چه چیزی درباره این گذرگاه نادرست است؟",
+            "#It is not there": "وجود ندارد",
+            "#It is closed or blocked for now (roadworks, construction site)": "فعلاً بسته یا مسدود است (عملیات عمرانی، کارگاه ساختمانی)",
+            "#It is in the wrong place": "در جای اشتباه است",
+            "#Some of its information is wrong (type of crossing)": "برخی از اطلاعات آن نادرست است (نوع گذرگاه)",
+            "#It is hard or impossible to cross": "عبور از آن دشوار یا ناممکن است",
+            "#A few quick details": "چند جزئیات کوتاه",
+            "#How did you find out?": "چطور متوجه شدید؟",
+            "#I saw it on site": "در محل دیدم",
+            "#Someone told me (neighbours, shopkeepers)": "کسی به من گفت (همسایه‌ها، مغازه‌دارها)",
+            "#I have known for a while, I live or work here": "مدتی است می‌دانم، اینجا زندگی یا کار می‌کنم",
+            "#Official source or website": "منبع رسمی یا وب‌سایت",
+            "#Other": "سایر",
+            "#Do you know until when it is closed?": "می‌دانید تا چه زمانی بسته است؟",
+            "#How far is it from the marked place?": "از مکان مشخص‌شده چقدر فاصله دارد؟",
+            "#Less than 50 m": "کمتر از ۵۰ متر",
+            "#50–200 m": "۵۰ تا ۲۰۰ متر",
+            "#200–500 m": "۲۰۰ تا ۵۰۰ متر",
+            "#More than 500 m": "بیش از ۵۰۰ متر",
+            "#Where is it really?": "در واقع کجاست؟",
+            "#Address or a short description": "نشانی یا توضیح کوتاه",
+            "#What kind of crossing is this?": "این چه نوع گذرگاهی است؟",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "نوع گذرگاه را از روی نقشه پیشنهاد می‌کنیم: آن را تأیید کنید یا تغییر دهید.",
+            "#Zebra crossing without traffic lights on a small street": "خط‌کشی عابر پیاده بدون چراغ راهنمایی در خیابان کوچک",
+            "#Zebra crossing without traffic lights on an avenue": "خط‌کشی عابر پیاده بدون چراغ راهنمایی در خیابان بزرگ",
+            "#Traffic lights": "چراغ راهنمایی",
+            "#Traffic lights with an island in the middle": "چراغ راهنمایی با جزیره وسط خیابان",
+            "#Crossing over tram tracks": "گذرگاه روی ریل تراموا",
+            "#Underpass or footbridge": "زیرگذر یا پل عابر پیاده",
+            "#Junction without a zebra crossing": "تقاطع بدون خط‌کشی عابر پیاده",
+            "#What is the correct information?": "اطلاعات درست چیست؟",
+            "#What stops you?": "چه چیزی جلوی شما را می‌گیرد؟",
+            "#Kerb ramp missing, blocked or broken": "رمپ پیاده‌رو نیست، بسته یا خراب است",
+            "#Steps or stairs": "پله یا راه‌پله",
+            "#Steep ramp": "رمپ پرشیب",
+            "#Lift or escalator out of order": "آسانسور یا پله‌برقی خراب",
+            "#No tactile path": "مسیر ویژه نابینایان ندارد",
+            "#Traffic lights without sound": "چراغ راهنمایی بدون صدا",
+            "#Cars on the crossing": "ماشین روی خط‌کشی عابر پیاده",
+            "#Faded markings": "خط‌کشی کم‌رنگ",
+            "#Green light too short": "چراغ سبز خیلی کوتاه",
+            "#What should reviewers know about this location?": "بازبینان باید درباره این مکان چه بدانند؟"
+        },
+        "hu": {
+            "code": "hu",
+            "#Fix this crossing": "Az átkelő javítása",
+            "#Street with a missing section and a plus sign": "Utca egy hiányzó szakasszal és egy pluszjellel",
+            "#What is wrong with this crossing?": "Mi a hiba ezzel az átkelővel?",
+            "#It is not there": "Nincs meg",
+            "#It is closed or blocked for now (roadworks, construction site)": "Jelenleg le van zárva vagy el van torlaszolva (útépítés, építkezés)",
+            "#It is in the wrong place": "Rossz helyen van",
+            "#Some of its information is wrong (type of crossing)": "Néhány adata hibás (az átkelő típusa)",
+            "#It is hard or impossible to cross": "Nehéz vagy lehetetlen átkelni",
+            "#A few quick details": "Néhány gyors részlet",
+            "#How did you find out?": "Honnan tudta meg?",
+            "#I saw it on site": "A helyszínen láttam",
+            "#Someone told me (neighbours, shopkeepers)": "Valaki mondta (szomszédok, boltosok)",
+            "#I have known for a while, I live or work here": "Régóta tudom, itt lakom vagy dolgozom",
+            "#Official source or website": "Hivatalos forrás vagy weboldal",
+            "#Other": "Egyéb",
+            "#Do you know until when it is closed?": "Tudja, meddig van zárva?",
+            "#How far is it from the marked place?": "Milyen messze van a megjelölt helytől?",
+            "#Less than 50 m": "Kevesebb mint 50 m",
+            "#50–200 m": "50–200 m",
+            "#200–500 m": "200–500 m",
+            "#More than 500 m": "Több mint 500 m",
+            "#Where is it really?": "Hol van valójában?",
+            "#Address or a short description": "Cím vagy rövid leírás",
+            "#What kind of crossing is this?": "Milyen átkelő ez?",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "A térkép alapján javaslunk egy átkelőtípust: fogadja el, vagy módosítsa.",
+            "#Zebra crossing without traffic lights on a small street": "Zebra lámpa nélkül, kis utcán",
+            "#Zebra crossing without traffic lights on an avenue": "Zebra lámpa nélkül, sugárúton",
+            "#Traffic lights": "Jelzőlámpa",
+            "#Traffic lights with an island in the middle": "Jelzőlámpa, középen járdaszigettel",
+            "#Crossing over tram tracks": "Átkelő villamossíneken át",
+            "#Underpass or footbridge": "Aluljáró vagy gyalogoshíd",
+            "#Junction without a zebra crossing": "Kereszteződés zebra nélkül",
+            "#What is the correct information?": "Mi a helyes adat?",
+            "#What stops you?": "Mi akadályozza?",
+            "#Kerb ramp missing, blocked or broken": "A süllyesztett járdaszegély hiányzik, el van zárva vagy törött",
+            "#Steps or stairs": "Lépcsőfokok vagy lépcső",
+            "#Steep ramp": "Meredek rámpa",
+            "#Lift or escalator out of order": "Nem működik a lift vagy a mozgólépcső",
+            "#No tactile path": "Nincs vakvezető sáv",
+            "#Traffic lights without sound": "Jelzőlámpa hangjelzés nélkül",
+            "#Cars on the crossing": "Autók a zebrán",
+            "#Faded markings": "Kopott felfestés",
+            "#Green light too short": "Túl rövid a zöld",
+            "#What should reviewers know about this location?": "Mit érdemes tudniuk az ellenőrzőknek erről a helyről?"
+        },
+        "ar": {
+            "code": "ar",
+            "#Fix this crossing": "تصحيح هذا المعبر",
+            "#Street with a missing section and a plus sign": "شارع به جزء مفقود وعلامة زائد",
+            "#What is wrong with this crossing?": "ما الخطأ في هذا المعبر؟",
+            "#It is not there": "غير موجود",
+            "#It is closed or blocked for now (roadworks, construction site)": "مغلق أو مسدود حاليًا (أشغال، ورشة بناء)",
+            "#It is in the wrong place": "في المكان الخطأ",
+            "#Some of its information is wrong (type of crossing)": "بعض معلوماته خاطئة (نوع المعبر)",
+            "#It is hard or impossible to cross": "العبور صعب أو مستحيل",
+            "#A few quick details": "بعض التفاصيل السريعة",
+            "#How did you find out?": "كيف عرفت ذلك؟",
+            "#I saw it on site": "رأيت ذلك في المكان",
+            "#Someone told me (neighbours, shopkeepers)": "أخبرني أحدهم (الجيران، من يملكون متاجر)",
+            "#I have known for a while, I live or work here": "أعرف ذلك منذ مدة، أسكن أو أعمل هنا",
+            "#Official source or website": "مصدر رسمي أو موقع إلكتروني",
+            "#Other": "أخرى",
+            "#Do you know until when it is closed?": "هل يُعرف إلى متى ستبقى مغلقة؟",
+            "#How far is it from the marked place?": "كم تبعد عن المكان المحدد؟",
+            "#Less than 50 m": "أقل من 50 م",
+            "#50–200 m": "50–200 م",
+            "#200–500 m": "200–500 م",
+            "#More than 500 m": "أكثر من 500 م",
+            "#Where is it really?": "أين تقع فعلًا؟",
+            "#Address or a short description": "العنوان أو وصف قصير",
+            "#What kind of crossing is this?": "ما نوع هذا المعبر؟",
+            "#We suggest the kind of crossing from the map: confirm it or change it.": "نقترح نوع المعبر من الخريطة: يمكنك تأكيده أو تغييره.",
+            "#Zebra crossing without traffic lights on a small street": "خطوط مشاة بلا إشارة ضوئية في شارع صغير",
+            "#Zebra crossing without traffic lights on an avenue": "خطوط مشاة بلا إشارة ضوئية في شارع واسع",
+            "#Traffic lights": "إشارة ضوئية",
+            "#Traffic lights with an island in the middle": "إشارة ضوئية مع جزيرة في الوسط",
+            "#Crossing over tram tracks": "معبر فوق سكة الترام",
+            "#Underpass or footbridge": "نفق أو جسر للمشاة",
+            "#Junction without a zebra crossing": "تقاطع بلا خطوط مشاة",
+            "#What is the correct information?": "ما المعلومة الصحيحة؟",
+            "#What stops you?": "ما الذي يمنعك؟",
+            "#Kerb ramp missing, blocked or broken": "منحدر الرصيف غير موجود أو مسدود أو مكسور",
+            "#Steps or stairs": "درجات أو سلالم",
+            "#Steep ramp": "منحدر شديد الميل",
+            "#Lift or escalator out of order": "المصعد أو السلم الكهربائي معطل",
+            "#No tactile path": "لا يوجد مسار لمسي للمكفوفين",
+            "#Traffic lights without sound": "إشارة ضوئية بلا صوت",
+            "#Cars on the crossing": "سيارات على خطوط المشاة",
+            "#Faded markings": "خطوط باهتة",
+            "#Green light too short": "الإشارة الخضراء قصيرة جداً",
+            "#What should reviewers know about this location?": "ما الذي ينبغي أن يعرفه فريق المراجعة عن هذا الموقع؟"
+        }
+    },
+    "id": "smarturbanity_connection_correction_report",
+    "db_set": "questionnaires",
+    "response_format": "planeasy.response",
+    "response_schema_version": "2.0",
+    "response_kind": "spatial_contribution",
+    "default_language": "en"
+}
