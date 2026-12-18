@@ -37,3 +37,28 @@ Pull request descriptions (`dev/pull-requests/<branch>.md`) are written to be re
 4. No paragraph over two or three lines; plain words.
 5. Technical names (branches, commits, files, commands) only in a final collapsed `<details>` block.
 6. Honest checks, for example "Not yet verified; full checks on the final version".
+
+## versions.json: which configuration each app reads
+
+Apps read only `versions.json` from `main`; every other file they read at the commit it names. Never fall back to
+`main` for anything else.
+
+1. **`installations.<app id>`**: the full commit one installation reads in Test and Prod. The app id is the one written
+   into its image, such as `access-together`.
+2. **`development.<app id>`**: only for images built for Dev; a commit or a branch. Without it, a Dev image reads its
+   `installations` row.
+3. **`repositories.smarturbanity-configuration`**: read by images up to version 1.0.14, the ones still on Prod and on
+   partner hosts, and by installations without a row. It stays on a commit those images can load: today the
+   configuration of 23 November (`37b19e6`). Never move it to make a new change reach the apps; move the
+   `installations` rows instead.
+
+Moving a version:
+
+- **Compatible change** (texts, a new option the deployed code already handles): move the installation's row to the
+  new commit; the app picks it up without a deploy.
+- **Change the deployed code cannot read** (new structure, new form, new keys): deploy the code that reads it first,
+  then move that installation's row.
+- **Before moving any row**, check which app versions read it (Deploy page, `/version.json` of each address) and load
+  the new commit with them. Move rows one installation at a time and say which in the pull request.
+- **Never rewrite or revert the whole history** of `versions.json`: Dev apps read the `installations` rows, and
+  undoing them breaks the apps that work today.
