@@ -1,0 +1,473 @@
+{
+  "data_model": {
+    "study_area": {
+      "name": "San Pietro in Vincoli 1 km",
+      "area_group_id": "study_areas",
+      "selector": {
+        "property": "name",
+        "values": [
+          "San Pietro in Vincoli 1 km"
+        ]
+      },
+      "membership": {
+        "area_group_id": "neighbourhoods",
+        "name_property": "name"
+      }
+    },
+    "data_bbox_buffer_meters": 100,
+    "point_reports": {
+      "temporary_obstacle_visible_days": 30
+    },
+    "data_bbox": [
+      12.4807,
+      41.8846,
+      12.5047,
+      41.9026
+    ],
+    "connections": {
+      "source_collections": [
+        "nodes"
+      ],
+      "source_selectors": [
+        {
+          "property": "osm.highway",
+          "values": [
+            "crossing"
+          ]
+        }
+      ],
+      "exclude_selectors": [
+        {
+          "property": "osm.crossing",
+          "values": [
+            "no"
+          ]
+        }
+      ],
+      "type": "crossing",
+      "id_prefix": "osm-node:",
+      "mode_access": {
+        "walk": {
+          "default": true,
+          "property": "osm.foot"
+        },
+        "bike": {
+          "property": "osm.bicycle"
+        }
+      },
+      "derived_properties": [
+        {
+          "property": "crossing_kind",
+          "cases": [
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "traffic_signals",
+                    "toucan",
+                    "pelican",
+                    "pegasus"
+                  ]
+                }
+              ],
+              "value": "signal"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing:signals",
+                  "values": [
+                    "yes"
+                  ]
+                }
+              ],
+              "value": "signal"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "unmarked"
+                  ]
+                }
+              ],
+              "value": "unmarked"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing:markings",
+                  "values": [
+                    "no"
+                  ]
+                }
+              ],
+              "value": "unmarked"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "marked",
+                    "zebra",
+                    "uncontrolled"
+                  ]
+                }
+              ],
+              "value": "marked_no_signal"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing:markings",
+                  "values": [
+                    "yes",
+                    "zebra",
+                    "lines",
+                    "dashes",
+                    "dots",
+                    "ladder",
+                    "ladder:skewed",
+                    "ladder:paired",
+                    "surface",
+                    "pictograms"
+                  ]
+                }
+              ],
+              "value": "marked_no_signal"
+            }
+          ]
+        },
+        {
+          "property": "crossing_type",
+          "cases": [
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "traffic_signals",
+                    "toucan",
+                    "pelican",
+                    "pegasus"
+                  ]
+                },
+                {
+                  "property": "osm.crossing:island",
+                  "values": [
+                    "yes"
+                  ]
+                }
+              ],
+              "value": "signal_with_island"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing:signals",
+                  "values": [
+                    "yes"
+                  ]
+                },
+                {
+                  "property": "osm.crossing:island",
+                  "values": [
+                    "yes"
+                  ]
+                }
+              ],
+              "value": "signal_with_island"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "traffic_signals",
+                    "toucan",
+                    "pelican",
+                    "pegasus"
+                  ]
+                }
+              ],
+              "value": "signal"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing:signals",
+                  "values": [
+                    "yes"
+                  ]
+                }
+              ],
+              "value": "signal"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "unmarked"
+                  ]
+                }
+              ],
+              "value": "unmarked"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing:markings",
+                  "values": [
+                    "no"
+                  ]
+                }
+              ],
+              "value": "unmarked"
+            }
+          ]
+        },
+        {
+          "property": "crossing_users",
+          "cases": [
+            {
+              "selectors": [
+                {
+                  "property": "osm.bicycle",
+                  "values": [
+                    "no",
+                    "dismount"
+                  ]
+                }
+              ],
+              "value": "pedestrians_only"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.bicycle",
+                  "values": [
+                    "yes",
+                    "designated"
+                  ]
+                },
+                {
+                  "property": "osm.segregated",
+                  "values": [
+                    "yes"
+                  ]
+                }
+              ],
+              "value": "separate_bike_lane"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.bicycle",
+                  "values": [
+                    "designated"
+                  ]
+                }
+              ],
+              "value": "shared_ped_bike"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing",
+                  "values": [
+                    "toucan"
+                  ]
+                }
+              ],
+              "value": "shared_ped_bike"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.crossing_ref",
+                  "values": [
+                    "toucan"
+                  ]
+                }
+              ],
+              "value": "shared_ped_bike"
+            },
+            {
+              "selectors": [
+                {
+                  "property": "osm.bicycle",
+                  "values": [
+                    "yes"
+                  ]
+                }
+              ],
+              "value": "bikes_not_marked"
+            }
+          ]
+        }
+      ]
+    },
+    "package_properties": {
+      "segments": {
+        "omit_null": true,
+        "properties": [
+          "name",
+          "sped",
+          "segment_type",
+          "access",
+          "infrastructure",
+          "access_rules.walk.allowed",
+          "access_rules.walk.forward.allowed",
+          "access_rules.walk.backward.allowed",
+          "access_rules.bike.allowed",
+          "access_rules.bike.forward.allowed",
+          "access_rules.bike.backward.allowed",
+          "access_rules.car.allowed",
+          "access_rules.car.forward.allowed",
+          "access_rules.car.backward.allowed",
+          "physical_infrastructure.layer",
+          "physical_infrastructure.level",
+          "physical_infrastructure.bridge",
+          "physical_infrastructure.tunnel",
+          "physical_infrastructure.barrier",
+          "physical_infrastructure.width_m",
+          "physical_infrastructure.surface",
+          "physical_infrastructure.lit",
+          "osm.id",
+          "osm.segment",
+          "osm.direction",
+          "osm.oneway",
+          "osm.oneway:foot",
+          "osm.oneway:bicycle",
+          "osm.cycleway",
+          "osm.cycleway:left",
+          "osm.cycleway:right",
+          "osm.cycleway:both",
+          "osm.foot:forward",
+          "osm.foot:backward",
+          "osm.bicycle:forward",
+          "osm.bicycle:backward",
+          "osm.junction",
+          "osm.crossing",
+          "osm.tunnel",
+          "osm.bridge",
+          "osm.layer",
+          "osm.level",
+          "osm.barrier",
+          "osm.node_controls",
+          "osm.alt_name"
+        ]
+      },
+      "areas": {
+        "omit_null": true,
+        "properties": [
+          "source_area_id",
+          "source_layer_id",
+          "inside_study_area",
+          "name",
+          "denominazi",
+          "tipo",
+          "municipio",
+          "classe_fun",
+          "habitants_total",
+          "habitants_students",
+          "habitants_workers",
+          "habitants_retired",
+          "buildings_total",
+          "buildings_residential",
+          "buildings_commercial",
+          "SEZ21_ID",
+          "COD_REG",
+          "PRO_COM"
+        ]
+      },
+      "nodes": {
+        "properties": []
+      },
+      "connections": {
+        "omit_null": true,
+        "properties": [
+          "address",
+          "walk_access",
+          "bike_access",
+          "crossing_kind",
+          "crossing_users",
+          "crossing_type",
+          "osm.crossing:island",
+          "osm.tactile_paving",
+          "osm.traffic_signals:sound",
+          "osm.traffic_signals:vibration",
+          "osm.kerb",
+          "osm.wheelchair",
+          "osm.lit"
+        ]
+      }
+    },
+    "area_groups": {
+      "neighbourhoods": {
+        "name": "Sezioni di censimento"
+      },
+      "study_areas": {
+        "name": "San Pietro in Vincoli 1 km"
+      },
+      "census": {
+        "name": "Sezioni censuarie",
+        "order": 30,
+        "view": "access_inspector",
+        "icon": "bi-grid-3x3-gap",
+        "source": "server",
+        "source_layers": [
+          "cells"
+        ]
+      },
+      "h3": {
+        "name": "Celle H3"
+      }
+    },
+    "preparation": {
+      "procedure_sources": "/Models/smarturbanity_rome/procedure-sources.json",
+      "parameters": {
+        "model_id": "smarturbanity_rome_spv",
+        "model_name": "SmartUrbanity Rome San Pietro in Vincoli 1 km",
+        "service_property_name": "servizi_count",
+        "area_property_name": "quartieri_list",
+        "areas": {
+          "sources": "istat_census_sections"
+        },
+        "study_areas": {
+          "sources": "san_pietro_in_vincoli_1km"
+        },
+        "education": {
+          "sources": "schools"
+        },
+        "leisure": {
+          "sources": "sport_centers,green_areas,cultural_services"
+        },
+        "administration": {
+          "sources": "registry_services,security_services"
+        },
+        "special_needs": {
+          "sources": "senior_centers,youth_centers,community_places"
+        },
+        "report_conversion": {
+          "provider_fields": [
+            "name",
+            "Name",
+            "nome",
+            "Nome"
+          ],
+          "address_fields": [
+            "address",
+            "Indirizzo"
+          ],
+          "access_point_label": "Ingresso principale",
+          "pilot_campaign": "pre_test"
+        }
+      }
+    }
+  }
+}
