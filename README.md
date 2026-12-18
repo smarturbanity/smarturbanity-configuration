@@ -122,6 +122,11 @@ development and test, never in production. Karlsruhe, İzmir, Lyon and Thurgau (
 are drafts with only their identity, language, map centre and the shared consent
 rules; each grows its own topic files as its pilot is prepared.
 
+`pilots/rome-spv` is a test pilot derived from Rome: its study area is the 1 km circle
+around Via Eudossiana 18 (San Pietro in Vincoli, Municipio I), with ISTAT census sections
+as areas. PlanEasy's end-to-end tests use it with a small model committed in the PlanEasy
+repository; forms, campaigns and reports are Rome's.
+
 The research consent wording, its languages and the participant-code service ship with CityMaaS
 (`Projects/SmartUrbanity/Configuration/defaults.json`); each pilot's `application.json` keeps only
 the consent version, withdrawal contact and age limit.
