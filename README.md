@@ -122,8 +122,8 @@ development and test, never in production. Karlsruhe, İzmir, Lyon and Thurgau (
 are drafts with only their identity, language, map centre and the shared consent
 rules; each grows its own topic files as its pilot is prepared.
 
-`pilots/rome-spv` is a test pilot derived from Rome: its study area is the 1 km circle
-around Via Eudossiana 18 (San Pietro in Vincoli, Municipio I), with ISTAT census sections
+`pilots/rome-spv` is a test pilot derived from Rome: its study area is the 500 m circle
+around Via Eudossiana 18 (San Pietro in Vincoli, Municipio I), with a 500 m data band and ISTAT census sections
 as areas. PlanEasy's end-to-end tests use it with a small model committed in the PlanEasy
 repository; forms and campaigns are Rome's, but it also offers the reports Rome switched off
 on 17 December 2026 (missing stretch or connection, closed passage, improvement idea).
