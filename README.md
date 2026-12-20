@@ -126,7 +126,8 @@ rules; each grows its own topic files as its pilot is prepared.
 around Via Eudossiana 18 (San Pietro in Vincoli, Municipio I), with ISTAT census sections
 as areas. PlanEasy's end-to-end tests use it with a small model committed in the PlanEasy
 repository; forms and campaigns are Rome's, but it also offers the reports Rome switched off
-on 17 December 2026 (missing stretch or connection, closed passage, fault, improvement idea).
+on 17 December 2026 (missing stretch or connection, closed passage, improvement idea).
+No pilot offers a fault report to repair: that flow will be designed later.
 
 The research consent wording, its languages and the participant-code service ship with CityMaaS
 (`Projects/SmartUrbanity/Configuration/defaults.json`); each pilot's `application.json` keeps only
