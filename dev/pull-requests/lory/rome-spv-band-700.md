@@ -5,7 +5,7 @@ The test pilot rome-spv keeps its 500 m study area but its data band grows to 70
 
 ## What you need to do
 
-- [ ] **Merge together** with the PlanEasy branch that rebuilds the rome-spv model to 1.2 km (lory/pr145-leftover-tests); the model is not rebuilt yet.
+- [ ] **Merge together** with the PlanEasy branch that rebuilds the rome-spv model to 1.2 km (lory/rome-spv-model-1200); the model is not rebuilt yet.
 
 ## What changes
 
