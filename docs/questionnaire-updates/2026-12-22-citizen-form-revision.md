@@ -1,6 +1,6 @@
 # Street, crossing and travel forms: "No" split, tactile path, declines
 
-Decision (Lory, 2026-12-22, options 1A and 3A; the other points on 2026-12-02): the
+Decision (Lory, 2026-12-22, options 1A, 2A, 3A and 4A; the other points on 2026-12-02): the
 street and crossing reports move from 7.1.0 to 7.2.0, the two correction reports
 from 1.0.0 to 1.1.0 and the travel survey from 3.0.0 to 3.1.0. No question is added.
 
@@ -19,6 +19,10 @@ from 1.0.0 to 1.1.0 and the travel survey from 3.0.0 to 3.1.0. No question is ad
   by car stays.
 - **"Prefer not to say"** in the 21 travel survey questions that lacked it and are
   not tables.
+- **The last comment is optional** in the street and crossing reports (4A).
+  `additional_comments` keeps its text and version: only the form's `required` changes.
+- **No question on how long a place feels** (2A). The final framework estimates the
+  weights from routes chosen in recorded trips, so `perceived_time_here` is not added.
 
 ## Reading earlier answers
 
