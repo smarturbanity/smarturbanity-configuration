@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "SmartUrbanity - How you get around",
     "questionnaire_id": "smarturbanity_your_travel",
-    "questionnaire_version": "3.0.0",
+    "questionnaire_version": "3.1.0",
     "project": "SmartUrbanity",
     "estimated_minutes": 6,
     "options": {
@@ -566,7 +566,7 @@
             "text": "When you walk, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_walk",
             "question_id": "sensitivity_walk",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -591,10 +591,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_walk_sidewalk_gap",
-                "label": "Finding the sidewalk interrupted"
-              },
-              {
                 "key": "sens_walk_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -611,14 +607,6 @@
               {
                 "key": "sens_walk_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_walk_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_walk_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -681,7 +669,7 @@
             "text": "When you move in a wheelchair, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_wheelchair",
             "question_id": "sensitivity_wheelchair",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -706,10 +694,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_wheelchair_sidewalk_gap",
-                "label": "Finding the sidewalk interrupted"
-              },
-              {
                 "key": "sens_wheelchair_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -726,14 +710,6 @@
               {
                 "key": "sens_wheelchair_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_wheelchair_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_wheelchair_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -780,7 +756,7 @@
             "text": "When you cycle, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_bike",
             "question_id": "sensitivity_bike",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -805,10 +781,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_bike_cycle_gap",
-                "label": "Finding the cycle path interrupted"
-              },
-              {
                 "key": "sens_bike_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -825,14 +797,6 @@
               {
                 "key": "sens_bike_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_bike_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_bike_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -879,7 +843,7 @@
             "text": "When you ride an e-scooter, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_escooter",
             "question_id": "sensitivity_escooter",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -904,10 +868,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_escooter_cycle_gap",
-                "label": "Finding the cycle path interrupted"
-              },
-              {
                 "key": "sens_escooter_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -924,14 +884,6 @@
               {
                 "key": "sens_escooter_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_escooter_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_escooter_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -978,7 +930,7 @@
             "text": "When you use public transport, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_transit",
             "question_id": "sensitivity_transit",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -1007,10 +959,6 @@
               {
                 "key": "sens_transit_heat_on_board",
                 "label": "Heat on board"
-              },
-              {
-                "key": "sens_transit_delays",
-                "label": "Unpredictable delays"
               }
             ],
             "columns": [
@@ -1281,7 +1229,7 @@
             "question_type": "multiple_options",
             "answer_key": "evening_changes",
             "question_id": "evening_changes",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": false,
             "options": [
@@ -1309,7 +1257,8 @@
                 "text": "I change nothing",
                 "value": "nothing"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true
           }
         ]
       },
@@ -1407,7 +1356,7 @@
               }
             ],
             "question_id": "walk_slope_effect",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "$any": [
                 {
@@ -1435,7 +1384,8 @@
                   ]
                 }
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "special_category_health",
@@ -1558,13 +1508,14 @@
               }
             ],
             "question_id": "bike_barriers",
-            "question_version": "2.1.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_bike": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1595,13 +1546,14 @@
               }
             ],
             "question_id": "bike_avoid_slopes",
-            "question_version": "1.2.0",
+            "question_version": "2.0.0",
             "show_if": {
               "freq_bike": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1634,14 +1586,15 @@
               }
             ],
             "question_id": "bike_parking_destination",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_bike": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1698,13 +1651,14 @@
               }
             ],
             "question_id": "escooter_barriers",
-            "question_version": "1.1.0",
+            "question_version": "2.0.0",
             "show_if": {
               "freq_escooter": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1737,14 +1691,15 @@
               }
             ],
             "question_id": "escooter_parking_destination",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_escooter": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1810,13 +1765,14 @@
               }
             ],
             "question_id": "put_barriers",
-            "question_version": "3.1.0",
+            "question_version": "4.0.0",
             "show_if": {
               "freq_transit": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1849,13 +1805,14 @@
               }
             ],
             "question_id": "public_transport_reliability",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_transit": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1899,13 +1856,14 @@
               }
             ],
             "question_id": "put_delay_effect",
-            "question_version": "1.3.0",
+            "question_version": "2.0.0",
             "show_if": {
               "freq_transit": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "text": "On hot days, are waits at stops without shade hard for you?",
@@ -1926,7 +1884,7 @@
               }
             ],
             "question_id": "put_heat_waiting",
-            "question_version": "1.2.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "show_if": {
@@ -1934,7 +1892,8 @@
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1968,13 +1927,14 @@
               }
             ],
             "question_id": "car_parking_issue",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_car_driver": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2023,7 +1983,8 @@
               }
             ],
             "question_id": "car_parking_decisions",
-            "question_version": "1.2.0"
+            "question_version": "2.0.0",
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2055,14 +2016,15 @@
               }
             ],
             "question_id": "car_congestion_adapt",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_car_driver": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2096,14 +2058,15 @@
               }
             ],
             "question_id": "motorcycle_parking",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_motorcycle": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2136,13 +2099,14 @@
               }
             ],
             "question_id": "motorcycle_narrow",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_motorcycle": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           }
         ]
       },
@@ -2347,8 +2311,9 @@
             ],
             "required": true,
             "question_id": "not_car_reasons",
-            "question_version": "1.1.0",
-            "privacy_classification": "personal_data"
+            "question_version": "2.0.0",
+            "privacy_classification": "personal_data",
+            "add_prefer_not_to_say": true
           },
           {
             "text": "Why do you rarely ride an e-scooter? (Select all that apply)",
@@ -2426,8 +2391,9 @@
             ],
             "required": true,
             "question_id": "not_motorcycle_reasons",
-            "question_version": "1.1.0",
-            "privacy_classification": "personal_data"
+            "question_version": "2.0.0",
+            "privacy_classification": "personal_data",
+            "add_prefer_not_to_say": true
           }
         ]
       },
@@ -2486,7 +2452,7 @@
             "question_type": "single_option",
             "answer_key": "freq_trip_distance",
             "question_id": "freq_trip_distance",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "add_i_dont_know": true,
@@ -2507,14 +2473,15 @@
                 "text": "More than 10 km",
                 "value": "gt_10km"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true
           },
           {
             "text": "About how long does it take?",
             "question_type": "single_option",
             "answer_key": "freq_trip_duration",
             "question_id": "freq_trip_duration",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "add_i_dont_know": true,
@@ -2539,14 +2506,15 @@
                 "text": "More than 1 hour",
                 "value": "gt_60min"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true
           },
           {
             "text": "Does it feel shorter or longer than that?",
             "question_type": "single_option",
             "answer_key": "freq_trip_perceived",
             "question_id": "freq_trip_perceived",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "add_i_dont_know": true,
@@ -2563,7 +2531,8 @@
                 "text": "It feels longer",
                 "value": "longer"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true
           },
           {
             "text": "Which travel mode do you most often use for your trips?",
@@ -2959,19 +2928,14 @@
       "#Having little room to get through": "Having little room to get through",
       "#An uneven or damaged surface": "An uneven or damaged surface",
       "#Going up a slope": "Going up a slope",
-      "#Finding the sidewalk interrupted": "Finding the sidewalk interrupted",
-      "#Finding the cycle path interrupted": "Finding the cycle path interrupted",
       "#Passing through an isolated place by day": "Passing through an isolated place by day",
       "#Passing through an isolated place in the evening": "Passing through an isolated place in the evening",
       "#Intense heat along the way": "Intense heat along the way",
-      "#Traffic noise": "Traffic noise",
-      "#Polluted air": "Polluted air",
       "#Travelling on crowded vehicles": "Travelling on crowded vehicles",
       "#Changing vehicle with difficulty": "Changing vehicle with difficulty",
       "#Waiting at an isolated stop by day": "Waiting at an isolated stop by day",
       "#Waiting at an isolated stop in the evening": "Waiting at an isolated stop in the evening",
       "#Heat on board": "Heat on board",
-      "#Unpredictable delays": "Unpredictable delays",
       "#Heavy traffic and queues": "Heavy traffic and queues",
       "#Not knowing how long it will take": "Not knowing how long it will take",
       "#Streets closed to vehicles and detours": "Streets closed to vehicles and detours",
@@ -3245,19 +3209,14 @@
       "#Having little room to get through": "Avere poco spazio per passare",
       "#An uneven or damaged surface": "Trovare il fondo irregolare o rovinato",
       "#Going up a slope": "Affrontare una salita",
-      "#Finding the sidewalk interrupted": "Trovare il marciapiede interrotto",
-      "#Finding the cycle path interrupted": "Trovare la ciclabile interrotta",
       "#Passing through an isolated place by day": "Passare in un luogo isolato di giorno",
       "#Passing through an isolated place in the evening": "Passare in un luogo isolato di sera",
       "#Intense heat along the way": "Il caldo intenso lungo il percorso",
-      "#Traffic noise": "Il rumore del traffico",
-      "#Polluted air": "L'aria inquinata",
       "#Travelling on crowded vehicles": "Viaggiare su mezzi affollati",
       "#Changing vehicle with difficulty": "Cambiare mezzo con difficoltà",
       "#Waiting at an isolated stop by day": "Aspettare a una fermata isolata di giorno",
       "#Waiting at an isolated stop in the evening": "Aspettare a una fermata isolata di sera",
       "#Heat on board": "Il caldo a bordo",
-      "#Unpredictable delays": "Avere ritardi imprevedibili",
       "#Heavy traffic and queues": "Trovare traffico e code",
       "#Not knowing how long it will take": "Non sapere quanto ci metterai",
       "#Streets closed to vehicles and detours": "Trovare strade chiuse ai veicoli e deviazioni",
@@ -3531,19 +3490,14 @@
       "#Having little room to get through": "Avoir peu de place pour passer",
       "#An uneven or damaged surface": "Un sol irrégulier ou abîmé",
       "#Going up a slope": "Monter une côte",
-      "#Finding the sidewalk interrupted": "Trouver le trottoir interrompu",
-      "#Finding the cycle path interrupted": "Trouver la piste cyclable interrompue",
       "#Passing through an isolated place by day": "Passer dans un lieu isolé en journée",
       "#Passing through an isolated place in the evening": "Passer dans un lieu isolé le soir",
       "#Intense heat along the way": "La forte chaleur sur le trajet",
-      "#Traffic noise": "Le bruit de la circulation",
-      "#Polluted air": "L’air pollué",
       "#Travelling on crowded vehicles": "Voyager dans des véhicules bondés",
       "#Changing vehicle with difficulty": "Des correspondances difficiles",
       "#Waiting at an isolated stop by day": "Attendre à un arrêt isolé en journée",
       "#Waiting at an isolated stop in the evening": "Attendre à un arrêt isolé le soir",
       "#Heat on board": "La chaleur à bord",
-      "#Unpredictable delays": "Des retards imprévisibles",
       "#Heavy traffic and queues": "Les embouteillages et les files",
       "#Not knowing how long it will take": "Ne pas savoir combien de temps cela prendra",
       "#Streets closed to vehicles and detours": "Des rues fermées aux véhicules et des déviations",
@@ -3817,19 +3771,14 @@
       "#Having little room to get through": "Wenig Platz zum Durchkommen haben",
       "#An uneven or damaged surface": "Ein unebener oder beschädigter Belag",
       "#Going up a slope": "Eine Steigung bewältigen",
-      "#Finding the sidewalk interrupted": "Ein unterbrochener Gehweg",
-      "#Finding the cycle path interrupted": "Ein unterbrochener Radweg",
       "#Passing through an isolated place by day": "Tagsüber durch einen abgelegenen Ort kommen",
       "#Passing through an isolated place in the evening": "Abends durch einen abgelegenen Ort kommen",
       "#Intense heat along the way": "Große Hitze unterwegs",
-      "#Traffic noise": "Verkehrslärm",
-      "#Polluted air": "Verschmutzte Luft",
       "#Travelling on crowded vehicles": "In überfüllten Fahrzeugen fahren",
       "#Changing vehicle with difficulty": "Schwieriges Umsteigen",
       "#Waiting at an isolated stop by day": "Tagsüber an einer abgelegenen Haltestelle warten",
       "#Waiting at an isolated stop in the evening": "Abends an einer abgelegenen Haltestelle warten",
       "#Heat on board": "Hitze im Fahrzeug",
-      "#Unpredictable delays": "Unvorhersehbare Verspätungen",
       "#Heavy traffic and queues": "Dichter Verkehr und Staus",
       "#Not knowing how long it will take": "Nicht wissen, wie lange es dauert",
       "#Streets closed to vehicles and detours": "Für Fahrzeuge gesperrte Straßen und Umleitungen",
@@ -4103,19 +4052,14 @@
       "#Having little room to get through": "Geçmek için az yer olması",
       "#An uneven or damaged surface": "Bozuk veya engebeli zemin",
       "#Going up a slope": "Yokuş çıkmak",
-      "#Finding the sidewalk interrupted": "Kaldırımın kesintiye uğraması",
-      "#Finding the cycle path interrupted": "Bisiklet yolunun kesintiye uğraması",
       "#Passing through an isolated place by day": "Gündüz ıssız bir yerden geçmek",
       "#Passing through an isolated place in the evening": "Akşam ıssız bir yerden geçmek",
       "#Intense heat along the way": "Yol boyunca aşırı sıcak",
-      "#Traffic noise": "Trafik gürültüsü",
-      "#Polluted air": "Kirli hava",
       "#Travelling on crowded vehicles": "Kalabalık araçlarda yolculuk etmek",
       "#Changing vehicle with difficulty": "Zor aktarma yapmak",
       "#Waiting at an isolated stop by day": "Gündüz ıssız bir durakta beklemek",
       "#Waiting at an isolated stop in the evening": "Akşam ıssız bir durakta beklemek",
       "#Heat on board": "Araç içinde sıcak",
-      "#Unpredictable delays": "Öngörülemeyen gecikmeler",
       "#Heavy traffic and queues": "Yoğun trafik ve kuyruklar",
       "#Not knowing how long it will take": "Ne kadar süreceğini bilememek",
       "#Streets closed to vehicles and detours": "Araçlara kapalı sokaklar ve sapmalar",
@@ -4389,19 +4333,14 @@
       "#Having little room to get through": "کم بودن فضا برای عبور",
       "#An uneven or damaged surface": "سطح ناهموار یا خراب",
       "#Going up a slope": "بالا رفتن از سربالایی",
-      "#Finding the sidewalk interrupted": "قطع شدن پیاده‌رو",
-      "#Finding the cycle path interrupted": "قطع شدن مسیر دوچرخه",
       "#Passing through an isolated place by day": "عبور از جای خلوت در روز",
       "#Passing through an isolated place in the evening": "عبور از جای خلوت در شب",
       "#Intense heat along the way": "گرمای شدید در مسیر",
-      "#Traffic noise": "سروصدای ترافیک",
-      "#Polluted air": "هوای آلوده",
       "#Travelling on crowded vehicles": "سفر با وسایل نقلیهٔ شلوغ",
       "#Changing vehicle with difficulty": "تعویض دشوار وسیلهٔ نقلیه",
       "#Waiting at an isolated stop by day": "انتظار در ایستگاه خلوت در روز",
       "#Waiting at an isolated stop in the evening": "انتظار در ایستگاه خلوت در شب",
       "#Heat on board": "گرمای داخل وسیله",
-      "#Unpredictable delays": "تأخیرهای غیرقابل‌پیش‌بینی",
       "#Heavy traffic and queues": "ترافیک سنگین و صف",
       "#Not knowing how long it will take": "ندانستن اینکه چقدر طول می‌کشد",
       "#Streets closed to vehicles and detours": "خیابان‌های بسته به روی وسایل نقلیه و مسیرهای انحرافی",
@@ -4675,19 +4614,14 @@
       "#Having little room to get through": "Kevés hely az áthaladáshoz",
       "#An uneven or damaged surface": "Egyenetlen vagy sérült burkolat",
       "#Going up a slope": "Emelkedőn felmenni",
-      "#Finding the sidewalk interrupted": "Megszakadó járda",
-      "#Finding the cycle path interrupted": "Megszakadó kerékpárút",
       "#Passing through an isolated place by day": "Nappal elhagyatott helyen áthaladni",
       "#Passing through an isolated place in the evening": "Este elhagyatott helyen áthaladni",
       "#Intense heat along the way": "Nagy hőség útközben",
-      "#Traffic noise": "Közlekedési zaj",
-      "#Polluted air": "Szennyezett levegő",
       "#Travelling on crowded vehicles": "Zsúfolt járműveken utazni",
       "#Changing vehicle with difficulty": "Nehézkes átszállás",
       "#Waiting at an isolated stop by day": "Nappal elhagyatott megállóban várni",
       "#Waiting at an isolated stop in the evening": "Este elhagyatott megállóban várni",
       "#Heat on board": "Hőség a járművön",
-      "#Unpredictable delays": "Kiszámíthatatlan késések",
       "#Heavy traffic and queues": "Nagy forgalom és torlódás",
       "#Not knowing how long it will take": "Nem tudni, mennyi ideig tart",
       "#Streets closed to vehicles and detours": "Járművek elől lezárt utcák és terelések",
@@ -4961,19 +4895,14 @@
       "#Having little room to get through": "ضيق المساحة للمرور",
       "#An uneven or damaged surface": "أرضية غير مستوية أو متضررة",
       "#Going up a slope": "صعود منحدر",
-      "#Finding the sidewalk interrupted": "انقطاع الرصيف",
-      "#Finding the cycle path interrupted": "انقطاع مسار الدراجات",
       "#Passing through an isolated place by day": "المرور بمكان منعزل نهارًا",
       "#Passing through an isolated place in the evening": "المرور بمكان منعزل مساءً",
       "#Intense heat along the way": "الحر الشديد على الطريق",
-      "#Traffic noise": "ضجيج المرور",
-      "#Polluted air": "الهواء الملوث",
       "#Travelling on crowded vehicles": "السفر في مركبات مزدحمة",
       "#Changing vehicle with difficulty": "صعوبة تبديل وسيلة النقل",
       "#Waiting at an isolated stop by day": "الانتظار في موقف منعزل نهارًا",
       "#Waiting at an isolated stop in the evening": "الانتظار في موقف منعزل مساءً",
       "#Heat on board": "الحر داخل المركبة",
-      "#Unpredictable delays": "تأخيرات غير متوقعة",
       "#Heavy traffic and queues": "الازدحام والطوابير",
       "#Not knowing how long it will take": "عدم معرفة كم ستستغرق",
       "#Streets closed to vehicles and detours": "شوارع مغلقة أمام المركبات وتحويلات",

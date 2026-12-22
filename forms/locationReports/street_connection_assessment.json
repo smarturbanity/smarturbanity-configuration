@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "Street Connection Assessment – User Friendly",
     "questionnaire_id": "street_connection_assessment",
-    "questionnaire_version": "7.1.0",
+    "questionnaire_version": "7.2.0",
     "project": "SmartUrbanity",
     "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/street_connection_assessment.svg",
     "image_alt": "#Crossroads with zebra crossings and a check mark",
@@ -202,7 +202,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "can_cross",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "options": [
@@ -215,8 +215,12 @@
                 "value": "with_difficulty"
               },
               {
-                "text": "No",
-                "value": "no"
+                "text": "No, I cannot",
+                "value": "cannot"
+              },
+              {
+                "text": "I could, but I avoid it",
+                "value": "avoid"
               }
             ]
           },
@@ -227,13 +231,14 @@
             "checks_inline": false,
             "required": true,
             "question_id": "crossing_barriers",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
               "can_cross": [
                 "with_difficulty",
-                "no"
+                "cannot",
+                "avoid"
               ]
             },
             "add_other": true,
@@ -277,6 +282,17 @@
               {
                 "text": "No tactile path",
                 "value": "no_tactile_path",
+                "show_if": {
+                  "report_mode": {
+                    "in": [
+                      "walk"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Tactile path there, but badly laid",
+                "value": "tactile_path_badly_laid",
                 "show_if": {
                   "report_mode": {
                     "in": [
@@ -342,7 +358,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "add_none": true
           },
           {
             "text": "How long do you wait for the green light?",
@@ -581,7 +598,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "unsafe_reasons",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -725,7 +742,8 @@
                   }
                 }
               }
-            ]
+            ],
+            "add_none": true
           }
         ]
       },
@@ -740,7 +758,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "fix_first",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "add_other": true,
@@ -796,6 +814,17 @@
                   "crossing_barriers": {
                     "in": [
                       "no_tactile_path"
+                    ]
+                  }
+                }
+              },
+              {
+                "text": "Tactile path there, but badly laid",
+                "value": "tactile_path_badly_laid",
+                "show_if": {
+                  "crossing_barriers": {
+                    "in": [
+                      "tactile_path_badly_laid"
                     ]
                   }
                 }
@@ -1164,7 +1193,10 @@
       "#Slightly urgent": "Slightly urgent",
       "#Moderately urgent": "Moderately urgent",
       "#Urgent": "Urgent",
-      "#Very urgent": "Very urgent"
+      "#Very urgent": "Very urgent",
+      "#Tactile path there, but badly laid": "Tactile path there, but badly laid",
+      "#No, I cannot": "No, I cannot",
+      "#I could, but I avoid it": "I could, but I avoid it"
     },
     "it": {
       "#Street Connection Assessment – User Friendly": "Valutazione di un attraversamento",
@@ -1265,7 +1297,10 @@
       "#Slightly urgent": "Poco urgente",
       "#Moderately urgent": "Abbastanza urgente",
       "#Urgent": "Urgente",
-      "#Very urgent": "Molto urgente"
+      "#Very urgent": "Molto urgente",
+      "#Tactile path there, but badly laid": "Il percorso tattile c'è, ma è posato male",
+      "#No, I cannot": "No, non riesco",
+      "#I could, but I avoid it": "Potrei, ma lo evito"
     },
     "fr": {
       "#Street Connection Assessment – User Friendly": "Évaluer une traversée",
@@ -1366,7 +1401,10 @@
       "#Slightly urgent": "Peu urgent",
       "#Moderately urgent": "Modérément urgent",
       "#Urgent": "Urgent",
-      "#Very urgent": "Très urgent"
+      "#Very urgent": "Très urgent",
+      "#Tactile path there, but badly laid": "Il y a une bande de guidage au sol, mais elle est mal posée",
+      "#No, I cannot": "Non, je n'y arrive pas",
+      "#I could, but I avoid it": "Je pourrais, mais j'évite"
     },
     "de": {
       "#Street Connection Assessment – User Friendly": "Eine Querung bewerten",
@@ -1467,7 +1505,10 @@
       "#Slightly urgent": "Wenig dringend",
       "#Moderately urgent": "Mäßig dringend",
       "#Urgent": "Dringend",
-      "#Very urgent": "Sehr dringend"
+      "#Very urgent": "Sehr dringend",
+      "#Tactile path there, but badly laid": "Leitstreifen für Blinde vorhanden, aber falsch verlegt",
+      "#No, I cannot": "Nein, ich schaffe es nicht",
+      "#I could, but I avoid it": "Ich könnte, aber ich vermeide es"
     },
     "tr": {
       "#Street Connection Assessment – User Friendly": "Bir geçidi değerlendirin",
@@ -1568,7 +1609,10 @@
       "#Slightly urgent": "Biraz acil",
       "#Moderately urgent": "Orta derecede acil",
       "#Urgent": "Acil",
-      "#Very urgent": "Çok acil"
+      "#Very urgent": "Çok acil",
+      "#Tactile path there, but badly laid": "Kabartmalı yol var ama yanlış döşenmiş",
+      "#No, I cannot": "Hayır, yapamıyorum",
+      "#I could, but I avoid it": "Yapabilirim ama kaçınıyorum"
     },
     "fa": {
       "#Street Connection Assessment – User Friendly": "ارزیابی یک گذرگاه",
@@ -1669,7 +1713,10 @@
       "#Slightly urgent": "کمی فوری",
       "#Moderately urgent": "با فوریت متوسط",
       "#Urgent": "فوری",
-      "#Very urgent": "بسیار فوری"
+      "#Very urgent": "بسیار فوری",
+      "#Tactile path there, but badly laid": "مسیر ویژه نابینایان هست، اما بد نصب شده",
+      "#No, I cannot": "نه، نمی‌توانم",
+      "#I could, but I avoid it": "می‌توانم، اما از آن پرهیز می‌کنم"
     },
     "hu": {
       "#Street Connection Assessment – User Friendly": "Egy átkelőhely értékelése",
@@ -1770,7 +1817,10 @@
       "#Slightly urgent": "Kissé sürgős",
       "#Moderately urgent": "Közepesen sürgős",
       "#Urgent": "Sürgős",
-      "#Very urgent": "Nagyon sürgős"
+      "#Very urgent": "Nagyon sürgős",
+      "#Tactile path there, but badly laid": "Van vakvezető sáv, de rosszul van lerakva",
+      "#No, I cannot": "Nem, nem tudok",
+      "#I could, but I avoid it": "Tudnék, de kerülöm"
     },
     "ar": {
       "#Street Connection Assessment – User Friendly": "تقييم معبر",
@@ -1871,7 +1921,10 @@
       "#Slightly urgent": "عاجل قليلًا",
       "#Moderately urgent": "متوسط الإلحاح",
       "#Urgent": "عاجل",
-      "#Very urgent": "عاجل جدًا"
+      "#Very urgent": "عاجل جدًا",
+      "#Tactile path there, but badly laid": "يوجد مسار لمسي للمكفوفين، لكنه مركّب بشكل خاطئ",
+      "#No, I cannot": "لا، لا أستطيع",
+      "#I could, but I avoid it": "أستطيع، لكنني أتجنب ذلك"
     }
   },
   "id": "Street Connection",
