@@ -6,7 +6,7 @@
   ],
   "appBase": "ba0c56584b3d90c8b458c91242b183ab34fe93f6",
   "configurationBase": "70a3b6adece8edfbfc1f321f284c22372461d1c7",
-  "behavior": "The street and crossing reports tell apart who cannot get through from who avoids it, name a badly laid tactile path and offer None of these for what stops people and why a place feels unsafe; their last comment is optional; the travel survey drops thirteen table rows and offers Prefer not to say in every question that is not a table; the survey after the trip asks whether another route was possible.",
+  "behavior": "The street and crossing reports tell apart who cannot get through from who avoids it, name a badly laid tactile path and offer None of these for what stops people and why a place feels unsafe; their last comment is optional; the travel survey drops thirteen table rows and offers Prefer not to say in every question that is not a table; the survey after the trip asks whether another route was possible and how hot it felt; the report about a point asks whether an obstacle blocks the way and, when temporary, how long and when; the travel survey asks once for other ways to make the usual trip; a transit stop form is new and not offered yet.",
   "sha256": "SHA-256 of the question object serialized as compact UTF-8 JSON",
   "forms": [
     {
@@ -44,6 +44,18 @@
       "id": "smarturbanity_post_trip",
       "previous": "5.0.0",
       "version": "5.1.0"
+    },
+    {
+      "path": "forms/locationReports/geolocated_element_report.json",
+      "id": "smarturbanity_geolocated_element_report",
+      "previous": "1.0.0",
+      "version": "1.1.0"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "smarturbanity_transit_stop_experience",
+      "previous": null,
+      "version": "1.0.0"
     }
   ],
   "sourceOccurrences": [
@@ -268,36 +280,36 @@
       "path": "forms/surveys/smarturbanity_your_travel.json",
       "id": "not_car_reasons",
       "previous": "1.1.0",
-      "version": "2.0.0",
-      "sha256": "9dfa7977bb87b2d5b03890db91d08d30d4842e9e77c6a8d532f0a1038745fad8"
+      "version": "2.1.0",
+      "sha256": "e8c296c2f31853b85f3aac074b04cea93744cd764807156e7d198f8074b0f932"
     },
     {
       "path": "forms/surveys/smarturbanity_your_travel.json",
       "id": "not_motorcycle_reasons",
       "previous": "1.1.0",
-      "version": "2.0.0",
-      "sha256": "7e8ce448565a37016482f84540c43558951dbb87b110b04c377b8d571c2db605"
+      "version": "2.1.0",
+      "sha256": "c18f645b2f4d38b4c19b02d7373b7a245c8a5005c6b7c04f6796594e53b683e1"
     },
     {
       "path": "forms/surveys/smarturbanity_your_travel.json",
       "id": "freq_trip_distance",
       "previous": "1.0.0",
       "version": "2.0.0",
-      "sha256": "b18eaf880835e392c1833bcc277a6aa60de78d9eddd7e0dbd15b5667f699d887"
+      "sha256": "4d161a7d38868f0fb1f9727c929b8bad417a21d59e69b2a26f66415913998701"
     },
     {
       "path": "forms/surveys/smarturbanity_your_travel.json",
       "id": "freq_trip_duration",
       "previous": "1.0.0",
       "version": "2.0.0",
-      "sha256": "ad39e61d45afffd8f155ec2a06bb988368730db2d79f39204ecd866f43d34ca5"
+      "sha256": "ec7116dbbf9fb4f9b6c1c79f1aebecb171ecc8db694e8ffc456b808c6a0d9599"
     },
     {
       "path": "forms/surveys/smarturbanity_your_travel.json",
       "id": "freq_trip_perceived",
       "previous": "1.0.0",
       "version": "2.0.0",
-      "sha256": "cc4c6144798dc43fc019e5204114e89d5832ca009f75c0de23490dba688ce9e8"
+      "sha256": "2771475bc0f5eb9938690f45ebd2227627ab55935d0c00acd579c36b8f28656c"
     },
     {
       "path": "forms/tripSurveys/smarturbanity_post_trip.json",
@@ -305,12 +317,151 @@
       "previous": null,
       "version": "1.0.0",
       "sha256": "2c070ac3b5b640671ebc2bdfb50b1567ea7ad8321ea4b7497623dbb82468ee44"
+    },
+    {
+      "path": "forms/tripSurveys/smarturbanity_post_trip.json",
+      "id": "trip_heat",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "0428f25c25c70c2aae76febde21b61fa508ada9e07589a9839ce18b4df69eb2e"
+    },
+    {
+      "path": "forms/locationReports/geolocated_element_report.json",
+      "id": "obstacle_type",
+      "previous": "1.0.0",
+      "version": "1.1.0",
+      "sha256": "f16cf909967bcde5397c47dd9385608ea03efd0eaa726057c47ba5a598794191"
+    },
+    {
+      "path": "forms/locationReports/geolocated_element_report.json",
+      "id": "obstacle_effect",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "3e9a7dbc3700d14de1ef894a3e5ec9dfee6ea2892bbc54bcda0d718c4d960207"
+    },
+    {
+      "path": "forms/locationReports/geolocated_element_report.json",
+      "id": "obstacle_expected_duration",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "8a8b1ac9dab69150c2e5cca8936f2b8ad977406dc9ab25f39115f0821e503e62"
+    },
+    {
+      "path": "forms/locationReports/geolocated_element_report.json",
+      "id": "obstacle_seen_when",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "74aff02b1b654f7c92b0767cf178264b1d61f321e86d273426afb6508f20bdac"
+    },
+    {
+      "path": "forms/locationReports/geolocated_element_report.json",
+      "id": "useful_element_state",
+      "previous": "1.0.0",
+      "version": "2.0.0",
+      "sha256": "05b91fc23b04503559b19fd700768f158d8f6ef6fd0a1f85da589f715008797d"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "not_walk_reasons",
+      "previous": "2.1.0",
+      "version": "2.2.0",
+      "sha256": "ecae7cbb318efbddb6dc0c6054749ab4f97b7965c41228786697b78ccf675137"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "not_bike_reasons",
+      "previous": "1.1.0",
+      "version": "1.2.0",
+      "sha256": "6061d9d80eaf4349e1f90a8b1fcfbaeadb93406be58199f45b3decbdae1f8128"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "not_put_reasons",
+      "previous": "1.1.0",
+      "version": "1.2.0",
+      "sha256": "1c363beb774b5d10ceabb1a3f415ed6ecf03f157dca27b4a39967cb0bd04a2fb"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "not_escooter_reasons",
+      "previous": "1.1.0",
+      "version": "1.2.0",
+      "sha256": "44da4338a8ee355ceccd98e5c2a1ee935d895e606ebabbe0fb2a61642ae85e75"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "frequent_trip_purpose",
+      "previous": "2.0.0",
+      "version": "2.1.0",
+      "sha256": "7c28c9bd6d8cefd04c5edf08ce96451895943a61f0e030947498159e53781bdf"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "usual_trip_alternatives",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "752ab61978b972fbcc97e247a0230b7a5c46d375363c4a86de0c7a9a0b62b98d"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "stop_shelter",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "0e163f0c0cb8c66c7d8157b5f5d661e61257c46412c60812e31f2e79d9f7a22d"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "stop_boarding",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "e99f53c4e3373c5f4cf6c6f96d78ebda8af6474093be9148ca793926ec0f9138"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "stop_line_direction",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "8b5f27b74a1393b8bf69afea7c4e8437c126b68d1ceb9a1caa2c79d3842ce5e4"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "stop_time_band",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "0b047a57dcb1b151656258aaeae54f7be53f42e11c7d21f4f699589e10cae4ad"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "stop_line_reliability",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "c4478347878f343fc3059095b55b30ea24242b14735c4a0c4b22436b0c2b568d"
+    },
+    {
+      "path": "forms/locationReports/transit_stop_experience.json",
+      "id": "stop_unreliable_reasons",
+      "previous": null,
+      "version": "1.0.0",
+      "sha256": "754e6be2276725dda9c3c452c4ce5ab0dfb7c3b82497c364dcd087b5836dbbd7"
     }
   ],
   "verification": {
-    "sourceOccurrences": 37,
-    "forms": 6,
+    "sourceOccurrences": 55,
+    "forms": 8,
     "languages": 8,
-    "newQuestions": 1
-  }
+    "newQuestions": 12,
+    "removedQuestions": 2
+  },
+  "removedQuestions": [
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "mode_use_reason",
+      "previous": "1.0.0"
+    },
+    {
+      "path": "forms/surveys/smarturbanity_your_travel.json",
+      "id": "mode_alternative",
+      "previous": "1.0.0"
+    }
+  ]
 }
