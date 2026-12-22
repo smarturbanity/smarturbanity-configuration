@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "Report about a point",
     "questionnaire_id": "smarturbanity_geolocated_element_report",
-    "questionnaire_version": "1.0.0",
+    "questionnaire_version": "1.1.0",
     "project": "SmartUrbanity",
     "estimated_minutes": 1,
     "options": {
@@ -140,7 +140,7 @@
             "required": true,
             "checks_inline": false,
             "question_id": "obstacle_type",
-            "question_version": "1.0.0",
+            "question_version": "1.1.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -164,6 +164,10 @@
               {
                 "text": "A difficult crossing",
                 "value": "difficult_crossing"
+              },
+              {
+                "text": "A steep slope",
+                "value": "steep_slope"
               },
               {
                 "text": "Works or a closure",
@@ -195,6 +199,36 @@
             }
           },
           {
+            "text": "Does it block the way?",
+            "answer_key": "obstacle_effect",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "obstacle_effect",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "obstacle"
+              ]
+            },
+            "options": [
+              {
+                "text": "Yes, you cannot get through",
+                "value": "blocks"
+              },
+              {
+                "text": "You can get through, but it is narrow",
+                "value": "narrows"
+              },
+              {
+                "text": "No, you can get through easily",
+                "value": "passable"
+              }
+            ]
+          },
+          {
             "text": "Is it always there?",
             "answer_key": "obstacle_duration",
             "question_type": "single_option",
@@ -217,6 +251,81 @@
               {
                 "text": "No, it is temporary",
                 "value": "temporary"
+              }
+            ]
+          },
+          {
+            "text": "How long do you think it will last?",
+            "answer_key": "obstacle_expected_duration",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "obstacle_expected_duration",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "add_i_dont_know": true,
+            "show_if": {
+              "point_report_kind": [
+                "obstacle"
+              ],
+              "obstacle_duration": [
+                "temporary"
+              ]
+            },
+            "options": [
+              {
+                "text": "Less than a day",
+                "value": "lt_1_day"
+              },
+              {
+                "text": "Less than a week",
+                "value": "lt_1_week"
+              },
+              {
+                "text": "Less than a month",
+                "value": "lt_1_month"
+              },
+              {
+                "text": "Longer",
+                "value": "longer"
+              }
+            ]
+          },
+          {
+            "text": "When did you see it?",
+            "answer_key": "obstacle_seen_when",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "question_id": "obstacle_seen_when",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "point_report_kind": [
+                "obstacle"
+              ],
+              "obstacle_duration": [
+                "temporary"
+              ]
+            },
+            "options": [
+              {
+                "text": "Now",
+                "value": "now"
+              },
+              {
+                "text": "Earlier today",
+                "value": "today"
+              },
+              {
+                "text": "In the last 7 days",
+                "value": "last_7_days"
+              },
+              {
+                "text": "Before that",
+                "value": "earlier"
               }
             ]
           },
@@ -312,7 +421,7 @@
             "required": true,
             "checks_inline": false,
             "question_id": "useful_element_state",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -326,8 +435,12 @@
                 "value": "works"
               },
               {
-                "text": "No, it cannot be used",
-                "value": "not_usable"
+                "text": "No, it is broken",
+                "value": "broken"
+              },
+              {
+                "text": "No, it is blocked",
+                "value": "blocked"
               }
             ]
           },
@@ -423,7 +536,6 @@
       "#No, it is temporary": "No, it is temporary",
       "#Can it be used?": "Can it be used?",
       "#Yes, it works": "Yes, it works",
-      "#No, it cannot be used": "No, it cannot be used",
       "#Who is it a problem for? (Select all that apply)": "Who is it a problem for? (Select all that apply)",
       "#People using a wheelchair or a walker": "People using a wheelchair or a walker",
       "#People with a pushchair": "People with a pushchair",
@@ -433,7 +545,24 @@
       "#Do you want to add anything?": "Do you want to add anything?",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>",
       "#Thank you!": "Thank you!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>",
+      "#A steep slope": "A steep slope",
+      "#Does it block the way?": "Does it block the way?",
+      "#Yes, you cannot get through": "Yes, you cannot get through",
+      "#You can get through, but it is narrow": "You can get through, but it is narrow",
+      "#No, you can get through easily": "No, you can get through easily",
+      "#How long do you think it will last?": "How long do you think it will last?",
+      "#Less than a day": "Less than a day",
+      "#Less than a week": "Less than a week",
+      "#Less than a month": "Less than a month",
+      "#Longer": "Longer",
+      "#When did you see it?": "When did you see it?",
+      "#Now": "Now",
+      "#Earlier today": "Earlier today",
+      "#In the last 7 days": "In the last 7 days",
+      "#Before that": "Before that",
+      "#No, it is broken": "No, it is broken",
+      "#No, it is blocked": "No, it is blocked"
     },
     "it": {
       "code": "it",
@@ -471,7 +600,6 @@
       "#No, it is temporary": "No, è temporaneo",
       "#Can it be used?": "Si può usare?",
       "#Yes, it works": "Sì, funziona",
-      "#No, it cannot be used": "No, non è utilizzabile",
       "#Who is it a problem for? (Select all that apply)": "Per chi è un problema? (Puoi scegliere più risposte)",
       "#People using a wheelchair or a walker": "Chi usa la sedia a rotelle o il deambulatore",
       "#People with a pushchair": "Chi ha un passeggino",
@@ -481,7 +609,24 @@
       "#Do you want to add anything?": "Vuoi aggiungere qualcosa?",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Dicci cosa manca, cosa ostacola o cosa aiuta in questo punto. Richiede meno di un minuto.</p><p>La partecipazione è volontaria. Le tue risposte non contengono il tuo nome. Inserisci il tuo indirizzo email quando accedi, ma non viene mai salvato: nelle analisi è sostituito da un codice che non rivela chi sei, così che le tue risposte ai diversi questionari SmartUrbanity possano essere analizzate insieme. Il punto che segni sulla mappa viene salvato insieme alle tue risposte.</p><p>Dopo l'invio, le tue risposte restano nella ricerca SmartUrbanity. Poi, dall'app, puoi preparare un fascicolo, cioè un documento con la tua segnalazione e il punto che hai segnato, da inviare all'ufficio responsabile di questo luogo.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Scopri di più su SmartUrbanity</a></p><p>La partecipazione è volontaria. Per proseguire, rispondi a ogni domanda visualizzata. Dove previsto, puoi scegliere “Preferisco non rispondere”.</p>",
       "#Thank you!": "Grazie!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Grazie, le tue risposte sono state salvate e restano nella ricerca SmartUrbanity. Ora, dall'app, puoi preparare un fascicolo, cioè un documento con la tua segnalazione e il punto che hai segnato, da inviare all'ufficio responsabile di questo luogo.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Grazie, le tue risposte sono state salvate e restano nella ricerca SmartUrbanity. Ora, dall'app, puoi preparare un fascicolo, cioè un documento con la tua segnalazione e il punto che hai segnato, da inviare all'ufficio responsabile di questo luogo.</p>",
+      "#A steep slope": "Salita ripida",
+      "#Does it block the way?": "Blocca il passaggio?",
+      "#Yes, you cannot get through": "Sì, non si passa",
+      "#You can get through, but it is narrow": "Si passa, ma è stretto",
+      "#No, you can get through easily": "No, si passa bene",
+      "#How long do you think it will last?": "Quanto durerà, secondo te?",
+      "#Less than a day": "Meno di un giorno",
+      "#Less than a week": "Meno di una settimana",
+      "#Less than a month": "Meno di un mese",
+      "#Longer": "Di più",
+      "#When did you see it?": "Quando l'hai visto?",
+      "#Now": "Adesso",
+      "#Earlier today": "Oggi",
+      "#In the last 7 days": "Negli ultimi 7 giorni",
+      "#Before that": "Prima",
+      "#No, it is broken": "No, è rotto",
+      "#No, it is blocked": "No, è bloccato"
     },
     "fr": {
       "code": "fr",
@@ -519,7 +664,6 @@
       "#No, it is temporary": "Non, il est temporaire",
       "#Can it be used?": "Est-il utilisable ?",
       "#Yes, it works": "Oui, cela fonctionne",
-      "#No, it cannot be used": "Non, il est inutilisable",
       "#Who is it a problem for? (Select all that apply)": "Pour qui est-ce un problème ? (Plusieurs réponses possibles)",
       "#People using a wheelchair or a walker": "Les personnes en fauteuil roulant ou avec un déambulateur",
       "#People with a pushchair": "Les personnes avec une poussette",
@@ -529,7 +673,24 @@
       "#Do you want to add anything?": "Voulez-vous ajouter quelque chose ?",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Dites-nous ce qui manque, ce qui gêne ou ce qui aide à cet endroit. Cela prend moins d’une minute.</p><p>La participation est volontaire. Vos réponses ne contiennent pas votre nom. Vous indiquez votre adresse e-mail lorsque vous vous connectez, mais elle n’est jamais enregistrée : dans les analyses, elle est remplacée par un code qui ne révèle pas qui vous êtes, afin que vos réponses aux différents questionnaires SmartUrbanity puissent être analysées ensemble. Le lieu que vous indiquez sur la carte est enregistré avec vos réponses.</p><p>Après l’envoi, vos réponses restent dans la recherche SmartUrbanity. Ensuite, depuis l’application, vous pouvez préparer un dossier, c’est-à-dire un document avec votre signalement et le lieu indiqué, à envoyer au service responsable de ce lieu.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">En savoir plus sur SmartUrbanity</a></p><p>La participation est volontaire. Pour continuer, répondez à chaque question affichée. Lorsque cette option est proposée, vous pouvez choisir « Je préfère ne pas répondre ».</p>",
       "#Thank you!": "Merci !",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Merci, vos réponses ont été enregistrées et restent dans la recherche SmartUrbanity. Vous pouvez maintenant préparer depuis l’application un dossier, c’est-à-dire un document avec votre signalement et le lieu indiqué, à envoyer au service responsable de ce lieu.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Merci, vos réponses ont été enregistrées et restent dans la recherche SmartUrbanity. Vous pouvez maintenant préparer depuis l’application un dossier, c’est-à-dire un document avec votre signalement et le lieu indiqué, à envoyer au service responsable de ce lieu.</p>",
+      "#A steep slope": "Une pente raide",
+      "#Does it block the way?": "Est-ce que cela bloque le passage ?",
+      "#Yes, you cannot get through": "Oui, on ne peut pas passer",
+      "#You can get through, but it is narrow": "On peut passer, mais c’est étroit",
+      "#No, you can get through easily": "Non, on passe facilement",
+      "#How long do you think it will last?": "Combien de temps cela va-t-il durer, selon vous ?",
+      "#Less than a day": "Moins d’un jour",
+      "#Less than a week": "Moins d’une semaine",
+      "#Less than a month": "Moins d’un mois",
+      "#Longer": "Plus longtemps",
+      "#When did you see it?": "Quand l’avez-vous vu ?",
+      "#Now": "Maintenant",
+      "#Earlier today": "Plus tôt aujourd’hui",
+      "#In the last 7 days": "Au cours des 7 derniers jours",
+      "#Before that": "Avant cela",
+      "#No, it is broken": "Non, c’est cassé",
+      "#No, it is blocked": "Non, l’accès est bloqué"
     },
     "de": {
       "code": "de",
@@ -567,7 +728,6 @@
       "#No, it is temporary": "Nein, vorübergehend",
       "#Can it be used?": "Kann man es benutzen?",
       "#Yes, it works": "Ja, es funktioniert",
-      "#No, it cannot be used": "Nein, es ist nicht nutzbar",
       "#Who is it a problem for? (Select all that apply)": "Für wen ist das ein Problem? (Mehrfachauswahl möglich)",
       "#People using a wheelchair or a walker": "Menschen mit Rollstuhl oder Rollator",
       "#People with a pushchair": "Menschen mit Kinderwagen",
@@ -577,7 +737,24 @@
       "#Do you want to add anything?": "Möchten Sie etwas hinzufügen?",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Sagen Sie uns, was an diesem Punkt fehlt, stört oder hilft. Es dauert weniger als eine Minute.</p><p>Die Teilnahme ist freiwillig. Ihre Antworten enthalten Ihren Namen nicht. Sie geben Ihre E-Mail-Adresse bei der Anmeldung an, sie wird jedoch nie gespeichert: In den Auswertungen wird sie durch einen Code ersetzt, der nicht verrät, wer Sie sind, damit Ihre Antworten auf verschiedene SmartUrbanity-Fragebögen gemeinsam ausgewertet werden können. Der Ort, den Sie auf der Karte markieren, wird mit Ihren Antworten gespeichert.</p><p>Nach dem Absenden bleiben Ihre Antworten in der SmartUrbanity-Forschung. Anschließend können Sie in der App ein Nachweispaket vorbereiten, also ein Dokument mit Ihrer Meldung und dem markierten Ort, das Sie an die für diesen Ort zuständige Stelle senden können.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Mehr über SmartUrbanity erfahren</a></p><p>Die Teilnahme ist freiwillig. Um fortzufahren, beantworten Sie jede angezeigte Frage. Wo angeboten, können Sie „Keine Angabe“ wählen.</p>",
       "#Thank you!": "Vielen Dank!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Vielen Dank, Ihre Antworten wurden gespeichert und bleiben in der SmartUrbanity-Forschung. Sie können jetzt in der App ein Nachweispaket vorbereiten, also ein Dokument mit Ihrer Meldung und dem markierten Ort, das Sie an die für diesen Ort zuständige Stelle senden können.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Vielen Dank, Ihre Antworten wurden gespeichert und bleiben in der SmartUrbanity-Forschung. Sie können jetzt in der App ein Nachweispaket vorbereiten, also ein Dokument mit Ihrer Meldung und dem markierten Ort, das Sie an die für diesen Ort zuständige Stelle senden können.</p>",
+      "#A steep slope": "Eine starke Steigung",
+      "#Does it block the way?": "Versperrt es den Weg?",
+      "#Yes, you cannot get through": "Ja, man kommt nicht durch",
+      "#You can get through, but it is narrow": "Man kommt durch, aber es ist eng",
+      "#No, you can get through easily": "Nein, man kommt gut durch",
+      "#How long do you think it will last?": "Was meinen Sie, wie lange wird es dauern?",
+      "#Less than a day": "Weniger als einen Tag",
+      "#Less than a week": "Weniger als eine Woche",
+      "#Less than a month": "Weniger als einen Monat",
+      "#Longer": "Länger",
+      "#When did you see it?": "Wann haben Sie es gesehen?",
+      "#Now": "Jetzt",
+      "#Earlier today": "Heute",
+      "#In the last 7 days": "In den letzten 7 Tagen",
+      "#Before that": "Davor",
+      "#No, it is broken": "Nein, es ist kaputt",
+      "#No, it is blocked": "Nein, es ist versperrt"
     },
     "tr": {
       "code": "tr",
@@ -615,7 +792,6 @@
       "#No, it is temporary": "Hayır, geçici",
       "#Can it be used?": "Kullanılabiliyor mu?",
       "#Yes, it works": "Evet, çalışıyor",
-      "#No, it cannot be used": "Hayır, kullanılamıyor",
       "#Who is it a problem for? (Select all that apply)": "Kimler için sorun? (Birden fazla seçebilirsiniz)",
       "#People using a wheelchair or a walker": "Tekerlekli sandalye veya yürüteç kullananlar",
       "#People with a pushchair": "Bebek arabası olanlar",
@@ -625,7 +801,24 @@
       "#Do you want to add anything?": "Eklemek istediğiniz bir şey var mı?",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Bu noktada neyin eksik olduğunu, neyin engel olduğunu veya neyin yardımcı olduğunu bize söyleyin. Bir dakikadan az sürer.</p><p>Katılım gönüllüdür. Yanıtlarınız adınızı içermez. Giriş yaparken e-posta adresinizi verirsiniz, ancak bu adres hiçbir zaman saklanmaz: analizlerde kim olduğunuzu göstermeyen bir kodla değiştirilir; böylece farklı SmartUrbanity anketlerine verdiğiniz yanıtlar birlikte analiz edilebilir. Haritada işaretlediğiniz yer, yanıtlarınızla birlikte kaydedilir.</p><p>Gönderdikten sonra yanıtlarınız SmartUrbanity araştırmasında kalır. Ardından uygulamadan, bildiriminizi ve işaretlediğiniz yeri içeren bir belge olan kanıt dosyasını hazırlayıp bu yerden sorumlu birime gönderebilirsiniz.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">SmartUrbanity hakkında daha fazla bilgi edinin</a></p><p>Katılım gönüllüdür. Devam etmek için gösterilen her soruyu yanıtlayın. Sunulduğu yerlerde “Belirtmek istemiyorum” seçeneğini seçebilirsiniz.</p>",
       "#Thank you!": "Teşekkürler!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Teşekkürler, yanıtlarınız kaydedildi ve SmartUrbanity araştırmasında kalır. Şimdi uygulamadan, bildiriminizi ve işaretlediğiniz yeri içeren bir belge olan kanıt dosyasını hazırlayıp bu yerden sorumlu birime gönderebilirsiniz.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Teşekkürler, yanıtlarınız kaydedildi ve SmartUrbanity araştırmasında kalır. Şimdi uygulamadan, bildiriminizi ve işaretlediğiniz yeri içeren bir belge olan kanıt dosyasını hazırlayıp bu yerden sorumlu birime gönderebilirsiniz.</p>",
+      "#A steep slope": "Dik bir yokuş",
+      "#Does it block the way?": "Geçişi engelliyor mu?",
+      "#Yes, you cannot get through": "Evet, geçilemiyor",
+      "#You can get through, but it is narrow": "Geçiliyor ama dar",
+      "#No, you can get through easily": "Hayır, rahatça geçiliyor",
+      "#How long do you think it will last?": "Sizce ne kadar sürecek?",
+      "#Less than a day": "Bir günden az",
+      "#Less than a week": "Bir haftadan az",
+      "#Less than a month": "Bir aydan az",
+      "#Longer": "Daha uzun",
+      "#When did you see it?": "Ne zaman gördünüz?",
+      "#Now": "Şimdi",
+      "#Earlier today": "Bugün",
+      "#In the last 7 days": "Son 7 gün içinde",
+      "#Before that": "Daha önce",
+      "#No, it is broken": "Hayır, bozuk",
+      "#No, it is blocked": "Hayır, önü kapalı"
     },
     "fa": {
       "code": "fa",
@@ -663,7 +856,6 @@
       "#No, it is temporary": "نه، موقتی است",
       "#Can it be used?": "قابل استفاده است؟",
       "#Yes, it works": "بله، کار می‌کند",
-      "#No, it cannot be used": "نه، قابل استفاده نیست",
       "#Who is it a problem for? (Select all that apply)": "برای چه کسانی مشکل است؟ (می‌توانید چند گزینه انتخاب کنید)",
       "#People using a wheelchair or a walker": "افرادی که از ویلچر یا واکر استفاده می‌کنند",
       "#People with a pushchair": "افرادی که کالسکه دارند",
@@ -673,7 +865,24 @@
       "#Do you want to add anything?": "می‌خواهید چیزی اضافه کنید؟",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>به ما بگویید در این نقطه چه چیزی کم است، چه چیزی مانع است یا چه چیزی کمک می‌کند. کمتر از یک دقیقه زمان می‌برد.</p><p>مشارکت داوطلبانه است. پاسخ‌های شما نام شما را در بر ندارند. هنگام ورود، نشانی ایمیل خود را وارد می‌کنید، اما هرگز ذخیره نمی‌شود: در تحلیل‌ها با کدی جایگزین می‌شود که هویت شما را آشکار نمی‌کند، تا پاسخ‌های شما به پرسشنامه‌های مختلف SmartUrbanity بتوانند با هم تحلیل شوند. مکانی که روی نقشه مشخص می‌کنید همراه با پاسخ‌های شما ذخیره می‌شود.</p><p>پس از ارسال، پاسخ‌های شما در پژوهش SmartUrbanity باقی می‌مانند. سپس می‌توانید از طریق برنامه، پرونده‌ای از مستندات، یعنی سندی شامل گزارش شما و مکانی که مشخص کرده‌اید، آماده کنید تا برای اداره‌ی مسئول این مکان بفرستید.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">درباره SmartUrbanity بیشتر بدانید</a></p><p>شرکت داوطلبانه است. برای ادامه، به هر پرسش نمایش‌داده‌شده پاسخ دهید. هر جا این گزینه وجود دارد، می‌توانید «ترجیح می‌دهم پاسخ ندهم» را انتخاب کنید.</p>",
       "#Thank you!": "سپاسگزاریم!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>سپاس، پاسخ‌های شما ذخیره شد و در پژوهش SmartUrbanity باقی می‌ماند. اکنون می‌توانید از طریق برنامه، پرونده‌ای از مستندات، یعنی سندی شامل گزارش شما و مکانی که مشخص کرده‌اید، آماده کنید تا برای اداره‌ی مسئول این مکان بفرستید.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>سپاس، پاسخ‌های شما ذخیره شد و در پژوهش SmartUrbanity باقی می‌ماند. اکنون می‌توانید از طریق برنامه، پرونده‌ای از مستندات، یعنی سندی شامل گزارش شما و مکانی که مشخص کرده‌اید، آماده کنید تا برای اداره‌ی مسئول این مکان بفرستید.</p>",
+      "#A steep slope": "شیب تند",
+      "#Does it block the way?": "آیا راه را می‌بندد؟",
+      "#Yes, you cannot get through": "بله، نمی‌توان عبور کرد",
+      "#You can get through, but it is narrow": "می‌توان عبور کرد، اما تنگ است",
+      "#No, you can get through easily": "خیر، به‌راحتی می‌توان عبور کرد",
+      "#How long do you think it will last?": "به نظر شما چقدر طول می‌کشد؟",
+      "#Less than a day": "کمتر از یک روز",
+      "#Less than a week": "کمتر از یک هفته",
+      "#Less than a month": "کمتر از یک ماه",
+      "#Longer": "بیشتر",
+      "#When did you see it?": "چه زمانی آن را دیدید؟",
+      "#Now": "اکنون",
+      "#Earlier today": "امروز",
+      "#In the last 7 days": "در ۷ روز گذشته",
+      "#Before that": "پیش از آن",
+      "#No, it is broken": "خیر، خراب است",
+      "#No, it is blocked": "خیر، مسیر آن بسته است"
     },
     "hu": {
       "code": "hu",
@@ -711,7 +920,6 @@
       "#No, it is temporary": "Nem, ideiglenes",
       "#Can it be used?": "Használható?",
       "#Yes, it works": "Igen, működik",
-      "#No, it cannot be used": "Nem, nem használható",
       "#Who is it a problem for? (Select all that apply)": "Kinek jelent problémát? (Több válasz is jelölhető)",
       "#People using a wheelchair or a walker": "Kerekesszéket vagy járókeretet használók",
       "#People with a pushchair": "Babakocsival közlekedők",
@@ -721,7 +929,24 @@
       "#Do you want to add anything?": "Szeretne hozzátenni valamit?",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Mondja el, mi hiányzik, mi akadályoz vagy mi segít ezen a ponton. Kevesebb mint egy percet vesz igénybe.</p><p>A részvétel önkéntes. Válaszai nem tartalmazzák a nevét. Bejelentkezéskor megadja e-mail-címét, de azt soha nem tároljuk: az elemzésekben egy olyan kód helyettesíti, amely nem fedi fel, ki Ön, így a különböző SmartUrbanity kérdőívekre adott válaszait együtt lehet elemezni. A térképen megjelölt helyet a válaszaival együtt mentjük.</p><p>Elküldés után válaszai a SmartUrbanity kutatásban maradnak. Ezután az alkalmazásban összeállíthat egy dokumentációs csomagot, vagyis egy dokumentumot a bejelentésével és a megjelölt hellyel, amelyet elküldhet a helyért felelős hivatalnak.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Tudjon meg többet a SmartUrbanity projektről</a></p><p>A részvétel önkéntes. A folytatáshoz válaszoljon minden megjelenő kérdésre. Ahol elérhető, választhatja az „Inkább nem válaszolok” lehetőséget.</p>",
       "#Thank you!": "Köszönjük!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Köszönjük, válaszait mentettük, és azok a SmartUrbanity kutatásban maradnak. Most az alkalmazásban összeállíthat egy dokumentációs csomagot, vagyis egy dokumentumot a bejelentésével és a megjelölt hellyel, amelyet elküldhet a helyért felelős hivatalnak.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>Köszönjük, válaszait mentettük, és azok a SmartUrbanity kutatásban maradnak. Most az alkalmazásban összeállíthat egy dokumentációs csomagot, vagyis egy dokumentumot a bejelentésével és a megjelölt hellyel, amelyet elküldhet a helyért felelős hivatalnak.</p>",
+      "#A steep slope": "Meredek emelkedő",
+      "#Does it block the way?": "Elzárja az utat?",
+      "#Yes, you cannot get through": "Igen, nem lehet átjutni",
+      "#You can get through, but it is narrow": "Át lehet jutni, de szűk",
+      "#No, you can get through easily": "Nem, könnyen át lehet jutni",
+      "#How long do you think it will last?": "Ön szerint meddig fog tartani?",
+      "#Less than a day": "Kevesebb mint egy napig",
+      "#Less than a week": "Kevesebb mint egy hétig",
+      "#Less than a month": "Kevesebb mint egy hónapig",
+      "#Longer": "Tovább",
+      "#When did you see it?": "Mikor látta?",
+      "#Now": "Most",
+      "#Earlier today": "Ma",
+      "#In the last 7 days": "Az elmúlt 7 napban",
+      "#Before that": "Korábban",
+      "#No, it is broken": "Nem, elromlott",
+      "#No, it is blocked": "Nem, el van zárva"
     },
     "ar": {
       "code": "ar",
@@ -759,7 +984,6 @@
       "#No, it is temporary": "لا، مؤقت",
       "#Can it be used?": "هل يمكن استخدامه؟",
       "#Yes, it works": "نعم، يعمل",
-      "#No, it cannot be used": "لا، غير صالح للاستخدام",
       "#Who is it a problem for? (Select all that apply)": "لمن يمثل مشكلة؟ (يمكن اختيار أكثر من إجابة)",
       "#People using a wheelchair or a walker": "مستخدمو الكرسي المتحرك أو المشّاية",
       "#People with a pushchair": "من لديهم عربة أطفال",
@@ -769,7 +993,24 @@
       "#Do you want to add anything?": "هل تود إضافة شيء؟",
       "#<p>Tell us what is missing, what is in the way or what helps at this point. It takes less than a minute.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The place you mark on the map is saved with your answers.</p><p>After you send them, your answers stay in the SmartUrbanity research. Then, from the app, you can prepare an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>يُرجى إخبارنا بما ينقص أو يعيق أو يساعد في هذه النقطة. يستغرق الأمر أقل من دقيقة.</p><p>المشاركة طوعية. لا تتضمن إجاباتك اسمك. يُدخَل عنوان بريدك الإلكتروني عند تسجيل الدخول، لكنه لا يُحفظ أبدًا: ففي التحليلات يُستبدل برمز لا يكشف هويتك، بحيث يمكن تحليل إجاباتك على استبيانات SmartUrbanity المختلفة معًا. يُحفظ المكان المحدد على الخريطة مع إجاباتك.</p><p>بعد الإرسال، تبقى إجاباتك ضمن بحث SmartUrbanity. بعد ذلك، يمكنك من التطبيق إعداد ملف أدلة، أي مستند يتضمن بلاغك والمكان المحدد، لإرساله إلى الجهة المسؤولة عن هذا المكان.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">المزيد من المعلومات عن SmartUrbanity</a></p><p>المشاركة طوعية. للمتابعة، أجب عن كل سؤال ظاهر. حيثما يتوفر الخيار، يمكنك اختيار «أفضّل عدم الإجابة».</p>",
       "#Thank you!": "شكرًا لك!",
-      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>شكرًا لك، تم حفظ إجاباتك وهي تبقى ضمن بحث SmartUrbanity. يمكنك الآن من التطبيق إعداد ملف أدلة، أي مستند يتضمن بلاغك والمكان المحدد، لإرساله إلى الجهة المسؤولة عن هذا المكان.</p>"
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research. You can now prepare from the app an evidence package, a document with your report and the place you marked, to send to the office responsible for this place.</p>": "<p>شكرًا لك، تم حفظ إجاباتك وهي تبقى ضمن بحث SmartUrbanity. يمكنك الآن من التطبيق إعداد ملف أدلة، أي مستند يتضمن بلاغك والمكان المحدد، لإرساله إلى الجهة المسؤولة عن هذا المكان.</p>",
+      "#A steep slope": "منحدر شديد",
+      "#Does it block the way?": "هل يسد الطريق؟",
+      "#Yes, you cannot get through": "نعم، لا يمكن المرور",
+      "#You can get through, but it is narrow": "يمكن المرور، لكن الممر ضيق",
+      "#No, you can get through easily": "لا، يمكن المرور بسهولة",
+      "#How long do you think it will last?": "كم سيدوم ذلك برأيك؟",
+      "#Less than a day": "أقل من يوم",
+      "#Less than a week": "أقل من أسبوع",
+      "#Less than a month": "أقل من شهر",
+      "#Longer": "أكثر من ذلك",
+      "#When did you see it?": "متى رأيته؟",
+      "#Now": "الآن",
+      "#Earlier today": "اليوم",
+      "#In the last 7 days": "خلال الأيام السبعة الماضية",
+      "#Before that": "قبل ذلك",
+      "#No, it is broken": "لا، إنه معطّل",
+      "#No, it is blocked": "لا، الوصول إليه مسدود"
     }
   },
   "id": "smarturbanity_geolocated_element_report",

@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "SmartUrbanity - After the trip",
     "questionnaire_id": "smarturbanity_post_trip",
-    "questionnaire_version": "5.0.0",
+    "questionnaire_version": "5.1.0",
     "project": "SmartUrbanity",
     "estimated_minutes": 3,
     "trip_phase": "post",
@@ -100,6 +100,40 @@
             "question_version": "2.0.0",
             "text": "How mentally tiring was this trip (stress, attention, finding the way)?",
             "answer_key": "trip_mental_effort",
+            "question_type": "single_option",
+            "answer_scale": "score",
+            "required": true,
+            "checks_inline": false,
+            "options": [
+              {
+                "text": "Not at all",
+                "value": "not_at_all"
+              },
+              {
+                "text": "Slightly",
+                "value": "slightly"
+              },
+              {
+                "text": "Moderately",
+                "value": "moderately"
+              },
+              {
+                "text": "A lot",
+                "value": "very"
+              },
+              {
+                "text": "Extremely",
+                "value": "extremely"
+              }
+            ],
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true
+          },
+          {
+            "question_id": "trip_heat",
+            "question_version": "1.0.0",
+            "text": "Did you feel hot on this trip?",
+            "answer_key": "trip_heat",
             "question_type": "single_option",
             "answer_scale": "score",
             "required": true,
@@ -261,6 +295,32 @@
               }
             ],
             "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true
+          },
+          {
+            "question_id": "route_alternatives",
+            "question_version": "1.0.0",
+            "text": "Could you have taken another route?",
+            "answer_key": "route_alternatives",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "options": [
+              {
+                "text": "Yes, there was at least one that suited me",
+                "value": "usable"
+              },
+              {
+                "text": "There were others, but they were not suitable for me",
+                "value": "not_usable"
+              },
+              {
+                "text": "This is the only one I know",
+                "value": "only_known"
+              }
+            ],
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
             "add_prefer_not_to_say": true
           },
           {
@@ -649,6 +709,10 @@
       "#My usual route": "My usual route",
       "#A route I know, but not my usual one": "A route I know, but not my usual one",
       "#A route that was new to me": "A route that was new to me",
+      "#Could you have taken another route?": "Could you have taken another route?",
+      "#Yes, there was at least one that suited me": "Yes, there was at least one that suited me",
+      "#There were others, but they were not suitable for me": "There were others, but they were not suitable for me",
+      "#This is the only one I know": "This is the only one I know",
       "#Why did you choose this route?": "Why did you choose this route?",
       "#It's the quickest or shortest": "It's the quickest or shortest",
       "#It's safer from traffic": "It's safer from traffic",
@@ -723,7 +787,8 @@
       "#Poor": "Poor",
       "#Neither good nor poor": "Neither good nor poor",
       "#Good": "Good",
-      "#Very good": "Very good"
+      "#Very good": "Very good",
+      "#Did you feel hot on this trip?": "Did you feel hot on this trip?"
     },
     "it": {
       "code": "it",
@@ -760,6 +825,10 @@
       "#My usual route": "Il mio percorso abituale",
       "#A route I know, but not my usual one": "Un percorso che conosco, ma non quello abituale",
       "#A route that was new to me": "Un percorso nuovo per me",
+      "#Could you have taken another route?": "Avresti potuto fare un'altra strada?",
+      "#Yes, there was at least one that suited me": "Sì, ce n'era almeno una adatta a me",
+      "#There were others, but they were not suitable for me": "Sì, ma non erano adatte a me",
+      "#This is the only one I know": "Conosco solo questa",
       "#Why did you choose this route?": "Perché hai scelto questo percorso?",
       "#It's the quickest or shortest": "È il più veloce o il più breve",
       "#It's safer from traffic": "È più sicuro rispetto al traffico",
@@ -834,7 +903,8 @@
       "#Poor": "Scarso",
       "#Neither good nor poor": "Né buono né scarso",
       "#Good": "Buono",
-      "#Very good": "Molto buono"
+      "#Very good": "Molto buono",
+      "#Did you feel hot on this trip?": "Hai avuto caldo durante questo spostamento?"
     },
     "fr": {
       "code": "fr",
@@ -871,6 +941,10 @@
       "#My usual route": "Mon itinéraire habituel",
       "#A route I know, but not my usual one": "Un itinéraire que je connais, mais pas mon itinéraire habituel",
       "#A route that was new to me": "Un itinéraire nouveau pour moi",
+      "#Could you have taken another route?": "Auriez-vous pu prendre un autre itinéraire ?",
+      "#Yes, there was at least one that suited me": "Oui, il y en avait au moins un qui me convenait",
+      "#There were others, but they were not suitable for me": "Il y en avait d’autres, mais ils ne me convenaient pas",
+      "#This is the only one I know": "Je ne connais que celui-ci",
       "#Why did you choose this route?": "Pourquoi avez-vous choisi cet itinéraire ?",
       "#It's the quickest or shortest": "C'est le plus rapide ou le plus court",
       "#It's safer from traffic": "Il est plus sûr par rapport à la circulation",
@@ -945,7 +1019,8 @@
       "#Poor": "Mauvais",
       "#Neither good nor poor": "Ni bon ni mauvais",
       "#Good": "Bon",
-      "#Very good": "Très bon"
+      "#Very good": "Très bon",
+      "#Did you feel hot on this trip?": "Avez-vous eu chaud pendant ce trajet ?"
     },
     "de": {
       "code": "de",
@@ -982,6 +1057,10 @@
       "#My usual route": "Meine übliche Route",
       "#A route I know, but not my usual one": "Eine Route, die ich kenne, aber nicht meine übliche",
       "#A route that was new to me": "Eine für mich neue Route",
+      "#Could you have taken another route?": "Hätten Sie eine andere Route nehmen können?",
+      "#Yes, there was at least one that suited me": "Ja, es gab mindestens eine, die für mich geeignet war",
+      "#There were others, but they were not suitable for me": "Es gab andere, aber sie waren für mich nicht geeignet",
+      "#This is the only one I know": "Ich kenne nur diese",
       "#Why did you choose this route?": "Warum haben Sie diese Route gewählt?",
       "#It's the quickest or shortest": "Sie ist die schnellste oder kürzeste",
       "#It's safer from traffic": "Sie ist sicherer vor dem Verkehr",
@@ -1056,7 +1135,8 @@
       "#Poor": "Schlecht",
       "#Neither good nor poor": "Weder gut noch schlecht",
       "#Good": "Gut",
-      "#Very good": "Sehr gut"
+      "#Very good": "Sehr gut",
+      "#Did you feel hot on this trip?": "War Ihnen auf diesem Weg heiß?"
     },
     "tr": {
       "code": "tr",
@@ -1093,6 +1173,10 @@
       "#My usual route": "Her zamanki güzergâhım",
       "#A route I know, but not my usual one": "Bildiğim ama her zamanki olmayan bir güzergâh",
       "#A route that was new to me": "Benim için yeni bir güzergâh",
+      "#Could you have taken another route?": "Başka bir güzergâh kullanabilir miydiniz?",
+      "#Yes, there was at least one that suited me": "Evet, bana uygun en az bir güzergâh vardı",
+      "#There were others, but they were not suitable for me": "Başka güzergâhlar vardı ama bana uygun değildi",
+      "#This is the only one I know": "Yalnızca bunu biliyorum",
       "#Why did you choose this route?": "Bu güzergâhı neden seçtiniz?",
       "#It's the quickest or shortest": "En hızlı veya en kısa olan bu",
       "#It's safer from traffic": "Trafiğe karşı daha güvenli",
@@ -1167,7 +1251,8 @@
       "#Poor": "Kötü",
       "#Neither good nor poor": "Ne iyi ne kötü",
       "#Good": "İyi",
-      "#Very good": "Çok iyi"
+      "#Very good": "Çok iyi",
+      "#Did you feel hot on this trip?": "Bu yolculukta sıcaktan etkilendiniz mi?"
     },
     "fa": {
       "code": "fa",
@@ -1204,6 +1289,10 @@
       "#My usual route": "مسیر همیشگی من",
       "#A route I know, but not my usual one": "مسیری که می‌شناسم، اما مسیر همیشگی‌ام نیست",
       "#A route that was new to me": "مسیری که برایم تازه بود",
+      "#Could you have taken another route?": "آیا می‌توانستید مسیر دیگری را بروید؟",
+      "#Yes, there was at least one that suited me": "بله، دست‌کم یک مسیر مناسب من بود",
+      "#There were others, but they were not suitable for me": "مسیرهای دیگری بود، اما مناسب من نبود",
+      "#This is the only one I know": "فقط همین را می‌شناسم",
       "#Why did you choose this route?": "چرا این مسیر را انتخاب کردید؟",
       "#It's the quickest or shortest": "سریع‌ترین یا کوتاه‌ترین است",
       "#It's safer from traffic": "در برابر ترافیک امن‌تر است",
@@ -1278,7 +1367,8 @@
       "#Poor": "بد",
       "#Neither good nor poor": "نه خوب نه بد",
       "#Good": "خوب",
-      "#Very good": "بسیار خوب"
+      "#Very good": "بسیار خوب",
+      "#Did you feel hot on this trip?": "آیا در این سفر گرمتان شد؟"
     },
     "hu": {
       "code": "hu",
@@ -1315,6 +1405,10 @@
       "#My usual route": "A szokásos útvonalam",
       "#A route I know, but not my usual one": "Egy ismert, de nem a szokásos útvonalam",
       "#A route that was new to me": "Egy számomra új útvonal",
+      "#Could you have taken another route?": "Választhatott volna másik útvonalat?",
+      "#Yes, there was at least one that suited me": "Igen, volt legalább egy, amely megfelelt nekem",
+      "#There were others, but they were not suitable for me": "Voltak mások, de nem feleltek meg nekem",
+      "#This is the only one I know": "Csak ezt ismerem",
       "#Why did you choose this route?": "Miért ezt az útvonalat választotta?",
       "#It's the quickest or shortest": "Ez a leggyorsabb vagy a legrövidebb",
       "#It's safer from traffic": "Biztonságosabb a forgalomtól",
@@ -1389,7 +1483,8 @@
       "#Poor": "Rossz",
       "#Neither good nor poor": "Sem jó, sem rossz",
       "#Good": "Jó",
-      "#Very good": "Nagyon jó"
+      "#Very good": "Nagyon jó",
+      "#Did you feel hot on this trip?": "Melege volt ezen az úton?"
     },
     "ar": {
       "code": "ar",
@@ -1426,6 +1521,10 @@
       "#My usual route": "مساري المعتاد",
       "#A route I know, but not my usual one": "مسار أعرفه، لكنه ليس مساري المعتاد",
       "#A route that was new to me": "مسار جديد بالنسبة لي",
+      "#Could you have taken another route?": "هل كان بإمكانك أن تسلك مسارًا آخر؟",
+      "#Yes, there was at least one that suited me": "نعم، كان هناك مسار واحد على الأقل يناسبني",
+      "#There were others, but they were not suitable for me": "كانت هناك مسارات أخرى، لكنها لم تكن مناسبة لي",
+      "#This is the only one I know": "لا أعرف سوى هذا المسار",
       "#Why did you choose this route?": "لماذا اخترت هذا المسار؟",
       "#It's the quickest or shortest": "إنه الأسرع أو الأقصر",
       "#It's safer from traffic": "إنه أكثر أمانًا من حركة المرور",
@@ -1500,7 +1599,8 @@
       "#Poor": "سيئ",
       "#Neither good nor poor": "لا جيد ولا سيئ",
       "#Good": "جيد",
-      "#Very good": "جيد جدًا"
+      "#Very good": "جيد جدًا",
+      "#Did you feel hot on this trip?": "هل شعرت بالحر خلال هذه الرحلة؟"
     }
   },
   "id": "smarturbanity_post_trip",

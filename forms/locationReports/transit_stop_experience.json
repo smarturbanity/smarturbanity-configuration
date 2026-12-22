@@ -1,0 +1,473 @@
+{
+  "questionnaire": {
+    "name": "Your stop",
+    "questionnaire_id": "smarturbanity_transit_stop_experience",
+    "questionnaire_version": "1.0.0",
+    "project": "SmartUrbanity",
+    "estimated_minutes": 1,
+    "options": {
+      "review_mode": true
+    },
+    "welcome_page": {
+      "title": "Your stop",
+      "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/smarturbanity_transit_stop_experience.svg",
+      "image_alt": "#Bus stop with a shelter",
+      "description": "<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>"
+    },
+    "final_page": {
+      "title": "Thank you!",
+      "description": "<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>"
+    },
+    "title": "SmartUrbanity - Your stop",
+    "sections": [
+      {
+        "title": "This stop",
+        "questions": [
+          {
+            "question_id": "stop_shelter",
+            "question_version": "1.0.0",
+            "text": "Is there shelter from rain or sun at the stop?",
+            "answer_key": "stop_shelter",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Yes, and it can be used",
+                "value": "usable"
+              },
+              {
+                "text": "Yes, but it cannot be used",
+                "value": "not_usable"
+              },
+              {
+                "text": "No",
+                "value": "none"
+              }
+            ]
+          },
+          {
+            "question_id": "stop_boarding",
+            "question_version": "1.0.0",
+            "text": "Can you get on the vehicle at this stop?",
+            "answer_key": "stop_boarding",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Yes, without problems",
+                "value": "easily"
+              },
+              {
+                "text": "Yes, with difficulty",
+                "value": "with_difficulty"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ]
+          },
+          {
+            "question_id": "stop_line_direction",
+            "question_version": "1.0.0",
+            "text": "Which line are you talking about, and in which direction?",
+            "answer_key": "stop_line_direction",
+            "question_type": "text",
+            "required": true,
+            "checks_inline": false,
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true
+          },
+          {
+            "question_id": "stop_time_band",
+            "question_version": "1.0.0",
+            "text": "At what time of day?",
+            "answer_key": "stop_time_band",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "options": [
+              {
+                "text": "Morning",
+                "value": "morning"
+              },
+              {
+                "text": "Afternoon",
+                "value": "afternoon"
+              },
+              {
+                "text": "Evening",
+                "value": "evening"
+              },
+              {
+                "text": "Night",
+                "value": "night"
+              }
+            ]
+          },
+          {
+            "question_id": "stop_line_reliability",
+            "question_version": "1.0.0",
+            "text": "How much can you count on this line when you need it?",
+            "answer_key": "stop_line_reliability",
+            "question_type": "single_option",
+            "required": true,
+            "checks_inline": false,
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "answer_scale": "score",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Not at all",
+                "value": "not_at_all"
+              },
+              {
+                "text": "A little",
+                "value": "slightly"
+              },
+              {
+                "text": "Quite a bit",
+                "value": "moderately"
+              },
+              {
+                "text": "Very much",
+                "value": "very"
+              },
+              {
+                "text": "Completely",
+                "value": "completely"
+              }
+            ]
+          },
+          {
+            "question_id": "stop_unreliable_reasons",
+            "question_version": "1.0.0",
+            "text": "Why? (Select all that apply)",
+            "answer_key": "stop_unreliable_reasons",
+            "question_type": "multiple_options",
+            "required": false,
+            "checks_inline": false,
+            "privacy_classification": "heightened_personal",
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "show_if": {
+              "stop_line_reliability": [
+                "not_at_all",
+                "slightly"
+              ]
+            },
+            "options": [
+              {
+                "text": "It rarely comes",
+                "value": "infrequent"
+              },
+              {
+                "text": "It arrives late",
+                "value": "late"
+              },
+              {
+                "text": "Some runs are skipped",
+                "value": "skipped"
+              },
+              {
+                "text": "It is too full to get on",
+                "value": "too_full"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "en": {
+      "code": "en",
+      "#Your stop": "Your stop",
+      "#Bus stop with a shelter": "Bus stop with a shelter",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>",
+      "#Thank you!": "Thank you!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - Your stop",
+      "#This stop": "This stop",
+      "#Is there shelter from rain or sun at the stop?": "Is there shelter from rain or sun at the stop?",
+      "#Yes, and it can be used": "Yes, and it can be used",
+      "#Yes, but it cannot be used": "Yes, but it cannot be used",
+      "#No": "No",
+      "#Can you get on the vehicle at this stop?": "Can you get on the vehicle at this stop?",
+      "#Yes, without problems": "Yes, without problems",
+      "#Yes, with difficulty": "Yes, with difficulty",
+      "#Which line are you talking about, and in which direction?": "Which line are you talking about, and in which direction?",
+      "#At what time of day?": "At what time of day?",
+      "#Morning": "Morning",
+      "#Afternoon": "Afternoon",
+      "#Evening": "Evening",
+      "#Night": "Night",
+      "#How much can you count on this line when you need it?": "How much can you count on this line when you need it?",
+      "#Not at all": "Not at all",
+      "#A little": "A little",
+      "#Quite a bit": "Quite a bit",
+      "#Very much": "Very much",
+      "#Completely": "Completely",
+      "#Why? (Select all that apply)": "Why? (Select all that apply)",
+      "#It rarely comes": "It rarely comes",
+      "#It arrives late": "It arrives late",
+      "#Some runs are skipped": "Some runs are skipped",
+      "#It is too full to get on": "It is too full to get on"
+    },
+    "it": {
+      "code": "it",
+      "#Your stop": "La tua fermata",
+      "#Bus stop with a shelter": "Fermata dell'autobus con una pensilina",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Raccontaci come va questa fermata per te. Ci vuole circa un minuto e puoi rispondere anche da casa.</p><p>La partecipazione è volontaria. Le tue risposte non contengono il tuo nome. Inserisci il tuo indirizzo email quando accedi, ma non viene mai salvato: nelle analisi è sostituito da un codice che non rivela chi sei, così che le tue risposte ai diversi questionari SmartUrbanity possano essere analizzate insieme. La fermata che scegli viene salvata insieme alle tue risposte.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Scopri di più su SmartUrbanity</a></p><p>La partecipazione è volontaria. Per proseguire, rispondi a ogni domanda visualizzata. Dove previsto, puoi scegliere “Preferisco non rispondere”.</p>",
+      "#Thank you!": "Grazie!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>Grazie, le tue risposte sono state salvate e restano nella ricerca SmartUrbanity.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - La tua fermata",
+      "#This stop": "Questa fermata",
+      "#Is there shelter from rain or sun at the stop?": "Alla fermata c'è un riparo da pioggia o sole?",
+      "#Yes, and it can be used": "Sì, e si può usare",
+      "#Yes, but it cannot be used": "Sì, ma non si può usare",
+      "#No": "No",
+      "#Can you get on the vehicle at this stop?": "Riesci a salire sul mezzo a questa fermata?",
+      "#Yes, without problems": "Sì, senza problemi",
+      "#Yes, with difficulty": "Sì, con difficoltà",
+      "#Which line are you talking about, and in which direction?": "Di quale linea parli, e in che direzione?",
+      "#At what time of day?": "In quale momento della giornata?",
+      "#Morning": "Mattina",
+      "#Afternoon": "Pomeriggio",
+      "#Evening": "Sera",
+      "#Night": "Notte",
+      "#How much can you count on this line when you need it?": "Quanto puoi contare su questa linea quando ti serve?",
+      "#Not at all": "Per niente",
+      "#A little": "Poco",
+      "#Quite a bit": "Abbastanza",
+      "#Very much": "Molto",
+      "#Completely": "Del tutto",
+      "#Why? (Select all that apply)": "Perché? (Puoi scegliere più risposte)",
+      "#It rarely comes": "Passa di rado",
+      "#It arrives late": "Arriva in ritardo",
+      "#Some runs are skipped": "Salta delle corse",
+      "#It is too full to get on": "È troppo piena per salire"
+    },
+    "fr": {
+      "code": "fr",
+      "#Your stop": "Votre arrêt",
+      "#Bus stop with a shelter": "Arrêt de bus avec un abri",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Dites-nous comment cet arrêt fonctionne pour vous. Cela prend environ une minute et vous pouvez aussi répondre de chez vous.</p><p>La participation est volontaire. Vos réponses ne contiennent pas votre nom. Vous indiquez votre adresse e-mail lorsque vous vous connectez, mais elle n’est jamais enregistrée : dans les analyses, elle est remplacée par un code qui ne révèle pas qui vous êtes, afin que vos réponses aux différents questionnaires SmartUrbanity puissent être analysées ensemble. L’arrêt que vous choisissez est enregistré avec vos réponses.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">En savoir plus sur SmartUrbanity</a></p><p>La participation est volontaire. Pour continuer, répondez à chaque question affichée. Lorsque cette option est proposée, vous pouvez choisir « Je préfère ne pas répondre ».</p>",
+      "#Thank you!": "Merci !",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>Merci, vos réponses ont été enregistrées et restent dans la recherche SmartUrbanity.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - Votre arrêt",
+      "#This stop": "Cet arrêt",
+      "#Is there shelter from rain or sun at the stop?": "Y a-t-il un abri contre la pluie ou le soleil à l’arrêt ?",
+      "#Yes, and it can be used": "Oui, et on peut l’utiliser",
+      "#Yes, but it cannot be used": "Oui, mais on ne peut pas l’utiliser",
+      "#No": "Non",
+      "#Can you get on the vehicle at this stop?": "Arrivez-vous à monter dans le véhicule à cet arrêt ?",
+      "#Yes, without problems": "Oui, sans problème",
+      "#Yes, with difficulty": "Oui, avec difficulté",
+      "#Which line are you talking about, and in which direction?": "De quelle ligne parlez-vous, et dans quelle direction ?",
+      "#At what time of day?": "À quel moment de la journée ?",
+      "#Morning": "Matin",
+      "#Afternoon": "Après-midi",
+      "#Evening": "Soir",
+      "#Night": "Nuit",
+      "#How much can you count on this line when you need it?": "Dans quelle mesure pouvez-vous compter sur cette ligne quand vous en avez besoin ?",
+      "#Not at all": "Pas du tout",
+      "#A little": "Un peu",
+      "#Quite a bit": "Assez",
+      "#Very much": "Beaucoup",
+      "#Completely": "Totalement",
+      "#Why? (Select all that apply)": "Pourquoi ? (Plusieurs réponses possibles)",
+      "#It rarely comes": "Il passe rarement",
+      "#It arrives late": "Il arrive en retard",
+      "#Some runs are skipped": "Certains passages sont supprimés",
+      "#It is too full to get on": "Il est trop plein pour monter"
+    },
+    "de": {
+      "code": "de",
+      "#Your stop": "Ihre Haltestelle",
+      "#Bus stop with a shelter": "Bushaltestelle mit Unterstand",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Sagen Sie uns, wie diese Haltestelle für Sie funktioniert. Es dauert etwa eine Minute, und Sie können auch von zu Hause aus antworten.</p><p>Die Teilnahme ist freiwillig. Ihre Antworten enthalten Ihren Namen nicht. Sie geben Ihre E-Mail-Adresse bei der Anmeldung an, sie wird jedoch nie gespeichert: In den Auswertungen wird sie durch einen Code ersetzt, der nicht verrät, wer Sie sind, damit Ihre Antworten auf verschiedene SmartUrbanity-Fragebögen gemeinsam ausgewertet werden können. Die gewählte Haltestelle wird mit Ihren Antworten gespeichert.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Mehr über SmartUrbanity erfahren</a></p><p>Die Teilnahme ist freiwillig. Um fortzufahren, beantworten Sie jede angezeigte Frage. Wo angeboten, können Sie „Keine Angabe“ wählen.</p>",
+      "#Thank you!": "Vielen Dank!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>Danke, Ihre Antworten wurden gespeichert und bleiben in der SmartUrbanity-Forschung.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - Ihre Haltestelle",
+      "#This stop": "Diese Haltestelle",
+      "#Is there shelter from rain or sun at the stop?": "Gibt es an der Haltestelle Schutz vor Regen oder Sonne?",
+      "#Yes, and it can be used": "Ja, und man kann ihn nutzen",
+      "#Yes, but it cannot be used": "Ja, aber man kann ihn nicht nutzen",
+      "#No": "Nein",
+      "#Can you get on the vehicle at this stop?": "Können Sie an dieser Haltestelle einsteigen?",
+      "#Yes, without problems": "Ja, ohne Probleme",
+      "#Yes, with difficulty": "Ja, mit Mühe",
+      "#Which line are you talking about, and in which direction?": "Um welche Linie geht es, und in welche Richtung?",
+      "#At what time of day?": "Zu welcher Tageszeit?",
+      "#Morning": "Morgens und vormittags",
+      "#Afternoon": "Nachmittags",
+      "#Evening": "Abends",
+      "#Night": "Nachts",
+      "#How much can you count on this line when you need it?": "Wie sehr können Sie sich auf diese Linie verlassen, wenn Sie sie brauchen?",
+      "#Not at all": "Überhaupt nicht",
+      "#A little": "Wenig",
+      "#Quite a bit": "Ziemlich",
+      "#Very much": "Sehr",
+      "#Completely": "Voll und ganz",
+      "#Why? (Select all that apply)": "Warum? (Mehrere Antworten möglich)",
+      "#It rarely comes": "Sie fährt selten",
+      "#It arrives late": "Sie kommt zu spät",
+      "#Some runs are skipped": "Fahrten fallen aus",
+      "#It is too full to get on": "Sie ist zu voll zum Einsteigen"
+    },
+    "tr": {
+      "code": "tr",
+      "#Your stop": "Durağınız",
+      "#Bus stop with a shelter": "Korunaklı otobüs durağı",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Bu durağın sizin için nasıl olduğunu anlatın. Yaklaşık bir dakika sürer; evden de yanıtlayabilirsiniz.</p><p>Katılım gönüllüdür. Yanıtlarınız adınızı içermez. Giriş yaparken e-posta adresinizi verirsiniz, ancak bu adres hiçbir zaman saklanmaz: analizlerde kim olduğunuzu göstermeyen bir kodla değiştirilir; böylece farklı SmartUrbanity anketlerine verdiğiniz yanıtlar birlikte analiz edilebilir. Seçtiğiniz durak yanıtlarınızla birlikte kaydedilir.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">SmartUrbanity hakkında daha fazla bilgi edinin</a></p><p>Katılım gönüllüdür. Devam etmek için gösterilen her soruyu yanıtlayın. Sunulduğu yerlerde “Belirtmek istemiyorum” seçeneğini seçebilirsiniz.</p>",
+      "#Thank you!": "Teşekkürler!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>Teşekkürler, yanıtlarınız kaydedildi ve SmartUrbanity araştırmasında kalır.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - Durağınız",
+      "#This stop": "Bu durak",
+      "#Is there shelter from rain or sun at the stop?": "Durakta yağmurdan veya güneşten korunacak bir yer var mı?",
+      "#Yes, and it can be used": "Evet, kullanılabiliyor",
+      "#Yes, but it cannot be used": "Evet, ama kullanılamıyor",
+      "#No": "Hayır",
+      "#Can you get on the vehicle at this stop?": "Bu durakta araca binebiliyor musunuz?",
+      "#Yes, without problems": "Evet, sorunsuz",
+      "#Yes, with difficulty": "Evet, zorlukla",
+      "#Which line are you talking about, and in which direction?": "Hangi hattan, hangi yönden söz ediyorsunuz?",
+      "#At what time of day?": "Günün hangi saatlerinde?",
+      "#Morning": "Sabah",
+      "#Afternoon": "Öğleden sonra",
+      "#Evening": "Akşam",
+      "#Night": "Gece",
+      "#How much can you count on this line when you need it?": "İhtiyacınız olduğunda bu hatta ne kadar güvenebiliyorsunuz?",
+      "#Not at all": "Hiç",
+      "#A little": "Biraz",
+      "#Quite a bit": "Oldukça",
+      "#Very much": "Çok",
+      "#Completely": "Tamamen",
+      "#Why? (Select all that apply)": "Neden? (Birden fazla seçebilirsiniz)",
+      "#It rarely comes": "Seyrek geçiyor",
+      "#It arrives late": "Geç geliyor",
+      "#Some runs are skipped": "Bazı seferler yapılmıyor",
+      "#It is too full to get on": "Binilemeyecek kadar dolu"
+    },
+    "fa": {
+      "code": "fa",
+      "#Your stop": "ایستگاه شما",
+      "#Bus stop with a shelter": "ایستگاه اتوبوس با سایه‌بان",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>به ما بگویید این ایستگاه برای شما چگونه است. حدود یک دقیقه طول می‌کشد و می‌توانید از خانه هم پاسخ دهید.</p><p>مشارکت داوطلبانه است. پاسخ‌های شما نام شما را در بر ندارند. هنگام ورود، نشانی ایمیل خود را وارد می‌کنید، اما هرگز ذخیره نمی‌شود: در تحلیل‌ها با کدی جایگزین می‌شود که هویت شما را آشکار نمی‌کند، تا پاسخ‌های شما به پرسشنامه‌های مختلف SmartUrbanity بتوانند با هم تحلیل شوند. ایستگاهی که انتخاب می‌کنید همراه پاسخ‌هایتان ذخیره می‌شود.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">درباره SmartUrbanity بیشتر بدانید</a></p><p>شرکت داوطلبانه است. برای ادامه، به هر پرسش نمایش‌داده‌شده پاسخ دهید. هر جا این گزینه وجود دارد، می‌توانید «ترجیح می‌دهم پاسخ ندهم» را انتخاب کنید.</p>",
+      "#Thank you!": "سپاسگزاریم!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>سپاسگزاریم، پاسخ‌های شما ذخیره شد و در پژوهش SmartUrbanity باقی می‌ماند.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - ایستگاه شما",
+      "#This stop": "این ایستگاه",
+      "#Is there shelter from rain or sun at the stop?": "آیا در ایستگاه سرپناهی در برابر باران یا آفتاب هست؟",
+      "#Yes, and it can be used": "بله، و قابل استفاده است",
+      "#Yes, but it cannot be used": "بله، اما قابل استفاده نیست",
+      "#No": "خیر",
+      "#Can you get on the vehicle at this stop?": "آیا می‌توانید در این ایستگاه سوار وسیله نقلیه شوید؟",
+      "#Yes, without problems": "بله، بدون مشکل",
+      "#Yes, with difficulty": "بله، به‌سختی",
+      "#Which line are you talking about, and in which direction?": "درباره کدام خط و در کدام جهت صحبت می‌کنید؟",
+      "#At what time of day?": "در چه زمانی از روز؟",
+      "#Morning": "صبح",
+      "#Afternoon": "بعدازظهر",
+      "#Evening": "عصر و شب",
+      "#Night": "نیمه‌شب",
+      "#How much can you count on this line when you need it?": "وقتی به این خط نیاز دارید، چقدر می‌توانید روی آن حساب کنید؟",
+      "#Not at all": "اصلاً",
+      "#A little": "کمی",
+      "#Quite a bit": "تا حدی زیاد",
+      "#Very much": "زیاد",
+      "#Completely": "کاملاً",
+      "#Why? (Select all that apply)": "چرا؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#It rarely comes": "به‌ندرت می‌آید",
+      "#It arrives late": "با تأخیر می‌رسد",
+      "#Some runs are skipped": "برخی سرویس‌ها انجام نمی‌شود",
+      "#It is too full to get on": "آن‌قدر پر است که نمی‌توان سوار شد"
+    },
+    "hu": {
+      "code": "hu",
+      "#Your stop": "Az Ön megállója",
+      "#Bus stop with a shelter": "Buszmegálló fedett váróval",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>Mondja el, mennyire felel meg Önnek ez a megálló. Körülbelül egy percet vesz igénybe, és otthonról is válaszolhat.</p><p>A részvétel önkéntes. Válaszai nem tartalmazzák a nevét. Bejelentkezéskor megadja e-mail-címét, de azt soha nem tároljuk: az elemzésekben egy olyan kód helyettesíti, amely nem fedi fel, ki Ön, így a különböző SmartUrbanity kérdőívekre adott válaszait együtt lehet elemezni. A kiválasztott megállót a válaszaival együtt mentjük.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Tudjon meg többet a SmartUrbanity projektről</a></p><p>A részvétel önkéntes. A folytatáshoz válaszoljon minden megjelenő kérdésre. Ahol elérhető, választhatja az „Inkább nem válaszolok” lehetőséget.</p>",
+      "#Thank you!": "Köszönjük!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>Köszönjük, válaszait elmentettük, és a SmartUrbanity kutatásban maradnak.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - Az Ön megállója",
+      "#This stop": "Ez a megálló",
+      "#Is there shelter from rain or sun at the stop?": "Van a megállóban védelem az eső vagy a nap ellen?",
+      "#Yes, and it can be used": "Igen, és használható",
+      "#Yes, but it cannot be used": "Igen, de nem használható",
+      "#No": "Nem",
+      "#Can you get on the vehicle at this stop?": "Fel tud szállni a járműre ebben a megállóban?",
+      "#Yes, without problems": "Igen, gond nélkül",
+      "#Yes, with difficulty": "Igen, nehezen",
+      "#Which line are you talking about, and in which direction?": "Melyik járatról beszél, és melyik irányban?",
+      "#At what time of day?": "Melyik napszakban?",
+      "#Morning": "Délelőtt",
+      "#Afternoon": "Délután",
+      "#Evening": "Este",
+      "#Night": "Éjszaka",
+      "#How much can you count on this line when you need it?": "Mennyire számíthat erre a járatra, amikor szüksége van rá?",
+      "#Not at all": "Egyáltalán nem",
+      "#A little": "Kicsit",
+      "#Quite a bit": "Eléggé",
+      "#Very much": "Nagyon",
+      "#Completely": "Teljes mértékben",
+      "#Why? (Select all that apply)": "Miért? (Több választ is megjelölhet)",
+      "#It rarely comes": "Ritkán jár",
+      "#It arrives late": "Késik",
+      "#Some runs are skipped": "Kimaradnak járatok",
+      "#It is too full to get on": "Túl zsúfolt a felszálláshoz"
+    },
+    "ar": {
+      "code": "ar",
+      "#Your stop": "محطتك",
+      "#Bus stop with a shelter": "موقف حافلات بمظلة",
+      "#<p>Tell us how this stop works for you. It takes about a minute, and you can also answer from home.</p><p>Participation is voluntary. Your answers do not contain your name. You give your email address when you sign in, but it is never stored: in the analyses it is replaced by a code that does not reveal who you are, so that your answers to different SmartUrbanity questionnaires can be analysed together. The stop you choose is saved with your answers.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”.</p>": "<p>أخبرنا كيف تجد هذه المحطة. يستغرق ذلك نحو دقيقة، ويمكنك الإجابة من المنزل أيضًا.</p><p>المشاركة طوعية. لا تتضمن إجاباتك اسمك. يُدخَل عنوان بريدك الإلكتروني عند تسجيل الدخول، لكنه لا يُحفظ أبدًا: ففي التحليلات يُستبدل برمز لا يكشف هويتك، بحيث يمكن تحليل إجاباتك على استبيانات SmartUrbanity المختلفة معًا. تُحفظ المحطة التي تختارها مع إجاباتك.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">المزيد من المعلومات عن SmartUrbanity</a></p><p>المشاركة طوعية. للمتابعة، أجب عن كل سؤال ظاهر. حيثما يتوفر الخيار، يمكنك اختيار «أفضّل عدم الإجابة».</p>",
+      "#Thank you!": "شكرًا لك!",
+      "#<p>Thank you, your answers have been saved and stay in the SmartUrbanity research.</p>": "<p>شكرًا لك، حُفظت إجاباتك وستبقى ضمن أبحاث SmartUrbanity.</p>",
+      "#SmartUrbanity - Your stop": "SmartUrbanity - محطتك",
+      "#This stop": "هذه المحطة",
+      "#Is there shelter from rain or sun at the stop?": "هل توجد في المحطة مظلة تقي من المطر أو الشمس؟",
+      "#Yes, and it can be used": "نعم، ويمكن استخدامها",
+      "#Yes, but it cannot be used": "نعم، لكن لا يمكن استخدامها",
+      "#No": "لا",
+      "#Can you get on the vehicle at this stop?": "هل تتمكن من الصعود إلى المركبة في هذه المحطة؟",
+      "#Yes, without problems": "نعم، دون مشكلة",
+      "#Yes, with difficulty": "نعم، بصعوبة",
+      "#Which line are you talking about, and in which direction?": "عن أي خط تتحدث، وفي أي اتجاه؟",
+      "#At what time of day?": "في أي وقت من اليوم؟",
+      "#Morning": "الصباح",
+      "#Afternoon": "بعد الظهر",
+      "#Evening": "المساء",
+      "#Night": "الليل",
+      "#How much can you count on this line when you need it?": "إلى أي حد يمكنك الاعتماد على هذا الخط عندما تحتاج إليه؟",
+      "#Not at all": "إطلاقًا",
+      "#A little": "قليلًا",
+      "#Quite a bit": "إلى حد ما",
+      "#Very much": "كثيرًا",
+      "#Completely": "تمامًا",
+      "#Why? (Select all that apply)": "لماذا؟ (يمكن اختيار أكثر من إجابة)",
+      "#It rarely comes": "نادرًا ما يمر",
+      "#It arrives late": "يصل متأخرًا",
+      "#Some runs are skipped": "تُلغى بعض الرحلات",
+      "#It is too full to get on": "مزدحم لدرجة لا تسمح بالصعود"
+    }
+  },
+  "id": "smarturbanity_transit_stop_experience",
+  "db_set": "questionnaires",
+  "response_format": "planeasy.response",
+  "response_schema_version": "2.0",
+  "response_kind": "spatial_contribution",
+  "default_language": "en"
+}

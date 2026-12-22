@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "SmartUrbanity - How you get around",
     "questionnaire_id": "smarturbanity_your_travel",
-    "questionnaire_version": "3.0.0",
+    "questionnaire_version": "3.1.0",
     "project": "SmartUrbanity",
     "estimated_minutes": 6,
     "options": {
@@ -146,412 +146,6 @@
             "privacy_classification": "heightened_personal",
             "required": true,
             "add_prefer_not_to_say": true
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Why do you get around this way?",
-            "answer_key": "mode_use_reason",
-            "question_id": "mode_use_reason",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "reason_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_transit",
-                "label": "By public transport",
-                "show_if": {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_car_driver",
-                "label": "By car, driving",
-                "show_if": {
-                  "freq_car_driver": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_car_passenger",
-                "label": "By car, as a passenger",
-                "show_if": {
-                  "freq_car_passenger": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "reason_motorcycle",
-                "label": "By motorcycle or moped",
-                "show_if": {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "reason",
-                "label": "Main reason",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "fastest",
-                    "label": "It is the fastest"
-                  },
-                  {
-                    "value": "cheapest",
-                    "label": "It costs less"
-                  },
-                  {
-                    "value": "comfortable",
-                    "label": "It is the most comfortable"
-                  },
-                  {
-                    "value": "like_it",
-                    "label": "I like it"
-                  },
-                  {
-                    "value": "health",
-                    "label": "It is good for my health"
-                  },
-                  {
-                    "value": "no_alternative",
-                    "label": "I have no alternative"
-                  }
-                ]
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_car_driver": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_car_passenger": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "question_type": "matrix",
-            "presentation": "scale",
-            "text": "Could you make the same trips in another way?",
-            "answer_key": "mode_alternative",
-            "question_id": "mode_alternative",
-            "question_version": "1.0.0",
-            "privacy_classification": "personal_data",
-            "required": true,
-            "rows": [
-              {
-                "key": "alternative_walk",
-                "label": "On foot",
-                "show_if": {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_wheelchair",
-                "label": "In a wheelchair",
-                "show_if": {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_white_cane",
-                "label": "With a white cane or guide dog",
-                "show_if": {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_pushchair",
-                "label": "With a pushchair",
-                "show_if": {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_bike",
-                "label": "By bike or e-bike",
-                "show_if": {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_escooter",
-                "label": "By e-scooter",
-                "show_if": {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_transit",
-                "label": "By public transport",
-                "show_if": {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_car_driver",
-                "label": "By car, driving",
-                "show_if": {
-                  "freq_car_driver": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_car_passenger",
-                "label": "By car, as a passenger",
-                "show_if": {
-                  "freq_car_passenger": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              },
-              {
-                "key": "alternative_motorcycle",
-                "label": "By motorcycle or moped",
-                "show_if": {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              }
-            ],
-            "columns": [
-              {
-                "key": "alternative",
-                "label": "Another way?",
-                "type": "single_option",
-                "options": [
-                  {
-                    "value": "yes_easily",
-                    "label": "Yes, easily"
-                  },
-                  {
-                    "value": "yes_with_difficulty",
-                    "label": "Yes, but with difficulty"
-                  },
-                  {
-                    "value": "no",
-                    "label": "No"
-                  }
-                ]
-              }
-            ],
-            "show_if": {
-              "$any": [
-                {
-                  "freq_walk": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_wheelchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_white_cane": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_pushchair": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_bike": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_escooter": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_transit": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_car_driver": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_car_passenger": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                },
-                {
-                  "freq_motorcycle": [
-                    "weekly",
-                    "several_times_a_week"
-                  ]
-                }
-              ]
-            }
           }
         ]
       },
@@ -566,7 +160,7 @@
             "text": "When you walk, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_walk",
             "question_id": "sensitivity_walk",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -591,10 +185,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_walk_sidewalk_gap",
-                "label": "Finding the sidewalk interrupted"
-              },
-              {
                 "key": "sens_walk_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -611,14 +201,6 @@
               {
                 "key": "sens_walk_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_walk_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_walk_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -681,7 +263,7 @@
             "text": "When you move in a wheelchair, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_wheelchair",
             "question_id": "sensitivity_wheelchair",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -706,10 +288,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_wheelchair_sidewalk_gap",
-                "label": "Finding the sidewalk interrupted"
-              },
-              {
                 "key": "sens_wheelchair_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -726,14 +304,6 @@
               {
                 "key": "sens_wheelchair_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_wheelchair_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_wheelchair_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -780,7 +350,7 @@
             "text": "When you cycle, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_bike",
             "question_id": "sensitivity_bike",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -805,10 +375,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_bike_cycle_gap",
-                "label": "Finding the cycle path interrupted"
-              },
-              {
                 "key": "sens_bike_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -825,14 +391,6 @@
               {
                 "key": "sens_bike_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_bike_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_bike_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -879,7 +437,7 @@
             "text": "When you ride an e-scooter, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_escooter",
             "question_id": "sensitivity_escooter",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -904,10 +462,6 @@
                 "label": "Going up a slope"
               },
               {
-                "key": "sens_escooter_cycle_gap",
-                "label": "Finding the cycle path interrupted"
-              },
-              {
                 "key": "sens_escooter_isolated_day",
                 "label": "Passing through an isolated place by day"
               },
@@ -924,14 +478,6 @@
               {
                 "key": "sens_escooter_heat",
                 "label": "Intense heat along the way"
-              },
-              {
-                "key": "sens_escooter_noise",
-                "label": "Traffic noise"
-              },
-              {
-                "key": "sens_escooter_air",
-                "label": "Polluted air"
               }
             ],
             "columns": [
@@ -978,7 +524,7 @@
             "text": "When you use public transport, how much do these conditions weigh on you?",
             "answer_key": "sensitivity_transit",
             "question_id": "sensitivity_transit",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "rows": [
@@ -1007,10 +553,6 @@
               {
                 "key": "sens_transit_heat_on_board",
                 "label": "Heat on board"
-              },
-              {
-                "key": "sens_transit_delays",
-                "label": "Unpredictable delays"
               }
             ],
             "columns": [
@@ -1281,7 +823,7 @@
             "question_type": "multiple_options",
             "answer_key": "evening_changes",
             "question_id": "evening_changes",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": false,
             "options": [
@@ -1309,7 +851,8 @@
                 "text": "I change nothing",
                 "value": "nothing"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true
           }
         ]
       },
@@ -1407,7 +950,7 @@
               }
             ],
             "question_id": "walk_slope_effect",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "$any": [
                 {
@@ -1435,7 +978,8 @@
                   ]
                 }
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "special_category_health",
@@ -1558,13 +1102,14 @@
               }
             ],
             "question_id": "bike_barriers",
-            "question_version": "2.1.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_bike": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1595,13 +1140,14 @@
               }
             ],
             "question_id": "bike_avoid_slopes",
-            "question_version": "1.2.0",
+            "question_version": "2.0.0",
             "show_if": {
               "freq_bike": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1634,14 +1180,15 @@
               }
             ],
             "question_id": "bike_parking_destination",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_bike": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1698,13 +1245,14 @@
               }
             ],
             "question_id": "escooter_barriers",
-            "question_version": "1.1.0",
+            "question_version": "2.0.0",
             "show_if": {
               "freq_escooter": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1737,14 +1285,15 @@
               }
             ],
             "question_id": "escooter_parking_destination",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_escooter": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1810,13 +1359,14 @@
               }
             ],
             "question_id": "put_barriers",
-            "question_version": "3.1.0",
+            "question_version": "4.0.0",
             "show_if": {
               "freq_transit": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1849,13 +1399,14 @@
               }
             ],
             "question_id": "public_transport_reliability",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_transit": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1899,13 +1450,14 @@
               }
             ],
             "question_id": "put_delay_effect",
-            "question_version": "1.3.0",
+            "question_version": "2.0.0",
             "show_if": {
               "freq_transit": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "text": "On hot days, are waits at stops without shade hard for you?",
@@ -1926,7 +1478,7 @@
               }
             ],
             "question_id": "put_heat_waiting",
-            "question_version": "1.2.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "show_if": {
@@ -1934,7 +1486,8 @@
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -1968,13 +1521,14 @@
               }
             ],
             "question_id": "car_parking_issue",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_car_driver": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2023,7 +1577,8 @@
               }
             ],
             "question_id": "car_parking_decisions",
-            "question_version": "1.2.0"
+            "question_version": "2.0.0",
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2055,14 +1610,15 @@
               }
             ],
             "question_id": "car_congestion_adapt",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_car_driver": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2096,14 +1652,15 @@
               }
             ],
             "question_id": "motorcycle_parking",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "add_not_applicable": true,
             "show_if": {
               "freq_motorcycle": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           },
           {
             "privacy_classification": "personal_data",
@@ -2136,13 +1693,14 @@
               }
             ],
             "question_id": "motorcycle_narrow",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "show_if": {
               "freq_motorcycle": [
                 "weekly",
                 "several_times_a_week"
               ]
-            }
+            },
+            "add_prefer_not_to_say": true
           }
         ]
       },
@@ -2203,13 +1761,45 @@
                 "value": "streets"
               },
               {
+                "text": "I do it when I need to",
+                "value": "when_needed",
+                "show_if": {
+                  "$any": [
+                    {
+                      "freq_walk": [
+                        "rarely",
+                        "monthly"
+                      ]
+                    },
+                    {
+                      "freq_wheelchair": [
+                        "rarely",
+                        "monthly"
+                      ]
+                    },
+                    {
+                      "freq_white_cane": [
+                        "rarely",
+                        "monthly"
+                      ]
+                    },
+                    {
+                      "freq_pushchair": [
+                        "rarely",
+                        "monthly"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
                 "text": "Another reason",
                 "value": "another_reason"
               }
             ],
             "required": true,
             "question_id": "not_walk_reasons",
-            "question_version": "2.1.0",
+            "question_version": "2.2.0",
             "privacy_classification": "special_category_health",
             "add_prefer_not_to_say": true
           },
@@ -2246,13 +1836,23 @@
                 "value": "streets"
               },
               {
+                "text": "I use it when I need it",
+                "value": "when_needed",
+                "show_if": {
+                  "freq_bike": [
+                    "rarely",
+                    "monthly"
+                  ]
+                }
+              },
+              {
                 "text": "Another reason",
                 "value": "another_reason"
               }
             ],
             "required": true,
             "question_id": "not_bike_reasons",
-            "question_version": "1.1.0",
+            "question_version": "1.2.0",
             "privacy_classification": "special_category_health",
             "add_prefer_not_to_say": true
           },
@@ -2289,13 +1889,23 @@
                 "value": "cost"
               },
               {
+                "text": "I use it when I need it",
+                "value": "when_needed",
+                "show_if": {
+                  "freq_transit": [
+                    "rarely",
+                    "monthly"
+                  ]
+                }
+              },
+              {
                 "text": "Another reason",
                 "value": "another_reason"
               }
             ],
             "required": true,
             "question_id": "not_put_reasons",
-            "question_version": "1.1.0",
+            "question_version": "1.2.0",
             "privacy_classification": "special_category_health",
             "add_prefer_not_to_say": true
           },
@@ -2341,14 +1951,35 @@
                 "value": "other_ways"
               },
               {
+                "text": "I use it when I need it",
+                "value": "when_needed",
+                "show_if": {
+                  "$any": [
+                    {
+                      "freq_car_driver": [
+                        "rarely",
+                        "monthly"
+                      ]
+                    },
+                    {
+                      "freq_car_passenger": [
+                        "rarely",
+                        "monthly"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
                 "text": "Another reason",
                 "value": "another_reason"
               }
             ],
             "required": true,
             "question_id": "not_car_reasons",
-            "question_version": "1.1.0",
-            "privacy_classification": "personal_data"
+            "question_version": "2.1.0",
+            "privacy_classification": "personal_data",
+            "add_prefer_not_to_say": true
           },
           {
             "text": "Why do you rarely ride an e-scooter? (Select all that apply)",
@@ -2382,13 +2013,17 @@
                 "value": "streets"
               },
               {
+                "text": "I use it when I need it",
+                "value": "when_needed"
+              },
+              {
                 "text": "Another reason",
                 "value": "another_reason"
               }
             ],
             "required": true,
             "question_id": "not_escooter_reasons",
-            "question_version": "1.1.0",
+            "question_version": "1.2.0",
             "privacy_classification": "special_category_health",
             "add_prefer_not_to_say": true
           },
@@ -2420,14 +2055,19 @@
                 "value": "cost"
               },
               {
+                "text": "I use it when I need it",
+                "value": "when_needed"
+              },
+              {
                 "text": "Another reason",
                 "value": "another_reason"
               }
             ],
             "required": true,
             "question_id": "not_motorcycle_reasons",
-            "question_version": "1.1.0",
-            "privacy_classification": "personal_data"
+            "question_version": "2.1.0",
+            "privacy_classification": "personal_data",
+            "add_prefer_not_to_say": true
           }
         ]
       },
@@ -2473,10 +2113,14 @@
               {
                 "text": "A walk or exercise (no destination)",
                 "value": "walk_exercise"
+              },
+              {
+                "text": "I have no usual trip",
+                "value": "no_usual_trip"
               }
             ],
             "question_id": "frequent_trip_purpose",
-            "question_version": "2.0.0",
+            "question_version": "2.1.0",
             "privacy_classification": "heightened_personal",
             "required": true,
             "add_prefer_not_to_say": true
@@ -2486,7 +2130,7 @@
             "question_type": "single_option",
             "answer_key": "freq_trip_distance",
             "question_id": "freq_trip_distance",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "add_i_dont_know": true,
@@ -2507,14 +2151,22 @@
                 "text": "More than 10 km",
                 "value": "gt_10km"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "freq_trip_purpose": {
+                "not": [
+                  "no_usual_trip"
+                ]
+              }
+            }
           },
           {
             "text": "About how long does it take?",
             "question_type": "single_option",
             "answer_key": "freq_trip_duration",
             "question_id": "freq_trip_duration",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "add_i_dont_know": true,
@@ -2539,14 +2191,22 @@
                 "text": "More than 1 hour",
                 "value": "gt_60min"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "freq_trip_purpose": {
+                "not": [
+                  "no_usual_trip"
+                ]
+              }
+            }
           },
           {
             "text": "Does it feel shorter or longer than that?",
             "question_type": "single_option",
             "answer_key": "freq_trip_perceived",
             "question_id": "freq_trip_perceived",
-            "question_version": "1.0.0",
+            "question_version": "2.0.0",
             "privacy_classification": "personal_data",
             "required": true,
             "add_i_dont_know": true,
@@ -2563,7 +2223,15 @@
                 "text": "It feels longer",
                 "value": "longer"
               }
-            ]
+            ],
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "freq_trip_purpose": {
+                "not": [
+                  "no_usual_trip"
+                ]
+              }
+            }
           },
           {
             "text": "Which travel mode do you most often use for your trips?",
@@ -2672,6 +2340,79 @@
             "question_version": "1.1.0",
             "privacy_classification": "heightened_personal",
             "required": true,
+            "add_prefer_not_to_say": true,
+            "show_if": {
+              "freq_trip_purpose": {
+                "not": [
+                  "no_usual_trip"
+                ]
+              }
+            }
+          },
+          {
+            "text": "In which other ways could you make this trip? (Select all that apply)",
+            "answer_key": "usual_trip_alternatives",
+            "question_type": "multiple_options",
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              },
+              {
+                "text": "No other way",
+                "value": "none",
+                "exclusive": true
+              }
+            ],
+            "question_id": "usual_trip_alternatives",
+            "question_version": "1.0.0",
+            "privacy_classification": "personal_data",
+            "required": true,
+            "show_if": {
+              "freq_trip_purpose": {
+                "not": [
+                  "no_usual_trip"
+                ]
+              }
+            },
             "add_prefer_not_to_say": true
           },
           {
@@ -2782,18 +2523,6 @@
       "#By car, driving": "By car, driving",
       "#By car, as a passenger": "By car, as a passenger",
       "#By motorcycle or moped": "By motorcycle or moped",
-      "#Why do you get around this way?": "Why do you get around this way?",
-      "#Main reason": "Main reason",
-      "#It is the fastest": "It is the fastest",
-      "#It costs less": "It costs less",
-      "#It is the most comfortable": "It is the most comfortable",
-      "#I like it": "I like it",
-      "#It is good for my health": "It is good for my health",
-      "#I have no alternative": "I have no alternative",
-      "#Could you make the same trips in another way?": "Could you make the same trips in another way?",
-      "#Another way?": "Another way?",
-      "#Yes, easily": "Yes, easily",
-      "#Yes, but with difficulty": "Yes, but with difficulty",
       "#No": "No",
       "#What counts for you": "What counts for you",
       "#How much?": "How much?",
@@ -2959,19 +2688,14 @@
       "#Having little room to get through": "Having little room to get through",
       "#An uneven or damaged surface": "An uneven or damaged surface",
       "#Going up a slope": "Going up a slope",
-      "#Finding the sidewalk interrupted": "Finding the sidewalk interrupted",
-      "#Finding the cycle path interrupted": "Finding the cycle path interrupted",
       "#Passing through an isolated place by day": "Passing through an isolated place by day",
       "#Passing through an isolated place in the evening": "Passing through an isolated place in the evening",
       "#Intense heat along the way": "Intense heat along the way",
-      "#Traffic noise": "Traffic noise",
-      "#Polluted air": "Polluted air",
       "#Travelling on crowded vehicles": "Travelling on crowded vehicles",
       "#Changing vehicle with difficulty": "Changing vehicle with difficulty",
       "#Waiting at an isolated stop by day": "Waiting at an isolated stop by day",
       "#Waiting at an isolated stop in the evening": "Waiting at an isolated stop in the evening",
       "#Heat on board": "Heat on board",
-      "#Unpredictable delays": "Unpredictable delays",
       "#Heavy traffic and queues": "Heavy traffic and queues",
       "#Not knowing how long it will take": "Not knowing how long it will take",
       "#Streets closed to vehicles and detours": "Streets closed to vehicles and detours",
@@ -2996,7 +2720,12 @@
       "#Does it feel shorter or longer than that?": "Does it feel shorter or longer than that?",
       "#It feels shorter": "It feels shorter",
       "#It feels about right": "It feels about right",
-      "#It feels longer": "It feels longer"
+      "#It feels longer": "It feels longer",
+      "#I do it when I need to": "I do it when I need to",
+      "#I use it when I need it": "I use it when I need it",
+      "#I have no usual trip": "I have no usual trip",
+      "#In which other ways could you make this trip? (Select all that apply)": "In which other ways could you make this trip? (Select all that apply)",
+      "#No other way": "No other way"
     },
     "it": {
       "#Thank you!": "Grazie!",
@@ -3068,18 +2797,6 @@
       "#By car, driving": "In auto, alla guida",
       "#By car, as a passenger": "In auto, come passeggero",
       "#By motorcycle or moped": "In moto o scooter",
-      "#Why do you get around this way?": "Perché ti sposti così?",
-      "#Main reason": "Motivo principale",
-      "#It is the fastest": "È il più veloce",
-      "#It costs less": "Costa meno",
-      "#It is the most comfortable": "È il più comodo",
-      "#I like it": "Mi piace",
-      "#It is good for my health": "Mi fa bene alla salute",
-      "#I have no alternative": "Non ho alternative",
-      "#Could you make the same trips in another way?": "Potresti fare gli stessi spostamenti in un altro modo?",
-      "#Another way?": "In un altro modo?",
-      "#Yes, easily": "Sì, facilmente",
-      "#Yes, but with difficulty": "Sì, ma con difficoltà",
       "#No": "No",
       "#What counts for you": "Cosa conta per te",
       "#How much?": "Quanto?",
@@ -3245,19 +2962,14 @@
       "#Having little room to get through": "Avere poco spazio per passare",
       "#An uneven or damaged surface": "Trovare il fondo irregolare o rovinato",
       "#Going up a slope": "Affrontare una salita",
-      "#Finding the sidewalk interrupted": "Trovare il marciapiede interrotto",
-      "#Finding the cycle path interrupted": "Trovare la ciclabile interrotta",
       "#Passing through an isolated place by day": "Passare in un luogo isolato di giorno",
       "#Passing through an isolated place in the evening": "Passare in un luogo isolato di sera",
       "#Intense heat along the way": "Il caldo intenso lungo il percorso",
-      "#Traffic noise": "Il rumore del traffico",
-      "#Polluted air": "L'aria inquinata",
       "#Travelling on crowded vehicles": "Viaggiare su mezzi affollati",
       "#Changing vehicle with difficulty": "Cambiare mezzo con difficoltà",
       "#Waiting at an isolated stop by day": "Aspettare a una fermata isolata di giorno",
       "#Waiting at an isolated stop in the evening": "Aspettare a una fermata isolata di sera",
       "#Heat on board": "Il caldo a bordo",
-      "#Unpredictable delays": "Avere ritardi imprevedibili",
       "#Heavy traffic and queues": "Trovare traffico e code",
       "#Not knowing how long it will take": "Non sapere quanto ci metterai",
       "#Streets closed to vehicles and detours": "Trovare strade chiuse ai veicoli e deviazioni",
@@ -3282,7 +2994,12 @@
       "#Does it feel shorter or longer than that?": "Ti sembra più corto o più lungo di così?",
       "#It feels shorter": "Mi sembra più corto",
       "#It feels about right": "Mi sembra giusto così",
-      "#It feels longer": "Mi sembra più lungo"
+      "#It feels longer": "Mi sembra più lungo",
+      "#I do it when I need to": "Lo faccio quando mi serve",
+      "#I use it when I need it": "Lo uso quando mi serve",
+      "#I have no usual trip": "Non ho uno spostamento abituale",
+      "#In which other ways could you make this trip? (Select all that apply)": "In quali altri modi potresti fare questo spostamento? (Puoi scegliere più risposte)",
+      "#No other way": "Nessun altro modo"
     },
     "fr": {
       "#Thank you!": "Merci !",
@@ -3354,18 +3071,6 @@
       "#By car, driving": "En voiture, au volant",
       "#By car, as a passenger": "En voiture, comme passager",
       "#By motorcycle or moped": "À moto ou en scooter",
-      "#Why do you get around this way?": "Pourquoi vous déplacez-vous ainsi ?",
-      "#Main reason": "Raison principale",
-      "#It is the fastest": "C'est le plus rapide",
-      "#It costs less": "Cela coûte moins cher",
-      "#It is the most comfortable": "C'est le plus confortable",
-      "#I like it": "Cela me plaît",
-      "#It is good for my health": "C'est bon pour ma santé",
-      "#I have no alternative": "Je n'ai pas d'autre choix",
-      "#Could you make the same trips in another way?": "Pourriez-vous faire les mêmes déplacements autrement ?",
-      "#Another way?": "Autrement ?",
-      "#Yes, easily": "Oui, facilement",
-      "#Yes, but with difficulty": "Oui, mais difficilement",
       "#No": "Non",
       "#What counts for you": "Ce qui compte pour vous",
       "#How much?": "À quel point ?",
@@ -3531,19 +3236,14 @@
       "#Having little room to get through": "Avoir peu de place pour passer",
       "#An uneven or damaged surface": "Un sol irrégulier ou abîmé",
       "#Going up a slope": "Monter une côte",
-      "#Finding the sidewalk interrupted": "Trouver le trottoir interrompu",
-      "#Finding the cycle path interrupted": "Trouver la piste cyclable interrompue",
       "#Passing through an isolated place by day": "Passer dans un lieu isolé en journée",
       "#Passing through an isolated place in the evening": "Passer dans un lieu isolé le soir",
       "#Intense heat along the way": "La forte chaleur sur le trajet",
-      "#Traffic noise": "Le bruit de la circulation",
-      "#Polluted air": "L’air pollué",
       "#Travelling on crowded vehicles": "Voyager dans des véhicules bondés",
       "#Changing vehicle with difficulty": "Des correspondances difficiles",
       "#Waiting at an isolated stop by day": "Attendre à un arrêt isolé en journée",
       "#Waiting at an isolated stop in the evening": "Attendre à un arrêt isolé le soir",
       "#Heat on board": "La chaleur à bord",
-      "#Unpredictable delays": "Des retards imprévisibles",
       "#Heavy traffic and queues": "Les embouteillages et les files",
       "#Not knowing how long it will take": "Ne pas savoir combien de temps cela prendra",
       "#Streets closed to vehicles and detours": "Des rues fermées aux véhicules et des déviations",
@@ -3568,7 +3268,12 @@
       "#Does it feel shorter or longer than that?": "Vous semble-t-il plus court ou plus long que cela ?",
       "#It feels shorter": "Il me semble plus court",
       "#It feels about right": "Il me semble juste",
-      "#It feels longer": "Il me semble plus long"
+      "#It feels longer": "Il me semble plus long",
+      "#I do it when I need to": "Je le fais quand j’en ai besoin",
+      "#I use it when I need it": "Je l’utilise quand j’en ai besoin",
+      "#I have no usual trip": "Je n’ai pas de trajet habituel",
+      "#In which other ways could you make this trip? (Select all that apply)": "De quelles autres façons pourriez-vous faire ce trajet ? (Plusieurs réponses possibles)",
+      "#No other way": "Aucune autre façon"
     },
     "de": {
       "#Thank you!": "Vielen Dank!",
@@ -3640,18 +3345,6 @@
       "#By car, driving": "Mit dem Auto, am Steuer",
       "#By car, as a passenger": "Mit dem Auto, als Mitfahrer",
       "#By motorcycle or moped": "Mit Motorrad oder Moped",
-      "#Why do you get around this way?": "Warum sind Sie so unterwegs?",
-      "#Main reason": "Hauptgrund",
-      "#It is the fastest": "Es ist am schnellsten",
-      "#It costs less": "Es kostet weniger",
-      "#It is the most comfortable": "Es ist am bequemsten",
-      "#I like it": "Es gefällt mir",
-      "#It is good for my health": "Es tut meiner Gesundheit gut",
-      "#I have no alternative": "Ich habe keine Alternative",
-      "#Could you make the same trips in another way?": "Könnten Sie dieselben Wege anders zurücklegen?",
-      "#Another way?": "Anders?",
-      "#Yes, easily": "Ja, leicht",
-      "#Yes, but with difficulty": "Ja, aber schwer",
       "#No": "Nein",
       "#What counts for you": "Was für Sie zählt",
       "#How much?": "Wie sehr?",
@@ -3817,19 +3510,14 @@
       "#Having little room to get through": "Wenig Platz zum Durchkommen haben",
       "#An uneven or damaged surface": "Ein unebener oder beschädigter Belag",
       "#Going up a slope": "Eine Steigung bewältigen",
-      "#Finding the sidewalk interrupted": "Ein unterbrochener Gehweg",
-      "#Finding the cycle path interrupted": "Ein unterbrochener Radweg",
       "#Passing through an isolated place by day": "Tagsüber durch einen abgelegenen Ort kommen",
       "#Passing through an isolated place in the evening": "Abends durch einen abgelegenen Ort kommen",
       "#Intense heat along the way": "Große Hitze unterwegs",
-      "#Traffic noise": "Verkehrslärm",
-      "#Polluted air": "Verschmutzte Luft",
       "#Travelling on crowded vehicles": "In überfüllten Fahrzeugen fahren",
       "#Changing vehicle with difficulty": "Schwieriges Umsteigen",
       "#Waiting at an isolated stop by day": "Tagsüber an einer abgelegenen Haltestelle warten",
       "#Waiting at an isolated stop in the evening": "Abends an einer abgelegenen Haltestelle warten",
       "#Heat on board": "Hitze im Fahrzeug",
-      "#Unpredictable delays": "Unvorhersehbare Verspätungen",
       "#Heavy traffic and queues": "Dichter Verkehr und Staus",
       "#Not knowing how long it will take": "Nicht wissen, wie lange es dauert",
       "#Streets closed to vehicles and detours": "Für Fahrzeuge gesperrte Straßen und Umleitungen",
@@ -3854,7 +3542,12 @@
       "#Does it feel shorter or longer than that?": "Kommt er Ihnen kürzer oder länger vor?",
       "#It feels shorter": "Er kommt mir kürzer vor",
       "#It feels about right": "Er kommt mir genauso lang vor",
-      "#It feels longer": "Er kommt mir länger vor"
+      "#It feels longer": "Er kommt mir länger vor",
+      "#I do it when I need to": "Ich mache es, wenn ich es brauche",
+      "#I use it when I need it": "Ich nutze es, wenn ich es brauche",
+      "#I have no usual trip": "Ich habe keinen üblichen Weg",
+      "#In which other ways could you make this trip? (Select all that apply)": "Wie könnten Sie diesen Weg sonst noch zurücklegen? (Mehrere Antworten möglich)",
+      "#No other way": "Auf keine andere Weise"
     },
     "tr": {
       "#Thank you!": "Teşekkürler!",
@@ -3926,18 +3619,6 @@
       "#By car, driving": "Arabayla, sürücü olarak",
       "#By car, as a passenger": "Arabayla, yolcu olarak",
       "#By motorcycle or moped": "Motosiklet veya mopedle",
-      "#Why do you get around this way?": "Neden bu şekilde yolculuk ediyorsunuz?",
-      "#Main reason": "Ana neden",
-      "#It is the fastest": "En hızlısı",
-      "#It costs less": "Daha ucuz",
-      "#It is the most comfortable": "En rahatı",
-      "#I like it": "Hoşuma gidiyor",
-      "#It is good for my health": "Sağlığıma iyi geliyor",
-      "#I have no alternative": "Başka seçeneğim yok",
-      "#Could you make the same trips in another way?": "Aynı yolculukları başka bir şekilde yapabilir misiniz?",
-      "#Another way?": "Başka şekilde?",
-      "#Yes, easily": "Evet, kolayca",
-      "#Yes, but with difficulty": "Evet, ama zorlukla",
       "#No": "Hayır",
       "#What counts for you": "Sizin için önemli olanlar",
       "#How much?": "Ne kadar?",
@@ -4103,19 +3784,14 @@
       "#Having little room to get through": "Geçmek için az yer olması",
       "#An uneven or damaged surface": "Bozuk veya engebeli zemin",
       "#Going up a slope": "Yokuş çıkmak",
-      "#Finding the sidewalk interrupted": "Kaldırımın kesintiye uğraması",
-      "#Finding the cycle path interrupted": "Bisiklet yolunun kesintiye uğraması",
       "#Passing through an isolated place by day": "Gündüz ıssız bir yerden geçmek",
       "#Passing through an isolated place in the evening": "Akşam ıssız bir yerden geçmek",
       "#Intense heat along the way": "Yol boyunca aşırı sıcak",
-      "#Traffic noise": "Trafik gürültüsü",
-      "#Polluted air": "Kirli hava",
       "#Travelling on crowded vehicles": "Kalabalık araçlarda yolculuk etmek",
       "#Changing vehicle with difficulty": "Zor aktarma yapmak",
       "#Waiting at an isolated stop by day": "Gündüz ıssız bir durakta beklemek",
       "#Waiting at an isolated stop in the evening": "Akşam ıssız bir durakta beklemek",
       "#Heat on board": "Araç içinde sıcak",
-      "#Unpredictable delays": "Öngörülemeyen gecikmeler",
       "#Heavy traffic and queues": "Yoğun trafik ve kuyruklar",
       "#Not knowing how long it will take": "Ne kadar süreceğini bilememek",
       "#Streets closed to vehicles and detours": "Araçlara kapalı sokaklar ve sapmalar",
@@ -4140,7 +3816,12 @@
       "#Does it feel shorter or longer than that?": "Size bundan daha kısa mı, daha uzun mu geliyor?",
       "#It feels shorter": "Daha kısa geliyor",
       "#It feels about right": "Olduğu kadar geliyor",
-      "#It feels longer": "Daha uzun geliyor"
+      "#It feels longer": "Daha uzun geliyor",
+      "#I do it when I need to": "İhtiyacım olduğunda yapıyorum",
+      "#I use it when I need it": "İhtiyacım olduğunda kullanıyorum",
+      "#I have no usual trip": "Düzenli yaptığım bir yolculuk yok",
+      "#In which other ways could you make this trip? (Select all that apply)": "Bu yolculuğu başka hangi yollarla yapabilirsiniz? (Birden fazla seçebilirsiniz)",
+      "#No other way": "Başka bir yol yok"
     },
     "fa": {
       "#Thank you!": "سپاسگزاریم!",
@@ -4212,18 +3893,6 @@
       "#By car, driving": "با خودرو، به‌عنوان راننده",
       "#By car, as a passenger": "با خودرو، به‌عنوان سرنشین",
       "#By motorcycle or moped": "با موتورسیکلت یا موتور گازی",
-      "#Why do you get around this way?": "چرا این‌گونه رفت‌وآمد می‌کنید؟",
-      "#Main reason": "دلیل اصلی",
-      "#It is the fastest": "سریع‌ترین است",
-      "#It costs less": "ارزان‌تر است",
-      "#It is the most comfortable": "راحت‌ترین است",
-      "#I like it": "دوستش دارم",
-      "#It is good for my health": "برای سلامتی‌ام خوب است",
-      "#I have no alternative": "گزینه دیگری ندارم",
-      "#Could you make the same trips in another way?": "آیا می‌توانید همین سفرها را به روش دیگری انجام دهید؟",
-      "#Another way?": "به روش دیگر؟",
-      "#Yes, easily": "بله، به‌راحتی",
-      "#Yes, but with difficulty": "بله، اما به‌سختی",
       "#No": "خیر",
       "#What counts for you": "آنچه برای شما مهم است",
       "#How much?": "چقدر؟",
@@ -4389,19 +4058,14 @@
       "#Having little room to get through": "کم بودن فضا برای عبور",
       "#An uneven or damaged surface": "سطح ناهموار یا خراب",
       "#Going up a slope": "بالا رفتن از سربالایی",
-      "#Finding the sidewalk interrupted": "قطع شدن پیاده‌رو",
-      "#Finding the cycle path interrupted": "قطع شدن مسیر دوچرخه",
       "#Passing through an isolated place by day": "عبور از جای خلوت در روز",
       "#Passing through an isolated place in the evening": "عبور از جای خلوت در شب",
       "#Intense heat along the way": "گرمای شدید در مسیر",
-      "#Traffic noise": "سروصدای ترافیک",
-      "#Polluted air": "هوای آلوده",
       "#Travelling on crowded vehicles": "سفر با وسایل نقلیهٔ شلوغ",
       "#Changing vehicle with difficulty": "تعویض دشوار وسیلهٔ نقلیه",
       "#Waiting at an isolated stop by day": "انتظار در ایستگاه خلوت در روز",
       "#Waiting at an isolated stop in the evening": "انتظار در ایستگاه خلوت در شب",
       "#Heat on board": "گرمای داخل وسیله",
-      "#Unpredictable delays": "تأخیرهای غیرقابل‌پیش‌بینی",
       "#Heavy traffic and queues": "ترافیک سنگین و صف",
       "#Not knowing how long it will take": "ندانستن اینکه چقدر طول می‌کشد",
       "#Streets closed to vehicles and detours": "خیابان‌های بسته به روی وسایل نقلیه و مسیرهای انحرافی",
@@ -4426,7 +4090,12 @@
       "#Does it feel shorter or longer than that?": "به نظرتان کوتاه‌تر از این است یا طولانی‌تر؟",
       "#It feels shorter": "کوتاه‌تر به نظر می‌رسد",
       "#It feels about right": "همین‌قدر به نظر می‌رسد",
-      "#It feels longer": "طولانی‌تر به نظر می‌رسد"
+      "#It feels longer": "طولانی‌تر به نظر می‌رسد",
+      "#I do it when I need to": "هر وقت لازم باشد این کار را می‌کنم",
+      "#I use it when I need it": "هر وقت لازم داشته باشم از آن استفاده می‌کنم",
+      "#I have no usual trip": "سفر معمول و ثابتی ندارم",
+      "#In which other ways could you make this trip? (Select all that apply)": "به چه شیوه‌های دیگری می‌توانید این سفر را انجام دهید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#No other way": "هیچ راه دیگری نیست"
     },
     "hu": {
       "#Thank you!": "Köszönjük!",
@@ -4498,18 +4167,6 @@
       "#By car, driving": "Autóval, vezetőként",
       "#By car, as a passenger": "Autóval, utasként",
       "#By motorcycle or moped": "Motorral vagy robogóval",
-      "#Why do you get around this way?": "Miért így közlekedik?",
-      "#Main reason": "Fő ok",
-      "#It is the fastest": "Ez a leggyorsabb",
-      "#It costs less": "Olcsóbb",
-      "#It is the most comfortable": "Ez a legkényelmesebb",
-      "#I like it": "Szeretem",
-      "#It is good for my health": "Jót tesz az egészségemnek",
-      "#I have no alternative": "Nincs más lehetőségem",
-      "#Could you make the same trips in another way?": "Meg tudná tenni ugyanezeket az utakat más módon?",
-      "#Another way?": "Más módon?",
-      "#Yes, easily": "Igen, könnyen",
-      "#Yes, but with difficulty": "Igen, de nehezen",
       "#No": "Nem",
       "#What counts for you": "Mi számít Önnek",
       "#How much?": "Mennyire?",
@@ -4675,19 +4332,14 @@
       "#Having little room to get through": "Kevés hely az áthaladáshoz",
       "#An uneven or damaged surface": "Egyenetlen vagy sérült burkolat",
       "#Going up a slope": "Emelkedőn felmenni",
-      "#Finding the sidewalk interrupted": "Megszakadó járda",
-      "#Finding the cycle path interrupted": "Megszakadó kerékpárút",
       "#Passing through an isolated place by day": "Nappal elhagyatott helyen áthaladni",
       "#Passing through an isolated place in the evening": "Este elhagyatott helyen áthaladni",
       "#Intense heat along the way": "Nagy hőség útközben",
-      "#Traffic noise": "Közlekedési zaj",
-      "#Polluted air": "Szennyezett levegő",
       "#Travelling on crowded vehicles": "Zsúfolt járműveken utazni",
       "#Changing vehicle with difficulty": "Nehézkes átszállás",
       "#Waiting at an isolated stop by day": "Nappal elhagyatott megállóban várni",
       "#Waiting at an isolated stop in the evening": "Este elhagyatott megállóban várni",
       "#Heat on board": "Hőség a járművön",
-      "#Unpredictable delays": "Kiszámíthatatlan késések",
       "#Heavy traffic and queues": "Nagy forgalom és torlódás",
       "#Not knowing how long it will take": "Nem tudni, mennyi ideig tart",
       "#Streets closed to vehicles and detours": "Járművek elől lezárt utcák és terelések",
@@ -4712,7 +4364,12 @@
       "#Does it feel shorter or longer than that?": "Ennél rövidebbnek vagy hosszabbnak érzi?",
       "#It feels shorter": "Rövidebbnek érzem",
       "#It feels about right": "Éppen ennyinek érzem",
-      "#It feels longer": "Hosszabbnak érzem"
+      "#It feels longer": "Hosszabbnak érzem",
+      "#I do it when I need to": "Akkor teszem, amikor szükségem van rá",
+      "#I use it when I need it": "Akkor használom, amikor szükségem van rá",
+      "#I have no usual trip": "Nincs szokásos utam",
+      "#In which other ways could you make this trip? (Select all that apply)": "Milyen más módon tudná megtenni ezt az utat? (Több választ is megjelölhet)",
+      "#No other way": "Más módon nem"
     },
     "ar": {
       "#Thank you!": "شكرًا لك!",
@@ -4784,18 +4441,6 @@
       "#By car, driving": "بالسيارة، كسائق",
       "#By car, as a passenger": "بالسيارة، كراكب",
       "#By motorcycle or moped": "بالدراجة النارية أو السكوتر",
-      "#Why do you get around this way?": "لماذا تتنقل بهذه الطريقة؟",
-      "#Main reason": "السبب الرئيسي",
-      "#It is the fastest": "هي الأسرع",
-      "#It costs less": "تكلفتها أقل",
-      "#It is the most comfortable": "هي الأكثر راحة",
-      "#I like it": "أحبها",
-      "#It is good for my health": "مفيدة لصحتي",
-      "#I have no alternative": "ليس لدي بديل",
-      "#Could you make the same trips in another way?": "هل يمكنك القيام بالتنقلات نفسها بطريقة أخرى؟",
-      "#Another way?": "بطريقة أخرى؟",
-      "#Yes, easily": "نعم، بسهولة",
-      "#Yes, but with difficulty": "نعم، لكن بصعوبة",
       "#No": "لا",
       "#What counts for you": "ما يهمك",
       "#How much?": "كم؟",
@@ -4961,19 +4606,14 @@
       "#Having little room to get through": "ضيق المساحة للمرور",
       "#An uneven or damaged surface": "أرضية غير مستوية أو متضررة",
       "#Going up a slope": "صعود منحدر",
-      "#Finding the sidewalk interrupted": "انقطاع الرصيف",
-      "#Finding the cycle path interrupted": "انقطاع مسار الدراجات",
       "#Passing through an isolated place by day": "المرور بمكان منعزل نهارًا",
       "#Passing through an isolated place in the evening": "المرور بمكان منعزل مساءً",
       "#Intense heat along the way": "الحر الشديد على الطريق",
-      "#Traffic noise": "ضجيج المرور",
-      "#Polluted air": "الهواء الملوث",
       "#Travelling on crowded vehicles": "السفر في مركبات مزدحمة",
       "#Changing vehicle with difficulty": "صعوبة تبديل وسيلة النقل",
       "#Waiting at an isolated stop by day": "الانتظار في موقف منعزل نهارًا",
       "#Waiting at an isolated stop in the evening": "الانتظار في موقف منعزل مساءً",
       "#Heat on board": "الحر داخل المركبة",
-      "#Unpredictable delays": "تأخيرات غير متوقعة",
       "#Heavy traffic and queues": "الازدحام والطوابير",
       "#Not knowing how long it will take": "عدم معرفة كم ستستغرق",
       "#Streets closed to vehicles and detours": "شوارع مغلقة أمام المركبات وتحويلات",
@@ -4998,7 +4638,12 @@
       "#Does it feel shorter or longer than that?": "هل يبدو لك أقصر أم أطول من ذلك؟",
       "#It feels shorter": "يبدو لي أقصر",
       "#It feels about right": "يبدو لي كما هو",
-      "#It feels longer": "يبدو لي أطول"
+      "#It feels longer": "يبدو لي أطول",
+      "#I do it when I need to": "أفعل ذلك عندما أحتاج إليه",
+      "#I use it when I need it": "أستخدمه عندما أحتاج إليه",
+      "#I have no usual trip": "ليست لدي رحلة معتادة",
+      "#In which other ways could you make this trip? (Select all that apply)": "بأي طرق أخرى يمكنك القيام بهذه الرحلة؟ (يمكن اختيار أكثر من إجابة)",
+      "#No other way": "لا توجد طريقة أخرى"
     }
   },
   "id": "smarturbanity_your_travel",
