@@ -1,0 +1,850 @@
+{
+  "questionnaire": {
+    "name": "SmartUrbanity - Your Trips, Purpose by Purpose",
+    "questionnaire_id": "smarturbanity_trips_by_purpose",
+    "questionnaire_version": "1.0.0",
+    "project": "SmartUrbanity",
+    "estimated_minutes": 2,
+    "options": {
+      "review_mode": true
+    },
+    "welcome_page": {
+      "title": "Welcome to Your Trips, Purpose by Purpose",
+      "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/surveys/assets/smarturbanity_trips_by_purpose.svg",
+      "image_alt": "#Your Trips, Purpose by Purpose",
+      "description": "<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>"
+    },
+    "final_page": {
+      "title": "Thank you!",
+      "description": "<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>"
+    },
+    "title": "Your Trips, Purpose by Purpose",
+    "sections": [
+      {
+        "title": "Your usual trips",
+        "backgroundColor": "#f0f0f0",
+        "questions": [
+          {
+            "text": "Which of these trips do you usually make? (Select all that apply)",
+            "answer_key": "usual_purposes",
+            "question_id": "usual_purposes",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_none": true,
+            "options": [
+              {
+                "text": "Work",
+                "value": "work"
+              },
+              {
+                "text": "Study",
+                "value": "study"
+              },
+              {
+                "text": "Shopping or errands",
+                "value": "shopping"
+              },
+              {
+                "text": "Taking or picking someone up",
+                "value": "escort"
+              },
+              {
+                "text": "Doctor or health appointment",
+                "value": "health",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "Public office or paperwork (e.g. registry office, post office)",
+                "value": "public_office"
+              },
+              {
+                "text": "Leisure or visiting people",
+                "value": "leisure"
+              },
+              {
+                "text": "A walk or exercise (no destination)",
+                "value": "walk_exercise"
+              }
+            ],
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually get to work? (Select all that apply)",
+            "answer_key": "modes_work",
+            "question_id": "modes_work",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "work"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually get to your place of study? (Select all that apply)",
+            "answer_key": "modes_study",
+            "question_id": "modes_study",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "study"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually go shopping or run errands? (Select all that apply)",
+            "answer_key": "modes_shopping",
+            "question_id": "modes_shopping",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "shopping"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually travel when you take or pick someone up? (Select all that apply)",
+            "answer_key": "modes_escort",
+            "question_id": "modes_escort",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "escort"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually get to health appointments? (Select all that apply)",
+            "answer_key": "modes_health",
+            "question_id": "modes_health",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "health"
+              ]
+            },
+            "privacy_classification": "special_category_health"
+          },
+          {
+            "text": "How do you usually get to public offices? (Select all that apply)",
+            "answer_key": "modes_public_office",
+            "question_id": "modes_public_office",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "public_office"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually travel for leisure or to visit people? (Select all that apply)",
+            "answer_key": "modes_leisure",
+            "question_id": "modes_leisure",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "leisure"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          },
+          {
+            "text": "How do you usually move around on a walk or while exercising? (Select all that apply)",
+            "answer_key": "modes_walk_exercise",
+            "question_id": "modes_walk_exercise",
+            "question_type": "multiple_options",
+            "question_version": "1.0.0",
+            "required": true,
+            "add_prefer_not_to_say": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "On foot",
+                "value": "walk"
+              },
+              {
+                "text": "In a wheelchair",
+                "value": "wheelchair",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a white cane or guide dog",
+                "value": "white_cane",
+                "privacy_classification": "special_category_health"
+              },
+              {
+                "text": "With a pushchair",
+                "value": "pushchair"
+              },
+              {
+                "text": "By bike or e-bike",
+                "value": "bike"
+              },
+              {
+                "text": "By e-scooter",
+                "value": "escooter"
+              },
+              {
+                "text": "By public transport",
+                "value": "transit"
+              },
+              {
+                "text": "By car, driving",
+                "value": "car_driver"
+              },
+              {
+                "text": "By car, as a passenger",
+                "value": "car_passenger"
+              },
+              {
+                "text": "By motorcycle or moped",
+                "value": "motorcycle"
+              }
+            ],
+            "show_if": {
+              "usual_purposes": [
+                "walk_exercise"
+              ]
+            },
+            "privacy_classification": "heightened_personal"
+          }
+        ]
+      }
+    ]
+  },
+  "id": "smarturbanity_trips_by_purpose",
+  "db_set": "questionnaires",
+  "default_language": "en",
+  "languages": {
+    "en": {
+      "code": "en",
+      "#Your Trips, Purpose by Purpose": "Your Trips, Purpose by Purpose",
+      "#Welcome to Your Trips, Purpose by Purpose": "Welcome to Your Trips, Purpose by Purpose",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>",
+      "#Thank you!": "Thank you!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>",
+      "#Your usual trips": "Your usual trips",
+      "#Which of these trips do you usually make? (Select all that apply)": "Which of these trips do you usually make? (Select all that apply)",
+      "#Work": "Work",
+      "#Study": "Study",
+      "#Shopping or errands": "Shopping or errands",
+      "#Taking or picking someone up": "Taking or picking someone up",
+      "#Doctor or health appointment": "Doctor or health appointment",
+      "#Public office or paperwork (e.g. registry office, post office)": "Public office or paperwork (e.g. registry office, post office)",
+      "#Leisure or visiting people": "Leisure or visiting people",
+      "#A walk or exercise (no destination)": "A walk or exercise (no destination)",
+      "#How do you usually get to work? (Select all that apply)": "How do you usually get to work? (Select all that apply)",
+      "#On foot": "On foot",
+      "#In a wheelchair": "In a wheelchair",
+      "#With a white cane or guide dog": "With a white cane or guide dog",
+      "#With a pushchair": "With a pushchair",
+      "#By bike or e-bike": "By bike or e-bike",
+      "#By e-scooter": "By e-scooter",
+      "#By public transport": "By public transport",
+      "#By car, driving": "By car, driving",
+      "#By car, as a passenger": "By car, as a passenger",
+      "#By motorcycle or moped": "By motorcycle or moped",
+      "#How do you usually get to your place of study? (Select all that apply)": "How do you usually get to your place of study? (Select all that apply)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "How do you usually go shopping or run errands? (Select all that apply)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "How do you usually travel when you take or pick someone up? (Select all that apply)",
+      "#How do you usually get to health appointments? (Select all that apply)": "How do you usually get to health appointments? (Select all that apply)",
+      "#How do you usually get to public offices? (Select all that apply)": "How do you usually get to public offices? (Select all that apply)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "How do you usually travel for leisure or to visit people? (Select all that apply)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "How do you usually move around on a walk or while exercising? (Select all that apply)"
+    },
+    "it": {
+      "code": "it",
+      "#Your Trips, Purpose by Purpose": "I tuoi viaggi, motivo per motivo",
+      "#Welcome to Your Trips, Purpose by Purpose": "Ti diamo il benvenuto nel questionario sui tuoi viaggi, motivo per motivo",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Dicci quali viaggi fai di solito e come fai ciascuno. Vedi solo le domande sui viaggi che scegli.</p><p>La partecipazione è volontaria. Per proseguire, rispondi a ogni domanda visualizzata. Dove previsto, puoi scegliere “Preferisco non rispondere”. Le tue risposte non sono collegate al tuo nome e non vengono inviate a nessuna amministrazione pubblica.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Scopri di più su SmartUrbanity</a></p>",
+      "#Thank you!": "Grazie!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>La tua risposta è stata registrata. Grazie per il tempo dedicato alla compilazione del questionario.</p>",
+      "#Your usual trips": "I tuoi viaggi abituali",
+      "#Which of these trips do you usually make? (Select all that apply)": "Quali di questi viaggi fai di solito? (Puoi scegliere più risposte)",
+      "#Work": "Lavoro",
+      "#Study": "Studio",
+      "#Shopping or errands": "Spesa o commissioni",
+      "#Taking or picking someone up": "Accompagnare o andare a prendere una persona",
+      "#Doctor or health appointment": "Visita medica o appuntamento sanitario",
+      "#Public office or paperwork (e.g. registry office, post office)": "Uffici pubblici o pratiche (ad es. anagrafe, posta)",
+      "#Leisure or visiting people": "Svago o visite a persone",
+      "#A walk or exercise (no destination)": "Passeggiata o attività fisica (senza una meta)",
+      "#How do you usually get to work? (Select all that apply)": "Come vai al lavoro di solito? (Puoi scegliere più risposte)",
+      "#On foot": "A piedi",
+      "#In a wheelchair": "In carrozzina",
+      "#With a white cane or guide dog": "Con bastone bianco o cane guida",
+      "#With a pushchair": "Col passeggino",
+      "#By bike or e-bike": "In bici o bici elettrica",
+      "#By e-scooter": "In monopattino elettrico",
+      "#By public transport": "Con i mezzi pubblici",
+      "#By car, driving": "In auto, alla guida",
+      "#By car, as a passenger": "In auto, come passeggero",
+      "#By motorcycle or moped": "In moto o scooter",
+      "#How do you usually get to your place of study? (Select all that apply)": "Come vai a studiare di solito? (Puoi scegliere più risposte)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "Come vai di solito a fare la spesa o le commissioni? (Puoi scegliere più risposte)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "Come ti sposti di solito quando accompagni o vai a prendere una persona? (Puoi scegliere più risposte)",
+      "#How do you usually get to health appointments? (Select all that apply)": "Come vai di solito alle visite mediche? (Puoi scegliere più risposte)",
+      "#How do you usually get to public offices? (Select all that apply)": "Come vai di solito negli uffici pubblici? (Puoi scegliere più risposte)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "Come ti sposti di solito per svago o per visitare qualcuno? (Puoi scegliere più risposte)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "Come ti muovi di solito durante la passeggiata o l'attività fisica? (Puoi scegliere più risposte)"
+    },
+    "fr": {
+      "code": "fr",
+      "#Your Trips, Purpose by Purpose": "Vos trajets, motif par motif",
+      "#Welcome to Your Trips, Purpose by Purpose": "Bienvenue dans le questionnaire sur vos trajets, motif par motif",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Dites-nous quels trajets vous faites d’habitude et comment vous faites chacun d’eux. Vous ne voyez que les questions sur les trajets choisis.</p><p>La participation est volontaire. Pour continuer, répondez à chaque question affichée. Lorsque cette option est proposée, vous pouvez choisir « Je préfère ne pas répondre ». Vos réponses ne sont pas associées à votre nom et ne sont transmises à aucune administration.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">En savoir plus sur SmartUrbanity</a></p>",
+      "#Thank you!": "Merci !",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>Votre réponse a bien été enregistrée. Merci d’avoir pris le temps de remplir ce questionnaire.</p>",
+      "#Your usual trips": "Vos trajets habituels",
+      "#Which of these trips do you usually make? (Select all that apply)": "Lesquels de ces trajets faites-vous d’habitude ? (Plusieurs réponses possibles)",
+      "#Work": "Travail",
+      "#Study": "Études",
+      "#Shopping or errands": "Courses ou démarches",
+      "#Taking or picking someone up": "Accompagner ou aller chercher une personne",
+      "#Doctor or health appointment": "Rendez-vous médical ou de santé",
+      "#Public office or paperwork (e.g. registry office, post office)": "Administration ou démarches (par ex. mairie, poste)",
+      "#Leisure or visiting people": "Loisirs ou visites à des proches",
+      "#A walk or exercise (no destination)": "Une promenade ou de l'exercice (sans destination)",
+      "#How do you usually get to work? (Select all that apply)": "Comment allez-vous d’habitude au travail ? (Plusieurs réponses possibles)",
+      "#On foot": "À pied",
+      "#In a wheelchair": "En fauteuil roulant",
+      "#With a white cane or guide dog": "Avec une canne blanche ou un chien guide",
+      "#With a pushchair": "Avec une poussette",
+      "#By bike or e-bike": "À vélo ou vélo électrique",
+      "#By e-scooter": "En trottinette électrique",
+      "#By public transport": "En transports en commun",
+      "#By car, driving": "En voiture, au volant",
+      "#By car, as a passenger": "En voiture, comme passager",
+      "#By motorcycle or moped": "À moto ou en scooter",
+      "#How do you usually get to your place of study? (Select all that apply)": "Comment allez-vous d’habitude sur votre lieu d’études ? (Plusieurs réponses possibles)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "Comment allez-vous d’habitude faire vos courses ou vos démarches ? (Plusieurs réponses possibles)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "Comment vous déplacez-vous d’habitude quand vous accompagnez ou allez chercher une personne ? (Plusieurs réponses possibles)",
+      "#How do you usually get to health appointments? (Select all that apply)": "Comment allez-vous d’habitude à vos rendez-vous médicaux ? (Plusieurs réponses possibles)",
+      "#How do you usually get to public offices? (Select all that apply)": "Comment allez-vous d’habitude dans les administrations ? (Plusieurs réponses possibles)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "Comment vous déplacez-vous d’habitude pour vos loisirs ou pour rendre visite à des proches ? (Plusieurs réponses possibles)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "Comment vous déplacez-vous d’habitude pendant une promenade ou de l’exercice ? (Plusieurs réponses possibles)"
+    },
+    "de": {
+      "code": "de",
+      "#Your Trips, Purpose by Purpose": "Ihre Wege, Zweck für Zweck",
+      "#Welcome to Your Trips, Purpose by Purpose": "Willkommen zum Fragebogen zu Ihren Wegen, Zweck für Zweck",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Sagen Sie uns, welche Wege Sie normalerweise machen und wie Sie jeden zurücklegen. Sie sehen nur Fragen zu den gewählten Wegen.</p><p>Die Teilnahme ist freiwillig. Um fortzufahren, beantworten Sie jede angezeigte Frage. Wo angeboten, können Sie „Keine Angabe“ wählen. Ihre Antworten werden nicht mit Ihrem Namen verknüpft und an keine Behörde weitergegeben.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Mehr über SmartUrbanity erfahren</a></p>",
+      "#Thank you!": "Vielen Dank!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>Ihre Antwort wurde gespeichert. Vielen Dank, dass Sie sich Zeit für diesen Fragebogen genommen haben.</p>",
+      "#Your usual trips": "Ihre üblichen Wege",
+      "#Which of these trips do you usually make? (Select all that apply)": "Welche dieser Wege machen Sie normalerweise? (Mehrere Antworten möglich)",
+      "#Work": "Arbeit",
+      "#Study": "Ausbildung/Studium",
+      "#Shopping or errands": "Einkaufen oder Besorgungen",
+      "#Taking or picking someone up": "Jemanden bringen oder abholen",
+      "#Doctor or health appointment": "Medizinischer oder gesundheitlicher Termin",
+      "#Public office or paperwork (e.g. registry office, post office)": "Behörde oder Amtsgang (z. B. Bürgeramt, Post)",
+      "#Leisure or visiting people": "Freizeit oder Besuche",
+      "#A walk or exercise (no destination)": "Spaziergang oder Bewegung (ohne Ziel)",
+      "#How do you usually get to work? (Select all that apply)": "Wie kommen Sie normalerweise zur Arbeit? (Mehrere Antworten möglich)",
+      "#On foot": "Zu Fuß",
+      "#In a wheelchair": "Im Rollstuhl",
+      "#With a white cane or guide dog": "Mit weißem Stock oder Blindenhund",
+      "#With a pushchair": "Mit Kinderwagen",
+      "#By bike or e-bike": "Mit dem Fahrrad oder E-Bike",
+      "#By e-scooter": "Mit dem E-Scooter",
+      "#By public transport": "Mit öffentlichen Verkehrsmitteln",
+      "#By car, driving": "Mit dem Auto, am Steuer",
+      "#By car, as a passenger": "Mit dem Auto, als Mitfahrer",
+      "#By motorcycle or moped": "Mit Motorrad oder Moped",
+      "#How do you usually get to your place of study? (Select all that apply)": "Wie kommen Sie normalerweise zu Ihrer Ausbildungsstätte oder Hochschule? (Mehrere Antworten möglich)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "Wie sind Sie normalerweise beim Einkaufen oder für Besorgungen unterwegs? (Mehrere Antworten möglich)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "Wie sind Sie normalerweise unterwegs, wenn Sie jemanden bringen oder abholen? (Mehrere Antworten möglich)",
+      "#How do you usually get to health appointments? (Select all that apply)": "Wie kommen Sie normalerweise zu medizinischen Terminen? (Mehrere Antworten möglich)",
+      "#How do you usually get to public offices? (Select all that apply)": "Wie kommen Sie normalerweise zu Behörden? (Mehrere Antworten möglich)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "Wie sind Sie normalerweise in der Freizeit oder zu Besuchen unterwegs? (Mehrere Antworten möglich)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "Wie bewegen Sie sich normalerweise beim Spaziergang oder bei der Bewegung fort? (Mehrere Antworten möglich)"
+    },
+    "tr": {
+      "code": "tr",
+      "#Your Trips, Purpose by Purpose": "Amaçlarına göre yolculuklarınız",
+      "#Welcome to Your Trips, Purpose by Purpose": "Amaçlarına göre yolculuklarınız anketine hoş geldiniz",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Genellikle hangi yolculukları yaptığınızı ve her birini nasıl yaptığınızı anlatın. Yalnızca seçtiğiniz yolculuklarla ilgili soruları görürsünüz.</p><p>Katılım gönüllüdür. Devam etmek için gösterilen her soruyu yanıtlayın. Sunulduğu yerlerde “Belirtmek istemiyorum” seçeneğini seçebilirsiniz. Yanıtlarınız adınızla ilişkilendirilmez ve hiçbir kamu kurumuna gönderilmez.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">SmartUrbanity hakkında daha fazla bilgi edinin</a></p>",
+      "#Thank you!": "Teşekkürler!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>Yanıtınız kaydedildi. Bu anketi doldurmak için zaman ayırdığınız için teşekkür ederiz.</p>",
+      "#Your usual trips": "Her zamanki yolculuklarınız",
+      "#Which of these trips do you usually make? (Select all that apply)": "Bu yolculuklardan hangilerini genellikle yaparsınız? (Birden fazla seçebilirsiniz)",
+      "#Work": "İş",
+      "#Study": "Eğitim",
+      "#Shopping or errands": "Alışveriş veya günlük işler",
+      "#Taking or picking someone up": "Birini bırakmak veya almak",
+      "#Doctor or health appointment": "Doktor veya sağlık randevusu",
+      "#Public office or paperwork (e.g. registry office, post office)": "Resmî daire veya işlemler (örn. nüfus müdürlüğü, postane)",
+      "#Leisure or visiting people": "Boş zaman veya ziyaret",
+      "#A walk or exercise (no destination)": "Yürüyüş veya egzersiz (varış noktası olmadan)",
+      "#How do you usually get to work? (Select all that apply)": "İşe genellikle nasıl gidersiniz? (Birden fazla seçebilirsiniz)",
+      "#On foot": "Yürüyerek",
+      "#In a wheelchair": "Tekerlekli sandalyeyle",
+      "#With a white cane or guide dog": "Beyaz baston veya rehber köpekle",
+      "#With a pushchair": "Bebek arabasıyla",
+      "#By bike or e-bike": "Bisiklet veya elektrikli bisikletle",
+      "#By e-scooter": "Elektrikli scooterla",
+      "#By public transport": "Toplu taşımayla",
+      "#By car, driving": "Arabayla, sürücü olarak",
+      "#By car, as a passenger": "Arabayla, yolcu olarak",
+      "#By motorcycle or moped": "Motosiklet veya mopedle",
+      "#How do you usually get to your place of study? (Select all that apply)": "Eğitim gördüğünüz yere genellikle nasıl gidersiniz? (Birden fazla seçebilirsiniz)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "Alışverişe veya günlük işlere genellikle nasıl gidersiniz? (Birden fazla seçebilirsiniz)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "Birini bırakırken veya alırken genellikle nasıl yolculuk edersiniz? (Birden fazla seçebilirsiniz)",
+      "#How do you usually get to health appointments? (Select all that apply)": "Sağlık randevularına genellikle nasıl gidersiniz? (Birden fazla seçebilirsiniz)",
+      "#How do you usually get to public offices? (Select all that apply)": "Resmî dairelere genellikle nasıl gidersiniz? (Birden fazla seçebilirsiniz)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "Boş zamanınızda veya birini ziyarete giderken genellikle nasıl yolculuk edersiniz? (Birden fazla seçebilirsiniz)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "Yürüyüş veya egzersiz sırasında genellikle nasıl hareket edersiniz? (Birden fazla seçebilirsiniz)"
+    },
+    "fa": {
+      "code": "fa",
+      "#Your Trips, Purpose by Purpose": "سفرهای شما بر اساس هدف",
+      "#Welcome to Your Trips, Purpose by Purpose": "به پرسشنامه سفرهای شما بر اساس هدف خوش آمدید",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>به ما بگویید معمولاً چه سفرهایی انجام می‌دهید و هر کدام را چگونه انجام می‌دهید. فقط پرسش‌های مربوط به سفرهای انتخابی را می‌بینید.</p><p>شرکت داوطلبانه است. برای ادامه، به هر پرسش نمایش‌داده‌شده پاسخ دهید. هر جا این گزینه وجود دارد، می‌توانید «ترجیح می‌دهم پاسخ ندهم» را انتخاب کنید. پاسخ‌های شما به نام شما مرتبط نمی‌شوند و به هیچ نهاد دولتی فرستاده نمی‌شوند.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">درباره SmartUrbanity بیشتر بدانید</a></p>",
+      "#Thank you!": "سپاسگزاریم!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>پاسخ شما ثبت شد. از وقتی که برای تکمیل این پرسشنامه گذاشتید سپاسگزاریم.</p>",
+      "#Your usual trips": "سفرهای معمول شما",
+      "#Which of these trips do you usually make? (Select all that apply)": "معمولاً کدام یک از این سفرها را انجام می‌دهید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#Work": "کار",
+      "#Study": "تحصیل",
+      "#Shopping or errands": "خرید یا کارهای روزمره",
+      "#Taking or picking someone up": "رساندن یا آوردن کسی",
+      "#Doctor or health appointment": "نوبت پزشک یا درمانی",
+      "#Public office or paperwork (e.g. registry office, post office)": "اداره دولتی یا کارهای اداری (مثلاً ثبت احوال، اداره پست)",
+      "#Leisure or visiting people": "تفریح یا دیدار با دیگران",
+      "#A walk or exercise (no destination)": "پیاده‌روی یا ورزش (بدون مقصد)",
+      "#How do you usually get to work? (Select all that apply)": "معمولاً چگونه به محل کار می‌روید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#On foot": "پیاده",
+      "#In a wheelchair": "با ویلچر",
+      "#With a white cane or guide dog": "با عصای سفید یا سگ راهنما",
+      "#With a pushchair": "با کالسکه",
+      "#By bike or e-bike": "با دوچرخه یا دوچرخه برقی",
+      "#By e-scooter": "با اسکوتر برقی",
+      "#By public transport": "با حمل‌ونقل عمومی",
+      "#By car, driving": "با خودرو، به‌عنوان راننده",
+      "#By car, as a passenger": "با خودرو، به‌عنوان سرنشین",
+      "#By motorcycle or moped": "با موتورسیکلت یا موتور گازی",
+      "#How do you usually get to your place of study? (Select all that apply)": "معمولاً چگونه به محل تحصیل می‌روید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "معمولاً چگونه برای خرید یا کارهای روزمره می‌روید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "وقتی کسی را می‌رسانید یا دنبالش می‌روید، معمولاً چگونه رفت‌وآمد می‌کنید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#How do you usually get to health appointments? (Select all that apply)": "معمولاً چگونه به نوبت‌های پزشکی می‌روید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#How do you usually get to public offices? (Select all that apply)": "معمولاً چگونه به اداره‌های دولتی می‌روید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "معمولاً برای تفریح یا دیدار با دیگران چگونه رفت‌وآمد می‌کنید؟ (می‌توانید چند گزینه انتخاب کنید)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "معمولاً هنگام گردش یا ورزش چگونه حرکت می‌کنید؟ (می‌توانید چند گزینه انتخاب کنید)"
+    },
+    "hu": {
+      "code": "hu",
+      "#Your Trips, Purpose by Purpose": "Az Ön útjai célok szerint",
+      "#Welcome to Your Trips, Purpose by Purpose": "Üdvözöljük az utak céljairól szóló kérdőívben",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>Mondja el, milyen utakat szokott megtenni, és melyiket hogyan. Csak a kiválasztott utakról kap kérdéseket.</p><p>A részvétel önkéntes. A folytatáshoz válaszoljon minden megjelenő kérdésre. Ahol elérhető, választhatja az „Inkább nem válaszolok” lehetőséget. Válaszai nem kapcsolódnak a nevéhez, és semmilyen hatósághoz nem kerülnek.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">További információ a SmartUrbanity projektről</a></p>",
+      "#Thank you!": "Köszönjük!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>Válaszát rögzítettük. Köszönjük, hogy időt szánt a kérdőív kitöltésére.</p>",
+      "#Your usual trips": "Szokásos útjai",
+      "#Which of these trips do you usually make? (Select all that apply)": "Ezek közül melyik utakat szokta megtenni? (Több választ is megjelölhet)",
+      "#Work": "Munka",
+      "#Study": "Tanulás",
+      "#Shopping or errands": "Vásárlás vagy ügyintézés",
+      "#Taking or picking someone up": "Valakit elkísérni vagy érte menni",
+      "#Doctor or health appointment": "Orvosi vagy egészségügyi időpont",
+      "#Public office or paperwork (e.g. registry office, post office)": "Hivatali ügyintézés (pl. okmányiroda, posta)",
+      "#Leisure or visiting people": "Szabadidő vagy látogatás",
+      "#A walk or exercise (no destination)": "Séta vagy testmozgás (úti cél nélkül)",
+      "#How do you usually get to work? (Select all that apply)": "Hogyan szokott munkába járni? (Több választ is megjelölhet)",
+      "#On foot": "Gyalog",
+      "#In a wheelchair": "Kerekesszékkel",
+      "#With a white cane or guide dog": "Fehér bottal vagy vakvezető kutyával",
+      "#With a pushchair": "Babakocsival",
+      "#By bike or e-bike": "Kerékpárral vagy e-kerékpárral",
+      "#By e-scooter": "Elektromos rollerrel",
+      "#By public transport": "Tömegközlekedéssel",
+      "#By car, driving": "Autóval, vezetőként",
+      "#By car, as a passenger": "Autóval, utasként",
+      "#By motorcycle or moped": "Motorral vagy robogóval",
+      "#How do you usually get to your place of study? (Select all that apply)": "Hogyan szokott eljutni a tanulás helyére? (Több választ is megjelölhet)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "Hogyan szokott vásárolni vagy ügyeket intézni menni? (Több választ is megjelölhet)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "Hogyan szokott közlekedni, amikor valakit elkísér vagy érte megy? (Több választ is megjelölhet)",
+      "#How do you usually get to health appointments? (Select all that apply)": "Hogyan szokott eljutni az egészségügyi időpontokra? (Több választ is megjelölhet)",
+      "#How do you usually get to public offices? (Select all that apply)": "Hogyan szokott eljutni a hivatalokba? (Több választ is megjelölhet)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "Hogyan szokott közlekedni szabadidejében vagy látogatáskor? (Több választ is megjelölhet)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "Hogyan szokott haladni séta vagy testmozgás közben? (Több választ is megjelölhet)"
+    },
+    "ar": {
+      "code": "ar",
+      "#Your Trips, Purpose by Purpose": "رحلاتك حسب الغرض",
+      "#Welcome to Your Trips, Purpose by Purpose": "مرحبًا بك في استبيان رحلاتك حسب الغرض",
+      "#<p>Tell us which trips you usually make and how you make each one. You only see questions about the trips you choose.</p><p>Taking part is voluntary. To continue, answer each question shown. Where offered, you can choose “Prefer not to say”. Your answers are not linked to your name, and no public authority receives them.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more about SmartUrbanity</a></p>": "<p>أخبرنا بالرحلات التي تقوم بها عادةً وكيف تقوم بكل منها. لن تظهر لك إلا الأسئلة عن الرحلات التي تختارها.</p><p>المشاركة طوعية. للمتابعة، أجب عن كل سؤال ظاهر. حيثما يتوفر الخيار، يمكنك اختيار «أفضّل عدم الإجابة». لا ترتبط إجاباتك باسمك ولا تُرسل إلى أي جهة حكومية.</p><p><a href=\"$pilot_page\" target=\"_blank\" rel=\"noopener noreferrer\">مزيد من المعلومات عن SmartUrbanity</a></p>",
+      "#Thank you!": "شكرًا لك!",
+      "#<p>Your submission has been recorded. Thank you for taking the time to complete the questionnaire.</p>": "<p>تم تسجيل إجابتك. شكرًا لوقتك في إكمال هذا الاستبيان.</p>",
+      "#Your usual trips": "رحلاتك المعتادة",
+      "#Which of these trips do you usually make? (Select all that apply)": "أي من هذه الرحلات تقوم بها عادةً؟ (يمكن اختيار أكثر من إجابة)",
+      "#Work": "العمل",
+      "#Study": "الدراسة",
+      "#Shopping or errands": "التسوق أو قضاء الحاجات",
+      "#Taking or picking someone up": "توصيل شخص أو اصطحابه",
+      "#Doctor or health appointment": "موعد طبي أو صحي",
+      "#Public office or paperwork (e.g. registry office, post office)": "مكتب حكومي أو معاملات إدارية (مثل السجل المدني، مكتب البريد)",
+      "#Leisure or visiting people": "الترفيه أو زيارة الأشخاص",
+      "#A walk or exercise (no destination)": "نزهة أو تمرين (دون وجهة)",
+      "#How do you usually get to work? (Select all that apply)": "كيف تذهب عادةً إلى العمل؟ (يمكن اختيار أكثر من إجابة)",
+      "#On foot": "سيرًا على الأقدام",
+      "#In a wheelchair": "على كرسي متحرك",
+      "#With a white cane or guide dog": "بعصا بيضاء أو كلب مرشد",
+      "#With a pushchair": "مع عربة أطفال",
+      "#By bike or e-bike": "بالدراجة أو الدراجة الكهربائية",
+      "#By e-scooter": "بالسكوتر الكهربائي",
+      "#By public transport": "بالنقل العام",
+      "#By car, driving": "بالسيارة، كسائق",
+      "#By car, as a passenger": "بالسيارة، كراكب",
+      "#By motorcycle or moped": "بالدراجة النارية أو السكوتر",
+      "#How do you usually get to your place of study? (Select all that apply)": "كيف تذهب عادةً إلى مكان الدراسة؟ (يمكن اختيار أكثر من إجابة)",
+      "#How do you usually go shopping or run errands? (Select all that apply)": "كيف تذهب عادةً للتسوق أو لقضاء الحاجات؟ (يمكن اختيار أكثر من إجابة)",
+      "#How do you usually travel when you take or pick someone up? (Select all that apply)": "كيف تتنقل عادةً عند توصيل شخص أو اصطحابه؟ (يمكن اختيار أكثر من إجابة)",
+      "#How do you usually get to health appointments? (Select all that apply)": "كيف تذهب عادةً إلى المواعيد الطبية؟ (يمكن اختيار أكثر من إجابة)",
+      "#How do you usually get to public offices? (Select all that apply)": "كيف تذهب عادةً إلى المكاتب الحكومية؟ (يمكن اختيار أكثر من إجابة)",
+      "#How do you usually travel for leisure or to visit people? (Select all that apply)": "كيف تتنقل عادةً للترفيه أو لزيارة الأشخاص؟ (يمكن اختيار أكثر من إجابة)",
+      "#How do you usually move around on a walk or while exercising? (Select all that apply)": "كيف تتنقل عادةً أثناء النزهة أو التمرين؟ (يمكن اختيار أكثر من إجابة)"
+    }
+  }
+}

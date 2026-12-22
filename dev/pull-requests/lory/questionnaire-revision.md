@@ -3,7 +3,7 @@ People reporting a street or a crossing in Rome can now say whether they cannot 
 ## What you need to do
 
 - [ ] **Merge when you like.** Nothing changes in the apps yet.
-- [ ] **Have the new translations checked** by native speakers: the new questions and answers, and the whole stop form, in German, Farsi, French, Hungarian, Turkish and Arabic.
+- [ ] **Have the new translations checked** by native speakers: the new questions and answers, the whole stop form and the new survey on trips by purpose, in German, Farsi, French, Hungarian, Turkish and Arabic.
 - [ ] **Then move versions.json** to this commit, when citizens should see the new forms.
 
 ## What changes for citizens
@@ -15,6 +15,7 @@ People reporting a street or a crossing in Rome can now say whether they cannot 
 - **Heat after the trip.** "Did you feel hot on this trip?"
 - **Obstacles say more.** Whether they block the way and, if temporary, how long they may last and when they were seen. "A steep slope" is a new kind. Something useful can be "broken" or "blocked".
 - **Transit stop form (not offered yet).** Shelter, getting on, and how much people can count on a line there.
+- **New survey on trips by purpose (coming soon).** People tick the trips they usually make, then say how they make each one. It stays closed and separate, so "How you get around" does not grow.
 - **The last comment is optional.** "Anything else you want to add?" can be left empty for streets and crossings (decision 4A).
 - **Shorter travel survey.** Rows on noise, polluted air, interrupted sidewalks or cycle paths and public transport delays are gone.
 - **Usual trip.** One question on other ways to make it replaces a table. The question on why people use each mode is gone. People without a usual trip skip the questions about it.
@@ -38,5 +39,5 @@ People reporting a street or a crossing in Rome can now say whether they cannot 
 
 <details><summary>Technical details</summary>
 
-Branch `lory/questionnaire-revision`. `street_segment_assessment` and `street_connection_assessment` 7.1.0 to 7.2.0; `smarturbanity_segment_correction_report` and `smarturbanity_connection_correction_report` 1.0.0 to 1.1.0; `smarturbanity_your_travel` 3.0.0 to 3.1.0; `smarturbanity_post_trip` 5.0.0 to 5.1.0 with the new questions `route_alternatives` and `trip_heat`; `smarturbanity_geolocated_element_report` 1.0.0 to 1.1.0; new form `smarturbanity_transit_stop_experience` 1.0.0. Version pins updated in `pilots/rome` and `pilots/rome-spv`. New values: `cannot` and `avoid` replace `no` in `can_pass` / `can_cross`; `tactile_path_badly_laid` in `passing_barriers`, `crossing_barriers` and `fix_first`. `mode_use_reason` and `mode_alternative` are removed from the travel survey. Changed, new and removed questions are listed with hashes in `docs/questionnaire-updates/2026-12-22-citizen-form-revision.json`; reading rules in the Markdown file next to it. Five display conditions that name `bus` or `motorcycle`, which the report no longer offers, were already there and are unchanged. `additional_comments` is `required: false` in both reports, with its question version unchanged because the text and answers are the same. `perceived_time_here` is not added (decision 2A). `python tools/verify_survey_assets.py` passed.
+Branch `lory/questionnaire-revision`. `street_segment_assessment` and `street_connection_assessment` 7.1.0 to 7.2.0; `smarturbanity_segment_correction_report` and `smarturbanity_connection_correction_report` 1.0.0 to 1.1.0; `smarturbanity_your_travel` 3.0.0 to 3.1.0; `smarturbanity_post_trip` 5.0.0 to 5.1.0 with the new questions `route_alternatives` and `trip_heat`; `smarturbanity_geolocated_element_report` 1.0.0 to 1.1.0; new form `smarturbanity_transit_stop_experience` 1.0.0; new survey `smarturbanity_trips_by_purpose` 1.0.0 in the `rome_future` campaign, state `coming-soon`. Version pins updated in `pilots/rome` and `pilots/rome-spv`. New values: `cannot` and `avoid` replace `no` in `can_pass` / `can_cross`; `tactile_path_badly_laid` in `passing_barriers`, `crossing_barriers` and `fix_first`. `mode_use_reason` and `mode_alternative` are removed from the travel survey. Changed, new and removed questions are listed with hashes in `docs/questionnaire-updates/2026-12-22-citizen-form-revision.json`; reading rules in the Markdown file next to it. Five display conditions that name `bus` or `motorcycle`, which the report no longer offers, were already there and are unchanged. `additional_comments` is `required: false` in both reports, with its question version unchanged because the text and answers are the same. `perceived_time_here` is not added (decision 2A). `python tools/verify_survey_assets.py` passed.
 </details>

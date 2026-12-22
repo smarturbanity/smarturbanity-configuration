@@ -45,6 +45,10 @@ a transit stop is new (1.0.0), after a check against the final framework.
 - **Transit stop** (`smarturbanity_transit_stop_experience`): shelter, getting on, and how
   much one can count on one line at one time of day, with an optional reason when the
   answer is low. No pilot offers it yet.
+- **Trips by purpose** (`smarturbanity_trips_by_purpose`, separate survey, coming soon in Rome): which
+  trips people usually make, then one question with several answers on how they make each
+  one. A purpose not ticked means "I do not make this trip", unless the answer is
+  "Prefer not to say".
 
 ## Reading earlier answers
 
