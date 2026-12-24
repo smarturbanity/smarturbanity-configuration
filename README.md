@@ -218,12 +218,18 @@ applications' code. This repository holds only content and interface.
 `data_model.study_area` identifies the pilot's geographical boundary through
 an Area Group and an optional property selector. The boundary is the complete
 geometry of the matching polygons, not their rectangular extent. For example,
-Rome selects the Municipio XII polygons from the non-selectable `study_areas`
-group.
+Rome selects Monteverde Nuovo, Monteverde Vecchio, Casaletto - Colli Portuensi and Porta Portese, the four zones of
+phase 1 of the pilot, with the borders approved on 1 October 2026. Every listed name
+must exist in the model's source.
 When Study Area records name the included entities of an analytical Area Group,
 `study_area.membership` declares that group and common name property. Rome uses
-`denominazi` to match all 18 Study Area records to their Neighborhoods; other
-Area Groups use geometric intersection with the resulting boundary.
+`denominazi`; Area Groups use geometric intersection with the resulting boundary.
+
+Access Together uses this same boundary. `accessTogether.place.studyArea` in the pilot's
+`app_look.json` can add only `greyBandM`, the grey band that widens the area on the map:
+Rome uses 1000 metres, equal to `mask_buffer_m`, so the band has data everywhere. A pilot
+that needs a different area in Access Together declares a centre with `radiusM`, as
+`rome-spv` does with 500 metres.
 
 `data_model.data_bbox` separately declares the hard data-loading extent as
 `[minLongitude, minLatitude, maxLongitude, maxLatitude]`. Spatial entities must
@@ -232,7 +238,7 @@ be fully contained by this rectangle; geometries that cross it are not loaded.
 Area Group `order` controls the selector order and `selectable: false` keeps a
 technical boundary group in the model without presenting it as an analytical
 choice. Rome exposes Quartieri, Sezioni censuarie and Celle H3 in that order;
-the Municipio XII polygons define the Study Area boundary only. Areas outside
+the four zones define the Study Area boundary only. Areas outside
 that boundary may remain loaded only when fully contained by `data_bbox`, but
 Access Inspector shows them with one neutral colour instead of a KPI class.
 
