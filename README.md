@@ -225,12 +225,11 @@ When Study Area records name the included entities of an analytical Area Group,
 `study_area.membership` declares that group and common name property. Rome uses
 `denominazi`; Area Groups use geometric intersection with the resulting boundary.
 
-Access Together reads its own area from `accessTogether.place.studyArea` in the pilot's
-`app_look.json`: a `geometry` (Polygon or MultiPolygon), or a centre with `radiusM` or
-`sideM`, plus `greyBandM`, the band of data kept around it. Rome's `geometry` is the
-union of the same six zones (source: Roma Capitale, "I Quartieri di Roma",
-https://geoportale.comune.roma.it/georoma/#/viewer/22188, downloaded 24 December 2026).
-When the districts change, update both files.
+Access Together uses this same boundary. `accessTogether.place.studyArea` in the pilot's
+`app_look.json` can add only `greyBandM`, the grey band that widens the area on the map:
+Rome uses 1000 metres, equal to `mask_buffer_m`, so the band has data everywhere. A pilot
+that needs a different area in Access Together declares a centre with `radiusM`, as
+`rome-spv` does with 500 metres.
 
 `data_model.data_bbox` separately declares the hard data-loading extent as
 `[minLongitude, minLatitude, maxLongitude, maxLatitude]`. Spatial entities must
