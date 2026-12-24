@@ -218,7 +218,7 @@ applications' code. This repository holds only content and interface.
 `data_model.study_area` identifies the pilot's geographical boundary through
 an Area Group and an optional property selector. The boundary is the complete
 geometry of the matching polygons, not their rectangular extent. For example,
-Rome selects Monteverde Nuovo, Monteverde Vecchio, Casaletto - Colli Portuensi, Porta Portese, Ospedali San Camillo Spallanzani and Villa Pamphili, the six zones of
+Rome selects Monteverde Nuovo, Monteverde Vecchio, Casaletto - Colli Portuensi and Porta Portese, the four zones of
 phase 1 of the pilot, with the borders approved on 1 October 2026. Every listed name
 must exist in the model's source.
 When Study Area records name the included entities of an analytical Area Group,
@@ -238,7 +238,7 @@ be fully contained by this rectangle; geometries that cross it are not loaded.
 Area Group `order` controls the selector order and `selectable: false` keeps a
 technical boundary group in the model without presenting it as an analytical
 choice. Rome exposes Quartieri, Sezioni censuarie and Celle H3 in that order;
-the six zones define the Study Area boundary only. Areas outside
+the four zones define the Study Area boundary only. Areas outside
 that boundary may remain loaded only when fully contained by `data_bbox`, but
 Access Inspector shows them with one neutral colour instead of a KPI class.
 
