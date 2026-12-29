@@ -10,7 +10,6 @@ The contribution forms of Rome name the spatial data server "spatial_address", t
 ## What changes
 
 - **Server name in the forms.** The 20 places where a form says where its answers go now say "spatial_address" instead of "smarturbanity_spatial_address".
-- **README follows.** The one line that shows the server name uses the new one.
 
 ## Left as is, on purpose
 
@@ -25,7 +24,7 @@ The contribution forms of Rome name the spatial data server "spatial_address", t
 <details>
 <summary>Technical names</summary>
 
-- Files: `pilots/rome/contribution_forms.json`, `pilots/rome-spv/contribution_forms.json`, `README.md`.
+- Files: `pilots/rome/contribution_forms.json`, `pilots/rome-spv/contribution_forms.json`.
 - PlanEasy side: wave B3 of the migration plan, work item MIG-06.
 </details>
 <!-- PR_SUMMARY_END -->
