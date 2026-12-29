@@ -8,7 +8,7 @@ The repository provides version-controlled, machine-readable configuration share
 
 The repository follows these principles:
 
-1. **Code defaults** provide the shared runtime baseline in CityMaaS.
+1. **Code defaults** provide the shared runtime baseline in PlanEasy.
 2. **Shared definitions** describe common SmartUrbanity concepts and vocabularies.
 3. **Pilot configurations** contain only pilot-specific additions or overrides.
 4. **Forms** are reusable definitions whose applicability can depend on the pilot, mobility mode, campaign or other runtime context.
@@ -76,7 +76,7 @@ smarturbanity-configuration/
 ```
 
 Shared-content indexes enumerate their direct children. CityMaaS owns the common
-defaults at `CityMaasRoot/Projects/SmartUrbanity/Configuration/defaults.json`.
+defaults at `code/apps/web/Projects/SmartUrbanity/Configurations/defaults.json` of PlanEasy.
 The configuration loader combines those defaults, the selected pilot's technical
 settings, and the pilot document. Objects merge recursively; arrays replace.
 Explicit null, false, zero and empty arrays remain explicit.
@@ -130,7 +130,7 @@ on 17 December 2026 (missing stretch or connection, closed passage, improvement 
 No pilot offers a fault report to repair: that flow will be designed later.
 
 The research consent wording, its languages and the participant-code service ship with CityMaaS
-(`Projects/SmartUrbanity/Configuration/defaults.json`); each pilot's `application.json` keeps only
+(`code/apps/web/Projects/SmartUrbanity/Configurations/defaults.json` of PlanEasy); each pilot's `application.json` keeps only
 the consent version, withdrawal contact and age limit.
 
 ## Application and server configuration
