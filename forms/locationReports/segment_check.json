@@ -34,7 +34,12 @@
                 "text": "No",
                 "value": "no"
               }
-            ]
+            ],
+            "show_if": {
+              "element.check": [
+                "data"
+              ]
+            }
           },
           {
             "text": "How wide is it at its narrowest point?",
@@ -65,7 +70,12 @@
                 "value": "over_2_5"
               }
             ],
-            "help": "Count the free space, without cars, bins and tables."
+            "help": "Count the free space, without cars, bins and tables.",
+            "show_if": {
+              "sidewalk_present": [
+                "yes"
+              ]
+            }
           },
           {
             "text": "Is there a step at this point?",
@@ -87,7 +97,12 @@
                 "text": "No",
                 "value": "no"
               }
-            ]
+            ],
+            "show_if": {
+              "element.check": [
+                "step"
+              ]
+            }
           }
         ]
       }

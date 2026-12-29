@@ -11,10 +11,12 @@ are approved. The three forms are new (1.0.0) and offered in the two Rome pilots
 
 - **Nothing is required** and every question offers "I don't know", so a skipped
   question, an unknown answer and an answer stay distinct.
-- **The app decides what to show.** It asks about the sound signal only at traffic
-  lights, about the width only where there is a sidewalk, about the step only where
-  the map has one, and one question per supporting element. The forms carry no
-  `show_if`: the parent value may come from the map, which the form cannot see.
+- **They are ordinary questionnaires.** The app asks them one question at a time, like
+  every other form: `prefill_from` proposes the value of the map, to confirm or change.
+- **The forms decide what to ask**, with `show_if`: the sound signal only at traffic
+  lights, the width only where there is a sidewalk, the step only when the check is
+  about a step (`element.check`), one question per kind of supporting element
+  (`element.supporting_element_type_id`).
 - **The width has four classes** (under 0.9 m, 0.9 to 1.5, 1.5 to 2.5, over 2.5):
   people estimate it by eye.
 - **Not decided yet:** how people describe their experience of a supporting element.

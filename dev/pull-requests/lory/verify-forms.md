@@ -12,6 +12,7 @@ Three short forms let people check on the spot what the map says about a crossin
 - **Street.** Sidewalk on this side and how wide it is at its narrowest point, in four classes.
 - **Step.** "Is there a step here?", only where the map has one.
 - **Supporting elements.** "Is this ramp there?" with works, out of order, blocked or not there; the same for lift, bench, drinking fountain, toilet and bicycle parking.
+- **Ordinary questionnaires.** One question at a time, with the answer of the map proposed: people confirm it or change it.
 - **Always free to skip.** Nothing is required and every question offers "I don't know".
 - **Only the two Rome pilots** offer the forms.
 
