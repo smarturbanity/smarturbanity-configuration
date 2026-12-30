@@ -1,0 +1,624 @@
+{
+  "questionnaire": {
+    "name": "Check this crossing",
+    "questionnaire_id": "smarturbanity_connection_check",
+    "questionnaire_version": "1.0.0",
+    "project": "SmartUrbanity",
+    "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/smarturbanity_missing_network_element_report.svg",
+    "image_alt": "#Street with a missing section and a plus sign",
+    "estimated_minutes": 1,
+    "options": {
+      "review_mode": true,
+      "max_questions": 4
+    },
+    "sections": [
+      {
+        "title": "Check this crossing",
+        "questions": [
+          {
+            "text": "What kind of crossing is this?",
+            "answer_key": "crossing_type",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "crossing_type",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.crossing_type",
+            "options": [
+              {
+                "text": "Zebra crossing without traffic lights on a small street",
+                "value": "zebra_small_street",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Zebra crossing without traffic lights on an avenue",
+                "value": "zebra_avenue",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Traffic lights",
+                "value": "signal",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Traffic lights with an island in the middle",
+                "value": "signal_with_island",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Crossing over tram tracks",
+                "value": "tram_tracks",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Underpass or footbridge",
+                "value": "underpass_or_overpass",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Junction without a zebra crossing",
+                "value": "unmarked",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "data"
+              ]
+            },
+            "always_ask": true
+          },
+          {
+            "text": "Is there tactile paving?",
+            "answer_key": "tactile_paving",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "tactile_paving",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.tactile_paving",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "data"
+              ]
+            }
+          },
+          {
+            "text": "Do the traffic lights have a sound signal?",
+            "answer_key": "sound_signal",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "sound_signal",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.sound_signal",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "crossing_type": [
+                "signal",
+                "signal_with_island"
+              ]
+            }
+          },
+          {
+            "text": "Does the traffic-light button vibrate when it is green?",
+            "answer_key": "signal_vibration",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "signal_vibration",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.signal_vibration",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              },
+              {
+                "text": "There is no button",
+                "value": "no_button"
+              }
+            ],
+            "show_if": {
+              "crossing_type": [
+                "signal",
+                "signal_with_island"
+              ]
+            }
+          },
+          {
+            "text": "Is there a refuge island where people can stop between traffic lanes?",
+            "answer_key": "refuge_island",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "refuge_island",
+            "question_version": "1.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.refuge_island",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "crossing_type": {
+                "not": [
+                  "signal",
+                  "signal_with_island",
+                  "underpass_or_overpass"
+                ]
+              }
+            }
+          },
+          {
+            "text": "How do you get the green light to cross?",
+            "answer_key": "signal_call",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "signal_call",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.signal_call",
+            "options": [
+              {
+                "text": "It comes by itself, every cycle",
+                "value": "automatic"
+              },
+              {
+                "text": "You have to press the button, and it works",
+                "value": "push_button_working"
+              },
+              {
+                "text": "There is a button, but it does not work",
+                "value": "push_button_broken"
+              }
+            ],
+            "show_if": {
+              "crossing_type": [
+                "signal",
+                "signal_with_island"
+              ]
+            }
+          },
+          {
+            "text": "How many traffic lanes must people cross here?",
+            "help": "A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.",
+            "answer_key": "lanes_crossed",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "lanes_crossed",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "1 lane",
+                "value": "1"
+              },
+              {
+                "text": "2 lanes",
+                "value": "2"
+              },
+              {
+                "text": "3 lanes",
+                "value": "3"
+              },
+              {
+                "text": "4 lanes",
+                "value": "4"
+              },
+              {
+                "text": "5 or more lanes",
+                "value": "5_plus"
+              }
+            ],
+            "show_if": {
+              "crossing_type": {
+                "not": [
+                  "underpass_or_overpass"
+                ]
+              }
+            }
+          },
+          {
+            "text": "How high is the kerb where people cross?",
+            "answer_key": "kerb_height",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "kerb_height",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.kerb_height",
+            "options": [
+              {
+                "text": "Level with the road",
+                "value": "level"
+              },
+              {
+                "text": "Lowered, with a small edge",
+                "value": "lowered"
+              },
+              {
+                "text": "As high as the rest of the sidewalk",
+                "value": "raised"
+              }
+            ],
+            "show_if": {
+              "crossing_type": {
+                "not": [
+                  "underpass_or_overpass"
+                ]
+              }
+            }
+          },
+          {
+            "text": "Is there a step at this point?",
+            "answer_key": "step_present",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "step_present",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.step_present",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "step"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "en": {
+      "code": "en",
+      "#Check this crossing": "Check this crossing",
+      "#Street with a missing section and a plus sign": "Street with a missing section and a plus sign",
+      "#What kind of crossing is this?": "What kind of crossing is this?",
+      "#Zebra crossing without traffic lights on a small street": "Zebra crossing without traffic lights on a small street",
+      "#Zebra crossing without traffic lights on an avenue": "Zebra crossing without traffic lights on an avenue",
+      "#Traffic lights": "Traffic lights",
+      "#Traffic lights with an island in the middle": "Traffic lights with an island in the middle",
+      "#Crossing over tram tracks": "Crossing over tram tracks",
+      "#Underpass or footbridge": "Underpass or footbridge",
+      "#Junction without a zebra crossing": "Junction without a zebra crossing",
+      "#Is there tactile paving?": "Is there tactile paving?",
+      "#Yes": "Yes",
+      "#No": "No",
+      "#Do the traffic lights have a sound signal?": "Do the traffic lights have a sound signal?",
+      "#Is there a step at this point?": "Is there a step at this point?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Is there a refuge island where people can stop between traffic lanes?",
+      "#How do you get the green light to cross?": "How do you get the green light to cross?",
+      "#It comes by itself, every cycle": "It comes by itself, every cycle",
+      "#You have to press the button, and it works": "You have to press the button, and it works",
+      "#There is a button, but it does not work": "There is a button, but it does not work",
+      "#How many traffic lanes must people cross here?": "How many traffic lanes must people cross here?",
+      "#1 lane": "1 lane",
+      "#2 lanes": "2 lanes",
+      "#3 lanes": "3 lanes",
+      "#4 lanes": "4 lanes",
+      "#5 or more lanes": "5 or more lanes",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.",
+      "#How high is the kerb where people cross?": "How high is the kerb where people cross?",
+      "#Level with the road": "Level with the road",
+      "#Lowered, with a small edge": "Lowered, with a small edge",
+      "#As high as the rest of the sidewalk": "As high as the rest of the sidewalk",
+      "#Does the traffic-light button vibrate when it is green?": "Does the traffic-light button vibrate when it is green?",
+      "#There is no button": "There is no button"
+    },
+    "it": {
+      "code": "it",
+      "#Check this crossing": "Controlla questo attraversamento",
+      "#Street with a missing section and a plus sign": "Strada con un tratto mancante e un segno più",
+      "#What kind of crossing is this?": "Che attraversamento è?",
+      "#Zebra crossing without traffic lights on a small street": "Strisce senza semaforo su una strada piccola",
+      "#Zebra crossing without traffic lights on an avenue": "Strisce senza semaforo su un viale",
+      "#Traffic lights": "Semaforo",
+      "#Traffic lights with an island in the middle": "Semaforo con isola in mezzo",
+      "#Crossing over tram tracks": "Con binari del tram",
+      "#Underpass or footbridge": "Sottopasso o sovrappasso",
+      "#Junction without a zebra crossing": "Incrocio senza strisce",
+      "#Is there tactile paving?": "C'è la pavimentazione tattile?",
+      "#Yes": "Sì",
+      "#No": "No",
+      "#Do the traffic lights have a sound signal?": "Il semaforo ha un segnale sonoro?",
+      "#Is there a step at this point?": "C'è un gradino in questo punto?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "È presente un’isola salvagente dove fermarsi tra le corsie?",
+      "#How do you get the green light to cross?": "Come si ottiene il verde per attraversare?",
+      "#It comes by itself, every cycle": "Arriva da solo, a ogni ciclo",
+      "#You have to press the button, and it works": "Bisogna premere il pulsante, e funziona",
+      "#There is a button, but it does not work": "C'è il pulsante, ma non funziona",
+      "#How many traffic lanes must people cross here?": "Quante corsie di traffico devono attraversare le persone qui?",
+      "#1 lane": "1 corsia",
+      "#2 lanes": "2 corsie",
+      "#3 lanes": "3 corsie",
+      "#4 lanes": "4 corsie",
+      "#5 or more lanes": "5 o più corsie",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Una corsia è una fascia di strada per una fila di veicoli in movimento. Le corsie degli autobus contano, i posti auto no.",
+      "#How high is the kerb where people cross?": "Quanto è alto il gradino del marciapiede dove si attraversa?",
+      "#Level with the road": "A livello della strada",
+      "#Lowered, with a small edge": "Ribassato, con un piccolo bordo",
+      "#As high as the rest of the sidewalk": "Alto come il resto del marciapiede",
+      "#Does the traffic-light button vibrate when it is green?": "Il pulsante del semaforo vibra quando è verde?",
+      "#There is no button": "Non c'è il pulsante"
+    },
+    "fr": {
+      "code": "fr",
+      "#Check this crossing": "Vérifier ce passage",
+      "#Street with a missing section and a plus sign": "Rue avec un tronçon manquant et un signe plus",
+      "#What kind of crossing is this?": "De quel type de traversée s'agit-il ?",
+      "#Zebra crossing without traffic lights on a small street": "Passage piéton sans feux sur une petite rue",
+      "#Zebra crossing without traffic lights on an avenue": "Passage piéton sans feux sur une avenue",
+      "#Traffic lights": "Feux",
+      "#Traffic lights with an island in the middle": "Feux avec un îlot au milieu",
+      "#Crossing over tram tracks": "Traversée de voies de tram",
+      "#Underpass or footbridge": "Passage souterrain ou passerelle",
+      "#Junction without a zebra crossing": "Carrefour sans passage piéton",
+      "#Is there tactile paving?": "Y a-t-il un revêtement podotactile ?",
+      "#Yes": "Oui",
+      "#No": "Non",
+      "#Do the traffic lights have a sound signal?": "Le feu a-t-il un signal sonore ?",
+      "#Is there a step at this point?": "Y a-t-il une marche à cet endroit ?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Y a-t-il un îlot refuge où s’arrêter entre les voies de circulation ?",
+      "#How do you get the green light to cross?": "Comment obtient-on le feu vert pour traverser ?",
+      "#It comes by itself, every cycle": "Il arrive tout seul, à chaque cycle",
+      "#You have to press the button, and it works": "Il faut appuyer sur le bouton, et il fonctionne",
+      "#There is a button, but it does not work": "Il y a un bouton, mais il ne fonctionne pas",
+      "#How many traffic lanes must people cross here?": "Combien de voies de circulation faut-il traverser ici ?",
+      "#1 lane": "1 voie",
+      "#2 lanes": "2 voies",
+      "#3 lanes": "3 voies",
+      "#4 lanes": "4 voies",
+      "#5 or more lanes": "5 voies ou plus",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Une voie de circulation est une bande de route pour une file de véhicules en mouvement. Les voies de bus comptent, les places de stationnement non.",
+      "#How high is the kerb where people cross?": "Quelle est la hauteur de la bordure du trottoir là où l'on traverse ?",
+      "#Level with the road": "Au niveau de la chaussée",
+      "#Lowered, with a small edge": "Abaissée, avec un petit rebord",
+      "#As high as the rest of the sidewalk": "Aussi haute que le reste du trottoir",
+      "#Does the traffic-light button vibrate when it is green?": "Le bouton du feu vibre-t-il quand c'est vert ?",
+      "#There is no button": "Il n'y a pas de bouton"
+    },
+    "de": {
+      "code": "de",
+      "#Check this crossing": "Diesen Übergang prüfen",
+      "#Street with a missing section and a plus sign": "Straße mit einem fehlenden Abschnitt und einem Pluszeichen",
+      "#What kind of crossing is this?": "Was für ein Übergang ist das?",
+      "#Zebra crossing without traffic lights on a small street": "Zebrastreifen ohne Ampel an einer kleinen Straße",
+      "#Zebra crossing without traffic lights on an avenue": "Zebrastreifen ohne Ampel an einer breiten Straße",
+      "#Traffic lights": "Ampel",
+      "#Traffic lights with an island in the middle": "Ampel mit Mittelinsel",
+      "#Crossing over tram tracks": "Übergang über Straßenbahngleise",
+      "#Underpass or footbridge": "Unterführung oder Fußgängerbrücke",
+      "#Junction without a zebra crossing": "Kreuzung ohne Zebrastreifen",
+      "#Is there tactile paving?": "Gibt es ein Bodenleitsystem?",
+      "#Yes": "Ja",
+      "#No": "Nein",
+      "#Do the traffic lights have a sound signal?": "Hat die Ampel ein Tonsignal?",
+      "#Is there a step at this point?": "Gibt es an dieser Stelle eine Stufe?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Gibt es eine Schutzinsel, auf der man zwischen den Fahrspuren warten kann?",
+      "#How do you get the green light to cross?": "Wie bekommt man Grün zum Überqueren?",
+      "#It comes by itself, every cycle": "Es kommt von selbst, bei jedem Umlauf",
+      "#You have to press the button, and it works": "Man muss den Knopf drücken, und er funktioniert",
+      "#There is a button, but it does not work": "Es gibt einen Knopf, aber er funktioniert nicht",
+      "#How many traffic lanes must people cross here?": "Wie viele Fahrspuren müssen hier überquert werden?",
+      "#1 lane": "1 Fahrspur",
+      "#2 lanes": "2 Fahrspuren",
+      "#3 lanes": "3 Fahrspuren",
+      "#4 lanes": "4 Fahrspuren",
+      "#5 or more lanes": "5 oder mehr Fahrspuren",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Eine Fahrspur ist ein Fahrbahnstreifen für eine Reihe fahrender Fahrzeuge. Busspuren zählen mit, Parkplätze nicht.",
+      "#How high is the kerb where people cross?": "Wie hoch ist der Bordstein, wo man die Straße überquert?",
+      "#Level with the road": "Auf Höhe der Fahrbahn",
+      "#Lowered, with a small edge": "Abgesenkt, mit kleiner Kante",
+      "#As high as the rest of the sidewalk": "So hoch wie der übrige Gehweg",
+      "#Does the traffic-light button vibrate when it is green?": "Vibriert der Ampelknopf bei Grün?",
+      "#There is no button": "Es gibt keinen Knopf"
+    },
+    "tr": {
+      "code": "tr",
+      "#Check this crossing": "Bu geçidi kontrol et",
+      "#Street with a missing section and a plus sign": "Eksik bir bölümü ve artı işareti olan sokak",
+      "#What kind of crossing is this?": "Burası nasıl bir geçit?",
+      "#Zebra crossing without traffic lights on a small street": "Küçük bir sokakta ışıksız yaya geçidi",
+      "#Zebra crossing without traffic lights on an avenue": "Bir caddede ışıksız yaya geçidi",
+      "#Traffic lights": "Trafik ışığı",
+      "#Traffic lights with an island in the middle": "Ortasında yaya adası olan trafik ışığı",
+      "#Crossing over tram tracks": "Tramvay raylarının üzerinden geçit",
+      "#Underpass or footbridge": "Alt geçit veya üst geçit",
+      "#Junction without a zebra crossing": "Yaya geçidi olmayan kavşak",
+      "#Is there tactile paving?": "Hissedilebilir yüzey var mı?",
+      "#Yes": "Evet",
+      "#No": "Hayır",
+      "#Do the traffic lights have a sound signal?": "Trafik ışığının sesli sinyali var mı?",
+      "#Is there a step at this point?": "Bu noktada basamak var mı?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Trafik şeritleri arasında beklenebilecek bir refüj adası var mı?",
+      "#How do you get the green light to cross?": "Karşıya geçmek için yeşil ışık nasıl yanıyor?",
+      "#It comes by itself, every cycle": "Her döngüde kendiliğinden yanıyor",
+      "#You have to press the button, and it works": "Düğmeye basmak gerekiyor ve çalışıyor",
+      "#There is a button, but it does not work": "Düğme var ama çalışmıyor",
+      "#How many traffic lanes must people cross here?": "Burada kaç trafik şeridi geçilmelidir?",
+      "#1 lane": "1 şerit",
+      "#2 lanes": "2 şerit",
+      "#3 lanes": "3 şerit",
+      "#4 lanes": "4 şerit",
+      "#5 or more lanes": "5 veya daha fazla şerit",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Trafik şeridi, hareket hâlindeki tek sıra araç için ayrılmış yol şerididir. Otobüs şeritleri sayılır, park yerleri sayılmaz.",
+      "#How high is the kerb where people cross?": "Karşıya geçilen yerde kaldırım kenarı ne kadar yüksek?",
+      "#Level with the road": "Yolla aynı seviyede",
+      "#Lowered, with a small edge": "Alçaltılmış, küçük bir kenarı var",
+      "#As high as the rest of the sidewalk": "Kaldırımın geri kalanı kadar yüksek",
+      "#Does the traffic-light button vibrate when it is green?": "Yeşil yandığında trafik ışığı düğmesi titreşiyor mu?",
+      "#There is no button": "Düğme yok"
+    },
+    "fa": {
+      "code": "fa",
+      "#Check this crossing": "این گذرگاه را بررسی کنید",
+      "#Street with a missing section and a plus sign": "خیابانی با یک بخش ناقص و علامت به‌علاوه",
+      "#What kind of crossing is this?": "این چه نوع گذرگاهی است؟",
+      "#Zebra crossing without traffic lights on a small street": "خط‌کشی عابر پیاده بدون چراغ راهنمایی در خیابان کوچک",
+      "#Zebra crossing without traffic lights on an avenue": "خط‌کشی عابر پیاده بدون چراغ راهنمایی در خیابان بزرگ",
+      "#Traffic lights": "چراغ راهنمایی",
+      "#Traffic lights with an island in the middle": "چراغ راهنمایی با جزیره وسط خیابان",
+      "#Crossing over tram tracks": "گذرگاه روی ریل تراموا",
+      "#Underpass or footbridge": "زیرگذر یا پل عابر پیاده",
+      "#Junction without a zebra crossing": "تقاطع بدون خط‌کشی عابر پیاده",
+      "#Is there tactile paving?": "آیا کف‌پوش لمسی وجود دارد؟",
+      "#Yes": "بله",
+      "#No": "خیر",
+      "#Do the traffic lights have a sound signal?": "آیا چراغ راهنما علامت صوتی دارد؟",
+      "#Is there a step at this point?": "آیا در این نقطه پله هست؟",
+      "#Is there a refuge island where people can stop between traffic lanes?": "آیا جزیرهٔ میانی برای توقف بین خط‌های عبور خودروها وجود دارد؟",
+      "#How do you get the green light to cross?": "چطور چراغ سبز برای عبور روشن می‌شود؟",
+      "#It comes by itself, every cycle": "خودش در هر چرخه روشن می‌شود",
+      "#You have to press the button, and it works": "باید دکمه را فشار داد و کار می‌کند",
+      "#There is a button, but it does not work": "دکمه هست، اما کار نمی‌کند",
+      "#How many traffic lanes must people cross here?": "در اینجا چند خط عبور خودرو باید طی شود؟",
+      "#1 lane": "۱ خط",
+      "#2 lanes": "۲ خط",
+      "#3 lanes": "۳ خط",
+      "#4 lanes": "۴ خط",
+      "#5 or more lanes": "۵ خط یا بیشتر",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "خط عبور نواری از خیابان برای یک ردیف خودروی در حال حرکت است. خط اتوبوس حساب می‌شود، جای پارک نه.",
+      "#How high is the kerb where people cross?": "لبه‌ی پیاده‌رو در محل عبور چقدر بلند است؟",
+      "#Level with the road": "هم‌سطح خیابان",
+      "#Lowered, with a small edge": "پایین‌آورده، با لبه‌ای کوچک",
+      "#As high as the rest of the sidewalk": "به بلندی بقیه‌ی پیاده‌رو",
+      "#Does the traffic-light button vibrate when it is green?": "آیا دکمه‌ی چراغ راهنما هنگام سبز شدن می‌لرزد؟",
+      "#There is no button": "دکمه‌ای نیست"
+    },
+    "hu": {
+      "code": "hu",
+      "#Check this crossing": "Átkelő ellenőrzése",
+      "#Street with a missing section and a plus sign": "Utca egy hiányzó szakasszal és egy pluszjellel",
+      "#What kind of crossing is this?": "Milyen átkelő ez?",
+      "#Zebra crossing without traffic lights on a small street": "Zebra lámpa nélkül, kis utcán",
+      "#Zebra crossing without traffic lights on an avenue": "Zebra lámpa nélkül, sugárúton",
+      "#Traffic lights": "Jelzőlámpa",
+      "#Traffic lights with an island in the middle": "Jelzőlámpa, középen járdaszigettel",
+      "#Crossing over tram tracks": "Átkelő villamossíneken át",
+      "#Underpass or footbridge": "Aluljáró vagy gyalogoshíd",
+      "#Junction without a zebra crossing": "Kereszteződés zebra nélkül",
+      "#Is there tactile paving?": "Van taktilis burkolat?",
+      "#Yes": "Igen",
+      "#No": "Nem",
+      "#Do the traffic lights have a sound signal?": "Van hangjelzése a jelzőlámpának?",
+      "#Is there a step at this point?": "Van lépcsőfok ezen a ponton?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Van menedéksziget, ahol meg lehet állni a forgalmi sávok között?",
+      "#How do you get the green light to cross?": "Hogyan lesz zöld az átkeléshez?",
+      "#It comes by itself, every cycle": "Magától jön, minden ciklusban",
+      "#You have to press the button, and it works": "Meg kell nyomni a gombot, és működik",
+      "#There is a button, but it does not work": "Van gomb, de nem működik",
+      "#How many traffic lanes must people cross here?": "Hány forgalmi sávot kell itt keresztezni?",
+      "#1 lane": "1 sáv",
+      "#2 lanes": "2 sáv",
+      "#3 lanes": "3 sáv",
+      "#4 lanes": "4 sáv",
+      "#5 or more lanes": "5 vagy több sáv",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A forgalmi sáv az úttest egy sávja egy sor haladó jármű számára. A buszsávok számítanak, a parkolóhelyek nem.",
+      "#How high is the kerb where people cross?": "Milyen magas a járdaszegély ott, ahol átkelnek?",
+      "#Level with the road": "Az úttesttel egy szintben",
+      "#Lowered, with a small edge": "Süllyesztett, kis peremmel",
+      "#As high as the rest of the sidewalk": "Olyan magas, mint a járda többi része",
+      "#Does the traffic-light button vibrate when it is green?": "Rezeg a jelzőlámpa gombja, amikor zöld?",
+      "#There is no button": "Nincs gomb"
+    },
+    "ar": {
+      "code": "ar",
+      "#Check this crossing": "تحقق من هذا المعبر",
+      "#Street with a missing section and a plus sign": "شارع به جزء مفقود وعلامة زائد",
+      "#What kind of crossing is this?": "ما نوع هذا المعبر؟",
+      "#Zebra crossing without traffic lights on a small street": "خطوط مشاة بلا إشارة ضوئية في شارع صغير",
+      "#Zebra crossing without traffic lights on an avenue": "خطوط مشاة بلا إشارة ضوئية في شارع واسع",
+      "#Traffic lights": "إشارة ضوئية",
+      "#Traffic lights with an island in the middle": "إشارة ضوئية مع جزيرة في الوسط",
+      "#Crossing over tram tracks": "معبر فوق سكة الترام",
+      "#Underpass or footbridge": "نفق أو جسر للمشاة",
+      "#Junction without a zebra crossing": "تقاطع بلا خطوط مشاة",
+      "#Is there tactile paving?": "هل توجد أرضية لمسية؟",
+      "#Yes": "نعم",
+      "#No": "لا",
+      "#Do the traffic lights have a sound signal?": "هل لإشارة المرور إشارة صوتية؟",
+      "#Is there a step at this point?": "هل توجد درجة في هذه النقطة؟",
+      "#Is there a refuge island where people can stop between traffic lanes?": "هل توجد جزيرة أمان يمكن الوقوف عليها بين مسارات المركبات؟",
+      "#How do you get the green light to cross?": "كيف تُتاح الإشارة الخضراء للعبور؟",
+      "#It comes by itself, every cycle": "تأتي تلقائيًا في كل دورة",
+      "#You have to press the button, and it works": "يجب الضغط على الزر، وهو يعمل",
+      "#There is a button, but it does not work": "يوجد زر، لكنه لا يعمل",
+      "#How many traffic lanes must people cross here?": "كم مسارًا مروريًا يجب عبوره هنا؟",
+      "#1 lane": "مسار واحد",
+      "#2 lanes": "مساران",
+      "#3 lanes": "3 مسارات",
+      "#4 lanes": "4 مسارات",
+      "#5 or more lanes": "5 مسارات أو أكثر",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "حارة السير شريط من الطريق لصف واحد من المركبات المتحركة. تُحسب حارات الحافلات، ولا تُحسب أماكن الوقوف.",
+      "#How high is the kerb where people cross?": "ما ارتفاع حافة الرصيف حيث يعبر الناس؟",
+      "#Level with the road": "بمستوى الطريق",
+      "#Lowered, with a small edge": "منخفضة، مع حافة صغيرة",
+      "#As high as the rest of the sidewalk": "بارتفاع بقية الرصيف",
+      "#Does the traffic-light button vibrate when it is green?": "هل يهتز زر إشارة المرور عندما تكون خضراء؟",
+      "#There is no button": "لا يوجد زر"
+    }
+  },
+  "id": "smarturbanity_connection_check",
+  "db_set": "questionnaires",
+  "response_format": "planeasy.response",
+  "response_schema_version": "2.0",
+  "response_kind": "spatial_contribution",
+  "default_language": "en"
+}

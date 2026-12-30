@@ -256,6 +256,84 @@
           "collection": "feedback_contributions",
           "envelope": "array"
         }
+      },
+      {
+        "id": "network_connection_check",
+        "enabled": true,
+        "publication_state": "published",
+        "view_id": "verification",
+        "contribution_type": "verification",
+        "target_entity_types": [
+          "network_connection"
+        ],
+        "target_entity_group": "connections",
+        "questionnaire": {
+          "id": "smarturbanity_connection_check",
+          "version": "1.0.0",
+          "path": {
+            "url": "./forms/locationReports/connection_check.json"
+          }
+        },
+        "response_destination": {
+          "type": "database",
+          "server": "smarturbanity_spatial_address",
+          "path": "/api/v1/entity-groups/feedback_contributions",
+          "map_response": "entity_group_record",
+          "collection": "feedback_contributions",
+          "envelope": "array"
+        }
+      },
+      {
+        "id": "network_link_check",
+        "enabled": true,
+        "publication_state": "published",
+        "view_id": "verification",
+        "contribution_type": "verification",
+        "target_entity_types": [
+          "network_link"
+        ],
+        "target_entity_group": "segments",
+        "questionnaire": {
+          "id": "smarturbanity_segment_check",
+          "version": "1.0.0",
+          "path": {
+            "url": "./forms/locationReports/segment_check.json"
+          }
+        },
+        "response_destination": {
+          "type": "database",
+          "server": "smarturbanity_spatial_address",
+          "path": "/api/v1/entity-groups/feedback_contributions",
+          "map_response": "entity_group_record",
+          "collection": "feedback_contributions",
+          "envelope": "array"
+        }
+      },
+      {
+        "id": "supporting_element_check",
+        "enabled": true,
+        "publication_state": "published",
+        "view_id": "verification",
+        "contribution_type": "verification",
+        "target_entity_types": [
+          "supporting_element"
+        ],
+        "target_entity_group": "supporting_elements",
+        "questionnaire": {
+          "id": "smarturbanity_supporting_element_check",
+          "version": "1.0.0",
+          "path": {
+            "url": "./forms/locationReports/supporting_element_check.json"
+          }
+        },
+        "response_destination": {
+          "type": "database",
+          "server": "smarturbanity_spatial_address",
+          "path": "/api/v1/entity-groups/feedback_contributions",
+          "map_response": "entity_group_record",
+          "collection": "feedback_contributions",
+          "envelope": "array"
+        }
       }
     ]
   }
