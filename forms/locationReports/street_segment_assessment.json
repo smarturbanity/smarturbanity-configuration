@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "Street Segment Assessment",
     "questionnaire_id": "street_segment_assessment",
-    "questionnaire_version": "7.2.0",
+    "questionnaire_version": "8.0.0",
     "project": "SmartUrbanity",
     "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/street_segment_assessment.svg",
     "image_alt": "#Street section with a magnifying glass",
@@ -12,7 +12,7 @@
     },
     "sections": [
       {
-        "title": "How you pass here",
+        "title": "How you find it here",
         "backgroundColor": "#f0f0f0",
         "questions": [
           {
@@ -149,58 +149,6 @@
                 "value": "1_first_time"
               }
             ]
-          }
-        ]
-      },
-      {
-        "title": "This street",
-        "backgroundColor": "#f0f0f0",
-        "questions": [
-          {
-            "text": "What kind of street is this?",
-            "answer_key": "street_type",
-            "question_type": "single_option",
-            "checks_inline": false,
-            "required": true,
-            "question_id": "street_type",
-            "question_version": "1.0.0",
-            "privacy_classification": "heightened_personal",
-            "add_prefer_not_to_say": true,
-            "add_i_dont_know": true,
-            "prefill_from": "element.street_type",
-            "help": "Choose the kind of street that best matches this one.",
-            "options": [
-              {
-                "text": "Narrow street without a sidewalk",
-                "value": "alley_no_sidewalk",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Neighbourhood street",
-                "value": "neighbourhood_street",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Avenue with several lanes",
-                "value": "multi_lane_avenue",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Street with a tram or a bus lane",
-                "value": "tram_or_bus_lane_street",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Pedestrian area",
-                "value": "pedestrian_area",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Fast through road",
-                "value": "through_road",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              }
-            ]
           },
           {
             "text": "Can you get through here?",
@@ -238,7 +186,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "passing_barriers",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -254,26 +202,68 @@
                 "text": "Steps",
                 "value": "steps",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair",
-                      "bike",
-                      "escooter"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk",
+                          "wheelchair",
+                          "bike",
+                          "escooter"
+                        ]
+                      }
+                    },
+                    {
+                      "$any": [
+                        {
+                          "report_mode": {
+                            "not": [
+                              "walk",
+                              "wheelchair"
+                            ]
+                          }
+                        },
+                        {
+                          "element.walking_stairs_present": [
+                            null,
+                            "yes"
+                          ]
+                        },
+                        {
+                          "element.step_present": [
+                            "yes"
+                          ]
+                        },
+                        {
+                          "element.walking_surface_problems": [
+                            "level_changes"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "No kerb ramp",
                 "value": "missing_kerb_ramp",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.walking_surface_problems": [
+                        null,
+                        "missing_curb_ramp"
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -292,57 +282,233 @@
                 "text": "No sidewalk",
                 "value": "no_sidewalk",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair"
-                    ]
-                  },
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "$all": [
+                        {
+                          "report_mode": {
+                            "in": [
+                              "walk",
+                              "wheelchair"
+                            ]
+                          }
+                        },
+                        {
+                          "$any": [
+                            {
+                              "element.street_type": null
+                            },
+                            {
+                              "element.street_type": {
+                                "not": [
+                                  "pedestrian_area"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "$any": [
+                        {
+                          "element.sidewalk_present": [
+                            null,
+                            "no"
+                          ]
+                        },
+                        {
+                          "element.street_type": [
+                            "alley_no_sidewalk"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "The sidewalk or the cycle lane ends",
                 "value": "path_ends",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair",
-                      "bike",
-                      "escooter"
-                    ]
-                  },
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "$all": [
+                        {
+                          "report_mode": {
+                            "in": [
+                              "walk",
+                              "wheelchair",
+                              "bike",
+                              "escooter"
+                            ]
+                          }
+                        },
+                        {
+                          "$any": [
+                            {
+                              "element.street_type": null
+                            },
+                            {
+                              "element.street_type": {
+                                "not": [
+                                  "pedestrian_area"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "$any": [
+                        {
+                          "report_mode": {
+                            "in": [
+                              "walk",
+                              "wheelchair"
+                            ]
+                          }
+                        },
+                        {
+                          "element.bike_facility": [
+                            null,
+                            "interrupted_bike_facility"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "It is narrow",
-                "value": "narrow"
+                "value": "narrow",
+                "show_if": {
+                  "$any": [
+                    {
+                      "report_mode": {
+                        "not": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.sidewalk_width": [
+                        null,
+                        "under_0_9",
+                        "0_9_to_1_5"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "text": "It is taken up (cars, motorcycles, tables, bins)",
-                "value": "occupied"
+                "value": "occupied",
+                "show_if": {
+                  "$any": [
+                    {
+                      "report_mode": {
+                        "not": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.walking_obstacles": [
+                        null,
+                        "parked_cars",
+                        "micromobility_parked",
+                        "fixed_objects",
+                        "vegetation",
+                        "outdoor_seating",
+                        "shop_displays_vendors",
+                        "waste_bins_bags",
+                        "queues"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "text": "Damaged surface, hard going",
-                "value": "damaged_surface"
+                "value": "damaged_surface",
+                "show_if": {
+                  "$any": [
+                    {
+                      "report_mode": {
+                        "not": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.walking_surface_problems": [
+                        null,
+                        "uneven_surface",
+                        "cracks",
+                        "potholes",
+                        "raised_edges_bumps",
+                        "tree_roots",
+                        "side_slope",
+                        "slippery_wet"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "text": "Water when it rains",
-                "value": "water_when_raining"
+                "value": "water_when_raining",
+                "show_if": {
+                  "$any": [
+                    {
+                      "report_mode": {
+                        "not": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.walking_surface_problems": [
+                        null,
+                        "water_collects"
+                      ]
+                    },
+                    {
+                      "element.walking_obstacles": [
+                        "flooding"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "text": "Roadworks",
-                "value": "roadworks"
+                "value": "roadworks",
+                "show_if": {
+                  "$any": [
+                    {
+                      "report_mode": {
+                        "not": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.walking_obstacles": [
+                        null,
+                        "construction"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "text": "No tactile path",
@@ -390,86 +556,6 @@
               }
             ]
           },
-          {
-            "text": "What is there between you and the cars?",
-            "answer_key": "separation_from_cars",
-            "question_type": "multiple_options",
-            "checks_inline": false,
-            "required": true,
-            "question_id": "separation_from_cars",
-            "question_version": "1.0.0",
-            "privacy_classification": "heightened_personal",
-            "add_prefer_not_to_say": true,
-            "show_if": {
-              "report_mode": {
-                "in": [
-                  "walk",
-                  "wheelchair",
-                  "bike",
-                  "escooter"
-                ]
-              },
-              "street_type": {
-                "not": [
-                  "pedestrian_area"
-                ]
-              }
-            },
-            "add_i_dont_know": true,
-            "options": [
-              {
-                "text": "Nothing",
-                "value": "nothing",
-                "exclusive": true
-              },
-              {
-                "text": "Parked cars",
-                "value": "parked_cars"
-              },
-              {
-                "text": "A cycle lane",
-                "value": "cycle_lane",
-                "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair"
-                    ]
-                  }
-                }
-              },
-              {
-                "text": "A raised sidewalk",
-                "value": "raised_sidewalk",
-                "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair"
-                    ]
-                  }
-                }
-              },
-              {
-                "text": "A kerb or bollards",
-                "value": "kerb_or_bollards"
-              },
-              {
-                "text": "Painted lines",
-                "value": "painted_lines"
-              },
-              {
-                "text": "A flower bed or trees",
-                "value": "flower_bed_or_trees"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "title": "How you feel here",
-        "backgroundColor": "#f0f0f0",
-        "questions": [
           {
             "text": "How do you feel here?",
             "answer_key": "place_feeling",
@@ -542,7 +628,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "unsafe_reasons",
-            "question_version": "2.0.0",
+            "question_version": "2.1.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -585,82 +671,136 @@
                 "text": "Fast cars",
                 "value": "fast_cars",
                 "show_if": {
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.street_type": null
+                    },
+                    {
+                      "element.street_type": {
+                        "not": [
+                          "pedestrian_area"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Too many cars",
                 "value": "too_many_cars",
                 "show_if": {
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.street_type": null
+                    },
+                    {
+                      "element.street_type": {
+                        "not": [
+                          "pedestrian_area"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Drivers do not stop",
                 "value": "drivers_do_not_stop",
                 "show_if": {
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.street_type": null
+                    },
+                    {
+                      "element.street_type": {
+                        "not": [
+                          "pedestrian_area"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "I cannot see vehicles coming",
                 "value": "cannot_see_vehicles",
                 "show_if": {
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.street_type": null
+                    },
+                    {
+                      "element.street_type": {
+                        "not": [
+                          "pedestrian_area"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Vehicles pass close to me",
                 "value": "close_passing",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair",
-                      "bike",
-                      "escooter",
-                      "motorcycle"
-                    ]
-                  },
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk",
+                          "wheelchair",
+                          "bike",
+                          "escooter",
+                          "motorcycle"
+                        ]
+                      }
+                    },
+                    {
+                      "$any": [
+                        {
+                          "element.street_type": null
+                        },
+                        {
+                          "element.street_type": {
+                            "not": [
+                              "pedestrian_area"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "Car doors opening",
                 "value": "car_doors",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "bike",
-                      "escooter",
-                      "motorcycle"
-                    ]
-                  },
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "bike",
+                          "escooter",
+                          "motorcycle"
+                        ]
+                      }
+                    },
+                    {
+                      "$any": [
+                        {
+                          "element.street_type": null
+                        },
+                        {
+                          "element.street_type": {
+                            "not": [
+                              "pedestrian_area"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -679,22 +819,23 @@
                 "text": "It is not clear who goes first",
                 "value": "unclear_priority",
                 "show_if": {
-                  "street_type": {
-                    "not": [
-                      "pedestrian_area"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.street_type": null
+                    },
+                    {
+                      "element.street_type": {
+                        "not": [
+                          "pedestrian_area"
+                        ]
+                      }
+                    }
+                  ]
                 }
               }
             ],
             "add_none": true
-          }
-        ]
-      },
-      {
-        "title": "What you would change",
-        "backgroundColor": "#f0f0f0",
-        "questions": [
+          },
           {
             "text": "What do you like here?",
             "answer_key": "place_likes",
@@ -810,7 +951,13 @@
               }
             ],
             "add_none": true
-          },
+          }
+        ]
+      },
+      {
+        "title": "What you would improve",
+        "backgroundColor": "#f0f0f0",
+        "questions": [
           {
             "text": "What would you fix first?",
             "answer_key": "fix_first",
@@ -1289,7 +1436,6 @@
     "en": {
       "#Street Segment Assessment": "Assess a street section",
       "#Street section with a magnifying glass": "Street section with a magnifying glass",
-      "#How you pass here": "How you pass here",
       "#Which way of getting around do you want to talk about?": "Which way of getting around do you want to talk about?",
       "#On foot": "On foot",
       "#In a wheelchair": "In a wheelchair",
@@ -1310,15 +1456,6 @@
       "#Every month": "Every month",
       "#Rarely": "Rarely",
       "#This is the first time": "This is the first time",
-      "#This street": "This street",
-      "#What kind of street is this?": "What kind of street is this?",
-      "#Choose the kind of street that best matches this one.": "Choose the kind of street that best matches this one.",
-      "#Narrow street without a sidewalk": "Narrow street without a sidewalk",
-      "#Neighbourhood street": "Neighbourhood street",
-      "#Avenue with several lanes": "Avenue with several lanes",
-      "#Street with a tram or a bus lane": "Street with a tram or a bus lane",
-      "#Pedestrian area": "Pedestrian area",
-      "#Fast through road": "Fast through road",
       "#Can you get through here?": "Can you get through here?",
       "#Yes": "Yes",
       "#With difficulty": "With difficulty",
@@ -1338,15 +1475,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "Do you come this way because you like it or because you have no alternative?",
       "#I like it": "I like it",
       "#I have no alternative": "I have no alternative",
-      "#What is there between you and the cars?": "What is there between you and the cars?",
       "#Nothing": "Nothing",
-      "#Parked cars": "Parked cars",
-      "#A cycle lane": "A cycle lane",
-      "#A raised sidewalk": "A raised sidewalk",
-      "#A kerb or bollards": "A kerb or bollards",
-      "#Painted lines": "Painted lines",
-      "#A flower bed or trees": "A flower bed or trees",
-      "#How you feel here": "How you feel here",
       "#How do you feel here?": "How do you feel here?",
       "#At ease": "At ease",
       "#Not very safe": "Not very safe",
@@ -1373,7 +1502,6 @@
       "#Car doors opening": "Car doors opening",
       "#Bikes or e-scooters on the sidewalk": "Bikes or e-scooters on the sidewalk",
       "#It is not clear who goes first": "It is not clear who goes first",
-      "#What you would change": "What you would change",
       "#What do you like here?": "What do you like here?",
       "#Shade and trees": "Shade and trees",
       "#Greenery": "Greenery",
@@ -1409,12 +1537,13 @@
       "#Very urgent": "Very urgent",
       "#Tactile path there, but badly laid": "Tactile path there, but badly laid",
       "#No, I cannot": "No, I cannot",
-      "#I could, but I avoid it": "I could, but I avoid it"
+      "#I could, but I avoid it": "I could, but I avoid it",
+      "#How you find it here": "How you find it here",
+      "#What you would improve": "What you would improve"
     },
     "it": {
       "#Street Segment Assessment": "Valutazione di un tratto di strada",
       "#Street section with a magnifying glass": "Tratto di strada con una lente d'ingrandimento",
-      "#How you pass here": "Come passi di qui",
       "#Which way of getting around do you want to talk about?": "Di quale modo di spostarti vuoi parlare?",
       "#On foot": "A piedi",
       "#In a wheelchair": "In carrozzina",
@@ -1435,15 +1564,6 @@
       "#Every month": "Ogni mese",
       "#Rarely": "Raramente",
       "#This is the first time": "È la prima volta",
-      "#This street": "Questa strada",
-      "#What kind of street is this?": "Che strada è?",
-      "#Choose the kind of street that best matches this one.": "Scegli il tipo di strada che corrisponde meglio a questa.",
-      "#Narrow street without a sidewalk": "Vicolo senza marciapiede",
-      "#Neighbourhood street": "Strada di quartiere",
-      "#Avenue with several lanes": "Viale a più corsie",
-      "#Street with a tram or a bus lane": "Strada con tram o corsia bus",
-      "#Pedestrian area": "Area pedonale",
-      "#Fast through road": "Strada di scorrimento",
       "#Can you get through here?": "Riesci a passare?",
       "#Yes": "Sì",
       "#With difficulty": "Con fatica",
@@ -1463,15 +1583,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "Passi di qui perché ti va o perché non hai alternative?",
       "#I like it": "Mi va",
       "#I have no alternative": "Non ho alternative",
-      "#What is there between you and the cars?": "Cosa c'è tra te e le auto?",
       "#Nothing": "Niente",
-      "#Parked cars": "Auto in sosta",
-      "#A cycle lane": "Una ciclabile",
-      "#A raised sidewalk": "Marciapiede rialzato",
-      "#A kerb or bollards": "Cordolo o paletti",
-      "#Painted lines": "Strisce dipinte",
-      "#A flower bed or trees": "Aiuola o alberi",
-      "#How you feel here": "Come ti senti qui",
       "#How do you feel here?": "Come ti senti qui?",
       "#At ease": "A mio agio",
       "#Not very safe": "Poco al sicuro",
@@ -1498,7 +1610,6 @@
       "#Car doors opening": "Portiere che si aprono",
       "#Bikes or e-scooters on the sidewalk": "Bici o monopattini sul marciapiede",
       "#It is not clear who goes first": "Non si capisce chi deve passare",
-      "#What you would change": "Cosa cambieresti",
       "#What do you like here?": "Cosa ti piace qui?",
       "#Shade and trees": "Ombra e alberi",
       "#Greenery": "Verde",
@@ -1534,12 +1645,13 @@
       "#Very urgent": "Molto urgente",
       "#Tactile path there, but badly laid": "Il percorso tattile c'è, ma è posato male",
       "#No, I cannot": "No, non riesco",
-      "#I could, but I avoid it": "Potrei, ma lo evito"
+      "#I could, but I avoid it": "Potrei, ma lo evito",
+      "#How you find it here": "Come ti trovi qui",
+      "#What you would improve": "Cosa miglioreresti"
     },
     "fr": {
       "#Street Segment Assessment": "Évaluer un tronçon de rue",
       "#Street section with a magnifying glass": "Tronçon de rue avec une loupe",
-      "#How you pass here": "Comment vous passez ici",
       "#Which way of getting around do you want to talk about?": "De quel mode de déplacement voulez-vous parler ?",
       "#On foot": "À pied",
       "#In a wheelchair": "En fauteuil roulant",
@@ -1560,15 +1672,6 @@
       "#Every month": "Chaque mois",
       "#Rarely": "Rarement",
       "#This is the first time": "C’est la première fois",
-      "#This street": "Cette rue",
-      "#What kind of street is this?": "De quel type de rue s'agit-il ?",
-      "#Choose the kind of street that best matches this one.": "Choisissez le type de rue qui correspond le mieux à celle-ci.",
-      "#Narrow street without a sidewalk": "Rue étroite sans trottoir",
-      "#Neighbourhood street": "Rue de quartier",
-      "#Avenue with several lanes": "Avenue à plusieurs voies",
-      "#Street with a tram or a bus lane": "Rue avec tram ou voie de bus",
-      "#Pedestrian area": "Zone piétonne",
-      "#Fast through road": "Grand axe à circulation rapide",
       "#Can you get through here?": "Arrivez-vous à passer ici ?",
       "#Yes": "Oui",
       "#With difficulty": "Avec difficulté",
@@ -1588,15 +1691,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "Passez-vous par ici parce que cela vous plaît ou parce que vous n'avez pas d'autre choix ?",
       "#I like it": "Cela me plaît",
       "#I have no alternative": "Je n'ai pas d'autre choix",
-      "#What is there between you and the cars?": "Qu'y a-t-il entre vous et les voitures ?",
       "#Nothing": "Rien",
-      "#Parked cars": "Voitures stationnées",
-      "#A cycle lane": "Une piste cyclable",
-      "#A raised sidewalk": "Un trottoir surélevé",
-      "#A kerb or bollards": "Une bordure ou des potelets",
-      "#Painted lines": "Des lignes peintes",
-      "#A flower bed or trees": "Une plate-bande ou des arbres",
-      "#How you feel here": "Comment vous vous sentez ici",
       "#How do you feel here?": "Comment vous sentez-vous ici ?",
       "#At ease": "À l'aise",
       "#Not very safe": "Peu en sécurité",
@@ -1623,7 +1718,6 @@
       "#Car doors opening": "Portières qui s'ouvrent",
       "#Bikes or e-scooters on the sidewalk": "Vélos ou trottinettes sur le trottoir",
       "#It is not clear who goes first": "On ne sait pas qui doit passer en premier",
-      "#What you would change": "Ce que vous changeriez",
       "#What do you like here?": "Qu'est-ce qui vous plaît ici ?",
       "#Shade and trees": "Ombre et arbres",
       "#Greenery": "Verdure",
@@ -1659,12 +1753,13 @@
       "#Very urgent": "Très urgent",
       "#Tactile path there, but badly laid": "Il y a une bande de guidage au sol, mais elle est mal posée",
       "#No, I cannot": "Non, je n'y arrive pas",
-      "#I could, but I avoid it": "Je pourrais, mais j'évite"
+      "#I could, but I avoid it": "Je pourrais, mais j'évite",
+      "#How you find it here": "Comment vous vous trouvez ici",
+      "#What you would improve": "Ce que vous amélioreriez"
     },
     "de": {
       "#Street Segment Assessment": "Einen Straßenabschnitt bewerten",
       "#Street section with a magnifying glass": "Straßenabschnitt mit einer Lupe",
-      "#How you pass here": "Wie Sie hier unterwegs sind",
       "#Which way of getting around do you want to talk about?": "Über welche Art der Fortbewegung möchten Sie sprechen?",
       "#On foot": "Zu Fuß",
       "#In a wheelchair": "Im Rollstuhl",
@@ -1685,15 +1780,6 @@
       "#Every month": "Jeden Monat",
       "#Rarely": "Selten",
       "#This is the first time": "Das ist das erste Mal",
-      "#This street": "Diese Straße",
-      "#What kind of street is this?": "Was für eine Straße ist das?",
-      "#Choose the kind of street that best matches this one.": "Wählen Sie die Art der Straße, die am besten zu dieser passt.",
-      "#Narrow street without a sidewalk": "Schmale Straße ohne Gehweg",
-      "#Neighbourhood street": "Straße im Wohnviertel",
-      "#Avenue with several lanes": "Breite Straße mit mehreren Fahrspuren",
-      "#Street with a tram or a bus lane": "Straße mit Straßenbahn oder Busspur",
-      "#Pedestrian area": "Fußgängerzone",
-      "#Fast through road": "Schnelle Durchgangsstraße",
       "#Can you get through here?": "Kommen Sie hier durch?",
       "#Yes": "Ja",
       "#With difficulty": "Mit Mühe",
@@ -1713,15 +1799,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "Nehmen Sie diesen Weg, weil Sie es gern tun oder weil Sie keine andere Wahl haben?",
       "#I like it": "Ich tue es gern",
       "#I have no alternative": "Ich habe keine andere Wahl",
-      "#What is there between you and the cars?": "Was ist zwischen Ihnen und den Autos?",
       "#Nothing": "Nichts",
-      "#Parked cars": "Geparkte Autos",
-      "#A cycle lane": "Ein Radweg",
-      "#A raised sidewalk": "Ein erhöhter Gehweg",
-      "#A kerb or bollards": "Bordstein oder Poller",
-      "#Painted lines": "Aufgemalte Linien",
-      "#A flower bed or trees": "Beet oder Bäume",
-      "#How you feel here": "Wie Sie sich hier fühlen",
       "#How do you feel here?": "Wie fühlen Sie sich hier?",
       "#At ease": "Wohl",
       "#Not very safe": "Eher unsicher",
@@ -1748,7 +1826,6 @@
       "#Car doors opening": "Autotüren, die aufgehen",
       "#Bikes or e-scooters on the sidewalk": "Fahrräder oder E-Scooter auf dem Gehweg",
       "#It is not clear who goes first": "Unklar, wer zuerst gehen oder fahren darf",
-      "#What you would change": "Was Sie ändern würden",
       "#What do you like here?": "Was gefällt Ihnen hier?",
       "#Shade and trees": "Schatten und Bäume",
       "#Greenery": "Grün",
@@ -1784,12 +1861,13 @@
       "#Very urgent": "Sehr dringend",
       "#Tactile path there, but badly laid": "Leitstreifen für Blinde vorhanden, aber falsch verlegt",
       "#No, I cannot": "Nein, ich schaffe es nicht",
-      "#I could, but I avoid it": "Ich könnte, aber ich vermeide es"
+      "#I could, but I avoid it": "Ich könnte, aber ich vermeide es",
+      "#How you find it here": "Wie Sie es hier erleben",
+      "#What you would improve": "Was Sie verbessern würden"
     },
     "tr": {
       "#Street Segment Assessment": "Bir sokak bölümünü değerlendirin",
       "#Street section with a magnifying glass": "Büyüteçli sokak bölümü",
-      "#How you pass here": "Buradan nasıl geçiyorsunuz",
       "#Which way of getting around do you want to talk about?": "Hangi ulaşım şekli hakkında konuşmak istersiniz?",
       "#On foot": "Yürüyerek",
       "#In a wheelchair": "Tekerlekli sandalyeyle",
@@ -1810,15 +1888,6 @@
       "#Every month": "Her ay",
       "#Rarely": "Nadiren",
       "#This is the first time": "Bu ilk kez",
-      "#This street": "Bu sokak",
-      "#What kind of street is this?": "Burası nasıl bir sokak?",
-      "#Choose the kind of street that best matches this one.": "Bu sokağa en uygun sokak türünü seçin.",
-      "#Narrow street without a sidewalk": "Kaldırımsız dar sokak",
-      "#Neighbourhood street": "Mahalle sokağı",
-      "#Avenue with several lanes": "Çok şeritli cadde",
-      "#Street with a tram or a bus lane": "Tramvaylı veya otobüs şeritli cadde",
-      "#Pedestrian area": "Yaya bölgesi",
-      "#Fast through road": "Hızlı trafikli ana yol",
       "#Can you get through here?": "Buradan geçebiliyor musunuz?",
       "#Yes": "Evet",
       "#With difficulty": "Zorlukla",
@@ -1838,15 +1907,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "Buradan sevdiğiniz için mi, yoksa başka seçeneğiniz olmadığı için mi geçiyorsunuz?",
       "#I like it": "Seviyorum",
       "#I have no alternative": "Başka seçeneğim yok",
-      "#What is there between you and the cars?": "Sizinle arabalar arasında ne var?",
       "#Nothing": "Hiçbir şey",
-      "#Parked cars": "Park etmiş arabalar",
-      "#A cycle lane": "Bisiklet yolu",
-      "#A raised sidewalk": "Yükseltilmiş kaldırım",
-      "#A kerb or bollards": "Bordür veya babalar",
-      "#Painted lines": "Boyalı çizgiler",
-      "#A flower bed or trees": "Çiçeklik veya ağaçlar",
-      "#How you feel here": "Burada nasıl hissediyorsunuz",
       "#How do you feel here?": "Burada kendinizi nasıl hissediyorsunuz?",
       "#At ease": "Rahat",
       "#Not very safe": "Pek güvende değil",
@@ -1873,7 +1934,6 @@
       "#Car doors opening": "Açılan araba kapıları",
       "#Bikes or e-scooters on the sidewalk": "Kaldırımda bisiklet veya elektrikli scooter",
       "#It is not clear who goes first": "Önce kimin geçeceği belli değil",
-      "#What you would change": "Neyi değiştirirdiniz",
       "#What do you like here?": "Burada neyi seviyorsunuz?",
       "#Shade and trees": "Gölge ve ağaçlar",
       "#Greenery": "Yeşillik",
@@ -1909,12 +1969,13 @@
       "#Very urgent": "Çok acil",
       "#Tactile path there, but badly laid": "Kabartmalı yol var ama yanlış döşenmiş",
       "#No, I cannot": "Hayır, yapamıyorum",
-      "#I could, but I avoid it": "Yapabilirim ama kaçınıyorum"
+      "#I could, but I avoid it": "Yapabilirim ama kaçınıyorum",
+      "#How you find it here": "Burayı nasıl buluyorsunuz",
+      "#What you would improve": "Neyi iyileştirirdiniz"
     },
     "fa": {
       "#Street Segment Assessment": "ارزیابی یک بخش از خیابان",
       "#Street section with a magnifying glass": "بخشی از خیابان با ذره‌بین",
-      "#How you pass here": "چطور از اینجا رد می‌شوید",
       "#Which way of getting around do you want to talk about?": "درباره کدام شیوه رفت‌وآمد می‌خواهید صحبت کنید؟",
       "#On foot": "پیاده",
       "#In a wheelchair": "با ویلچر",
@@ -1935,15 +1996,6 @@
       "#Every month": "هر ماه",
       "#Rarely": "به‌ندرت",
       "#This is the first time": "این نخستین بار است",
-      "#This street": "این خیابان",
-      "#What kind of street is this?": "این چه نوع خیابانی است؟",
-      "#Choose the kind of street that best matches this one.": "نوع خیابانی را انتخاب کنید که بیشترین تطابق را با این خیابان دارد.",
-      "#Narrow street without a sidewalk": "کوچه باریک بدون پیاده‌رو",
-      "#Neighbourhood street": "خیابان محلی",
-      "#Avenue with several lanes": "خیابان بزرگ با چند خط عبور",
-      "#Street with a tram or a bus lane": "خیابان با تراموا یا خط ویژه اتوبوس",
-      "#Pedestrian area": "پیاده‌راه",
-      "#Fast through road": "خیابان عبوری پرسرعت",
       "#Can you get through here?": "می‌توانید از اینجا رد شوید؟",
       "#Yes": "بله",
       "#With difficulty": "به‌سختی",
@@ -1963,15 +2015,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "از اینجا می‌آیید چون دوست دارید یا چون راه دیگری ندارید؟",
       "#I like it": "دوست دارم",
       "#I have no alternative": "راه دیگری ندارم",
-      "#What is there between you and the cars?": "بین شما و ماشین‌ها چه چیزی هست؟",
       "#Nothing": "هیچ‌چیز",
-      "#Parked cars": "خودروهای پارک‌شده",
-      "#A cycle lane": "مسیر دوچرخه",
-      "#A raised sidewalk": "پیاده‌روی بالاتر از خیابان",
-      "#A kerb or bollards": "جدول یا میله‌های کوتاه",
-      "#Painted lines": "خط‌کشی رنگی",
-      "#A flower bed or trees": "باغچه یا درخت",
-      "#How you feel here": "اینجا چه حسی دارید",
       "#How do you feel here?": "اینجا چه حسی دارید؟",
       "#At ease": "راحت",
       "#Not very safe": "چندان امن نیست",
@@ -1998,7 +2042,6 @@
       "#Car doors opening": "باز شدن در ماشین‌ها",
       "#Bikes or e-scooters on the sidewalk": "دوچرخه یا اسکوتر برقی در پیاده‌رو",
       "#It is not clear who goes first": "معلوم نیست اول چه کسی باید برود",
-      "#What you would change": "چه چیزی را تغییر می‌دادید",
       "#What do you like here?": "اینجا چه چیزی را دوست دارید؟",
       "#Shade and trees": "سایه و درخت",
       "#Greenery": "فضای سبز",
@@ -2034,12 +2077,13 @@
       "#Very urgent": "بسیار فوری",
       "#Tactile path there, but badly laid": "مسیر ویژه نابینایان هست، اما بد نصب شده",
       "#No, I cannot": "نه، نمی‌توانم",
-      "#I could, but I avoid it": "می‌توانم، اما از آن پرهیز می‌کنم"
+      "#I could, but I avoid it": "می‌توانم، اما از آن پرهیز می‌کنم",
+      "#How you find it here": "تجربه شما از اینجا",
+      "#What you would improve": "چه چیزی را بهتر می‌کردید"
     },
     "hu": {
       "#Street Segment Assessment": "Egy utcaszakasz értékelése",
       "#Street section with a magnifying glass": "Utcaszakasz nagyítóval",
-      "#How you pass here": "Hogyan közlekedik itt",
       "#Which way of getting around do you want to talk about?": "Melyik közlekedési módról szeretne beszélni?",
       "#On foot": "Gyalog",
       "#In a wheelchair": "Kerekesszékkel",
@@ -2060,15 +2104,6 @@
       "#Every month": "Havonta",
       "#Rarely": "Ritkán",
       "#This is the first time": "Most járok itt először",
-      "#This street": "Ez az utca",
-      "#What kind of street is this?": "Milyen utca ez?",
-      "#Choose the kind of street that best matches this one.": "Válassza ki azt az utcatípust, amely a legjobban illik ehhez az utcához.",
-      "#Narrow street without a sidewalk": "Szűk utca járda nélkül",
-      "#Neighbourhood street": "Lakóutca",
-      "#Avenue with several lanes": "Többsávos sugárút",
-      "#Street with a tram or a bus lane": "Utca villamossal vagy buszsávval",
-      "#Pedestrian area": "Gyalogos övezet",
-      "#Fast through road": "Gyors forgalmú főút",
       "#Can you get through here?": "Át tud itt jutni?",
       "#Yes": "Igen",
       "#With difficulty": "Nehezen",
@@ -2088,15 +2123,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "Azért jár erre, mert szereti, vagy mert nincs más lehetősége?",
       "#I like it": "Szeretem",
       "#I have no alternative": "Nincs más lehetőségem",
-      "#What is there between you and the cars?": "Mi van Ön és az autók között?",
       "#Nothing": "Semmi",
-      "#Parked cars": "Parkoló autók",
-      "#A cycle lane": "Kerékpársáv",
-      "#A raised sidewalk": "Kiemelt járda",
-      "#A kerb or bollards": "Szegély vagy oszlopok",
-      "#Painted lines": "Felfestett vonalak",
-      "#A flower bed or trees": "Virágágyás vagy fák",
-      "#How you feel here": "Hogyan érzi magát itt",
       "#How do you feel here?": "Hogyan érzi magát itt?",
       "#At ease": "Nyugodtan",
       "#Not very safe": "Kevéssé biztonságban",
@@ -2123,7 +2150,6 @@
       "#Car doors opening": "Kinyíló autóajtók",
       "#Bikes or e-scooters on the sidewalk": "Kerékpárok vagy elektromos rollerek a járdán",
       "#It is not clear who goes first": "Nem világos, kinek van elsőbbsége",
-      "#What you would change": "Min változtatna",
       "#What do you like here?": "Mit szeret itt?",
       "#Shade and trees": "Árnyék és fák",
       "#Greenery": "Zöld növényzet",
@@ -2159,12 +2185,13 @@
       "#Very urgent": "Nagyon sürgős",
       "#Tactile path there, but badly laid": "Van vakvezető sáv, de rosszul van lerakva",
       "#No, I cannot": "Nem, nem tudok",
-      "#I could, but I avoid it": "Tudnék, de kerülöm"
+      "#I could, but I avoid it": "Tudnék, de kerülöm",
+      "#How you find it here": "Hogyan érzi itt magát",
+      "#What you would improve": "Min javítana"
     },
     "ar": {
       "#Street Segment Assessment": "تقييم جزء من الشارع",
       "#Street section with a magnifying glass": "جزء من شارع مع عدسة مكبرة",
-      "#How you pass here": "طريقة مرورك من هنا",
       "#Which way of getting around do you want to talk about?": "ما وسيلة التنقل التي يهمّك الحديث عنها؟",
       "#On foot": "مشياً",
       "#In a wheelchair": "بكرسي متحرك",
@@ -2185,15 +2212,6 @@
       "#Every month": "كل شهر",
       "#Rarely": "نادرًا",
       "#This is the first time": "هذه هي المرة الأولى",
-      "#This street": "هذا الشارع",
-      "#What kind of street is this?": "ما نوع هذا الشارع؟",
-      "#Choose the kind of street that best matches this one.": "اختر نوع الشارع الأقرب إلى هذا الشارع.",
-      "#Narrow street without a sidewalk": "زقاق ضيق بلا رصيف",
-      "#Neighbourhood street": "شارع داخل الحي",
-      "#Avenue with several lanes": "شارع واسع بعدة مسارات",
-      "#Street with a tram or a bus lane": "شارع فيه ترام أو مسار للحافلات",
-      "#Pedestrian area": "منطقة للمشاة",
-      "#Fast through road": "طريق سريع للعبور",
       "#Can you get through here?": "هل يمكنك المرور من هنا؟",
       "#Yes": "نعم",
       "#With difficulty": "بصعوبة",
@@ -2213,15 +2231,7 @@
       "#Do you come this way because you like it or because you have no alternative?": "هل مرورك من هنا لأنه يعجبك أم لأنه لا بديل لديك؟",
       "#I like it": "يعجبني",
       "#I have no alternative": "لا بديل لدي",
-      "#What is there between you and the cars?": "ماذا يوجد بينك وبين السيارات؟",
       "#Nothing": "لا شيء",
-      "#Parked cars": "سيارات متوقفة",
-      "#A cycle lane": "مسار للدراجات",
-      "#A raised sidewalk": "رصيف مرتفع",
-      "#A kerb or bollards": "حافة أو أعمدة قصيرة",
-      "#Painted lines": "خطوط مدهونة",
-      "#A flower bed or trees": "حوض زهور أو أشجار",
-      "#How you feel here": "شعورك هنا",
       "#How do you feel here?": "ما شعورك هنا؟",
       "#At ease": "بارتياح",
       "#Not very safe": "لا أشعر بالأمان كثيرًا",
@@ -2248,7 +2258,6 @@
       "#Car doors opening": "أبواب سيارات تُفتح",
       "#Bikes or e-scooters on the sidewalk": "دراجات أو سكوترات كهربائية على الرصيف",
       "#It is not clear who goes first": "ليس واضحاً من يمر أولاً",
-      "#What you would change": "ما الذي يجب تغييره برأيك",
       "#What do you like here?": "ما الذي يعجبك هنا؟",
       "#Shade and trees": "ظل وأشجار",
       "#Greenery": "مساحات خضراء",
@@ -2284,7 +2293,9 @@
       "#Very urgent": "عاجل جدًا",
       "#Tactile path there, but badly laid": "يوجد مسار لمسي للمكفوفين، لكنه مركّب بشكل خاطئ",
       "#No, I cannot": "لا، لا أستطيع",
-      "#I could, but I avoid it": "أستطيع، لكنني أتجنب ذلك"
+      "#I could, but I avoid it": "أستطيع، لكنني أتجنب ذلك",
+      "#How you find it here": "كيف تجد هذا المكان",
+      "#What you would improve": "ما الذي تود تحسينه"
     }
   },
   "id": "street_segment_assessment",

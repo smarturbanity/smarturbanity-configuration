@@ -2,7 +2,7 @@
   "questionnaire": {
     "name": "Street Connection Assessment – User Friendly",
     "questionnaire_id": "street_connection_assessment",
-    "questionnaire_version": "7.2.0",
+    "questionnaire_version": "8.0.0",
     "project": "SmartUrbanity",
     "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/street_connection_assessment.svg",
     "image_alt": "#Crossroads with zebra crossings and a check mark",
@@ -12,7 +12,7 @@
     },
     "sections": [
       {
-        "title": "How you cross here",
+        "title": "How you find it here",
         "backgroundColor": "#f0f0f0",
         "questions": [
           {
@@ -137,63 +137,6 @@
                 "value": "1_first_time"
               }
             ]
-          }
-        ]
-      },
-      {
-        "title": "This crossing",
-        "backgroundColor": "#f0f0f0",
-        "questions": [
-          {
-            "text": "What kind of crossing is this?",
-            "answer_key": "crossing_type",
-            "question_type": "single_option",
-            "checks_inline": false,
-            "required": true,
-            "question_id": "crossing_type",
-            "question_version": "1.0.0",
-            "privacy_classification": "heightened_personal",
-            "add_prefer_not_to_say": true,
-            "add_i_dont_know": true,
-            "prefill_from": "element.crossing_type",
-            "help": "We suggest the kind of crossing from the map: confirm it or change it.",
-            "options": [
-              {
-                "text": "Zebra crossing without traffic lights on a small street",
-                "value": "zebra_small_street",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Zebra crossing without traffic lights on an avenue",
-                "value": "zebra_avenue",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Traffic lights",
-                "value": "signal",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Traffic lights with an island in the middle",
-                "value": "signal_with_island",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Crossing over tram tracks",
-                "value": "tram_tracks",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Underpass or footbridge",
-                "value": "underpass_or_overpass",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              },
-              {
-                "text": "Junction without a zebra crossing",
-                "value": "unmarked",
-                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
-              }
-            ]
           },
           {
             "text": "Can you cross here?",
@@ -231,7 +174,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "crossing_barriers",
-            "question_version": "2.0.0",
+            "question_version": "3.0.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -247,17 +190,43 @@
                 "text": "Kerb ramp missing, blocked or broken",
                 "value": "kerb_ramp_problem",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk",
+                          "wheelchair"
+                        ]
+                      }
+                    },
+                    {
+                      "element.kerb_height": [
+                        null,
+                        "raised"
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "Steps or stairs",
-                "value": "steps_or_stairs"
+                "value": "steps_or_stairs",
+                "show_if": {
+                  "$any": [
+                    {
+                      "element.step_present": [
+                        null,
+                        "yes"
+                      ]
+                    },
+                    {
+                      "element.crossing_type": [
+                        null,
+                        "underpass_or_overpass"
+                      ]
+                    }
+                  ]
+                }
               },
               {
                 "text": "Steep ramp",
@@ -267,95 +236,166 @@
                 "text": "Lift or escalator out of order",
                 "value": "lift_or_escalator_broken",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "zebra_small_street",
-                      "zebra_avenue",
-                      "signal",
-                      "signal_with_island",
-                      "tram_tracks",
-                      "unmarked"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "zebra_small_street",
+                          "zebra_avenue",
+                          "signal",
+                          "signal_with_island",
+                          "tram_tracks",
+                          "unmarked"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "No tactile path",
                 "value": "no_tactile_path",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk"
+                        ]
+                      }
+                    },
+                    {
+                      "element.tactile_paving": [
+                        null,
+                        "no"
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "Tactile path there, but badly laid",
                 "value": "tactile_path_badly_laid",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk"
+                        ]
+                      }
+                    },
+                    {
+                      "element.tactile_paving": [
+                        null,
+                        "yes"
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "Traffic lights without sound",
                 "value": "signal_without_sound",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk"
-                    ]
-                  },
-                  "crossing_type": {
-                    "not": [
-                      "zebra_small_street",
-                      "zebra_avenue",
-                      "underpass_or_overpass",
-                      "unmarked"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "$all": [
+                        {
+                          "report_mode": {
+                            "in": [
+                              "walk"
+                            ]
+                          }
+                        },
+                        {
+                          "$any": [
+                            {
+                              "element.crossing_type": null
+                            },
+                            {
+                              "element.crossing_type": {
+                                "not": [
+                                  "zebra_small_street",
+                                  "zebra_avenue",
+                                  "underpass_or_overpass",
+                                  "unmarked"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "element.sound_signal": [
+                        null,
+                        "no"
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "Cars on the crossing",
                 "value": "cars_on_crossing",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass",
-                      "unmarked"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass",
+                          "unmarked"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Faded markings",
                 "value": "faded_markings",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass",
-                      "unmarked"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass",
+                          "unmarked"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Green light too short",
                 "value": "green_too_short",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "zebra_small_street",
-                      "zebra_avenue",
-                      "underpass_or_overpass",
-                      "unmarked"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "zebra_small_street",
+                          "zebra_avenue",
+                          "underpass_or_overpass",
+                          "unmarked"
+                        ]
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -372,7 +412,7 @@
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
-              "crossing_type": {
+              "element.crossing_type": {
                 "not": [
                   "zebra_small_street",
                   "zebra_avenue",
@@ -404,17 +444,24 @@
             "checks_inline": false,
             "required": true,
             "question_id": "drivers_stop",
-            "question_version": "1.0.0",
+            "question_version": "1.1.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
-              "crossing_type": {
-                "not": [
-                  "signal",
-                  "signal_with_island",
-                  "underpass_or_overpass"
-                ]
-              }
+              "$any": [
+                {
+                  "element.crossing_type": null
+                },
+                {
+                  "element.crossing_type": {
+                    "not": [
+                      "signal",
+                      "signal_with_island",
+                      "underpass_or_overpass"
+                    ]
+                  }
+                }
+              ]
             },
             "options": [
               {
@@ -438,15 +485,22 @@
             "checks_inline": false,
             "required": true,
             "question_id": "vehicle_visibility",
-            "question_version": "1.0.0",
+            "question_version": "1.1.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
-              "crossing_type": {
-                "not": [
-                  "underpass_or_overpass"
-                ]
-              }
+              "$any": [
+                {
+                  "element.crossing_type": null
+                },
+                {
+                  "element.crossing_type": {
+                    "not": [
+                      "underpass_or_overpass"
+                    ]
+                  }
+                }
+              ]
             },
             "options": [
               {
@@ -519,13 +573,7 @@
                 "value": "no_alternative"
               }
             ]
-          }
-        ]
-      },
-      {
-        "title": "How you feel here",
-        "backgroundColor": "#f0f0f0",
-        "questions": [
+          },
           {
             "text": "How do you feel here?",
             "answer_key": "place_feeling",
@@ -598,7 +646,7 @@
             "checks_inline": false,
             "required": true,
             "question_id": "unsafe_reasons",
-            "question_version": "2.0.0",
+            "question_version": "2.1.0",
             "privacy_classification": "heightened_personal",
             "add_prefer_not_to_say": true,
             "show_if": {
@@ -641,82 +689,136 @@
                 "text": "Fast cars",
                 "value": "fast_cars",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Too many cars",
                 "value": "too_many_cars",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Drivers do not stop",
                 "value": "drivers_do_not_stop",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "I cannot see vehicles coming",
                 "value": "cannot_see_vehicles",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass"
+                        ]
+                      }
+                    }
+                  ]
                 }
               },
               {
                 "text": "Vehicles pass close to me",
                 "value": "close_passing",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "walk",
-                      "wheelchair",
-                      "bike",
-                      "escooter",
-                      "motorcycle"
-                    ]
-                  },
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "walk",
+                          "wheelchair",
+                          "bike",
+                          "escooter",
+                          "motorcycle"
+                        ]
+                      }
+                    },
+                    {
+                      "$any": [
+                        {
+                          "element.crossing_type": null
+                        },
+                        {
+                          "element.crossing_type": {
+                            "not": [
+                              "underpass_or_overpass"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
                 "text": "Car doors opening",
                 "value": "car_doors",
                 "show_if": {
-                  "report_mode": {
-                    "in": [
-                      "bike",
-                      "escooter",
-                      "motorcycle"
-                    ]
-                  },
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$all": [
+                    {
+                      "report_mode": {
+                        "in": [
+                          "bike",
+                          "escooter",
+                          "motorcycle"
+                        ]
+                      }
+                    },
+                    {
+                      "$any": [
+                        {
+                          "element.crossing_type": null
+                        },
+                        {
+                          "element.crossing_type": {
+                            "not": [
+                              "underpass_or_overpass"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               },
               {
@@ -735,11 +837,18 @@
                 "text": "It is not clear who goes first",
                 "value": "unclear_priority",
                 "show_if": {
-                  "crossing_type": {
-                    "not": [
-                      "underpass_or_overpass"
-                    ]
-                  }
+                  "$any": [
+                    {
+                      "element.crossing_type": null
+                    },
+                    {
+                      "element.crossing_type": {
+                        "not": [
+                          "underpass_or_overpass"
+                        ]
+                      }
+                    }
+                  ]
                 }
               }
             ],
@@ -748,7 +857,7 @@
         ]
       },
       {
-        "title": "What you would change",
+        "title": "What you would improve",
         "backgroundColor": "#f0f0f0",
         "questions": [
           {
@@ -1097,7 +1206,6 @@
     "en": {
       "#Street Connection Assessment – User Friendly": "Assess a crossing",
       "#Crossroads with zebra crossings and a check mark": "Crossroads with zebra crossings and a check mark",
-      "#How you cross here": "How you cross here",
       "#Which way of getting around do you want to talk about?": "Which way of getting around do you want to talk about?",
       "#On foot": "On foot",
       "#In a wheelchair": "In a wheelchair",
@@ -1115,16 +1223,6 @@
       "#Every month": "Every month",
       "#Rarely": "Rarely",
       "#This is the first time": "This is the first time",
-      "#This crossing": "This crossing",
-      "#What kind of crossing is this?": "What kind of crossing is this?",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "We suggest the kind of crossing from the map: confirm it or change it.",
-      "#Zebra crossing without traffic lights on a small street": "Zebra crossing without traffic lights on a small street",
-      "#Zebra crossing without traffic lights on an avenue": "Zebra crossing without traffic lights on an avenue",
-      "#Traffic lights": "Traffic lights",
-      "#Traffic lights with an island in the middle": "Traffic lights with an island in the middle",
-      "#Crossing over tram tracks": "Crossing over tram tracks",
-      "#Underpass or footbridge": "Underpass or footbridge",
-      "#Junction without a zebra crossing": "Junction without a zebra crossing",
       "#Can you cross here?": "Can you cross here?",
       "#Yes": "Yes",
       "#With difficulty": "With difficulty",
@@ -1156,7 +1254,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "Do you cross here because you like it or because you have no alternative?",
       "#I like it": "I like it",
       "#I have no alternative": "I have no alternative",
-      "#How you feel here": "How you feel here",
       "#How do you feel here?": "How do you feel here?",
       "#At ease": "At ease",
       "#Not very safe": "Not very safe",
@@ -1183,7 +1280,6 @@
       "#Car doors opening": "Car doors opening",
       "#Bikes or e-scooters on the sidewalk": "Bikes or e-scooters on the sidewalk",
       "#It is not clear who goes first": "It is not clear who goes first",
-      "#What you would change": "What you would change",
       "#What would you fix first?": "What would you fix first?",
       "#Nothing": "Nothing",
       "#Anything else you want to add?": "Anything else you want to add?",
@@ -1196,12 +1292,13 @@
       "#Very urgent": "Very urgent",
       "#Tactile path there, but badly laid": "Tactile path there, but badly laid",
       "#No, I cannot": "No, I cannot",
-      "#I could, but I avoid it": "I could, but I avoid it"
+      "#I could, but I avoid it": "I could, but I avoid it",
+      "#How you find it here": "How you find it here",
+      "#What you would improve": "What you would improve"
     },
     "it": {
       "#Street Connection Assessment – User Friendly": "Valutazione di un attraversamento",
       "#Crossroads with zebra crossings and a check mark": "Incrocio con strisce pedonali e un segno di spunta",
-      "#How you cross here": "Come attraversi qui",
       "#Which way of getting around do you want to talk about?": "Di quale modo di spostarti vuoi parlare?",
       "#On foot": "A piedi",
       "#In a wheelchair": "In carrozzina",
@@ -1219,16 +1316,6 @@
       "#Every month": "Ogni mese",
       "#Rarely": "Raramente",
       "#This is the first time": "È la prima volta",
-      "#This crossing": "Questo attraversamento",
-      "#What kind of crossing is this?": "Che attraversamento è?",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "Ti proponiamo il tipo di attraversamento dalla mappa: confermalo o cambialo.",
-      "#Zebra crossing without traffic lights on a small street": "Strisce senza semaforo su una strada piccola",
-      "#Zebra crossing without traffic lights on an avenue": "Strisce senza semaforo su un viale",
-      "#Traffic lights": "Semaforo",
-      "#Traffic lights with an island in the middle": "Semaforo con isola in mezzo",
-      "#Crossing over tram tracks": "Con binari del tram",
-      "#Underpass or footbridge": "Sottopasso o sovrappasso",
-      "#Junction without a zebra crossing": "Incrocio senza strisce",
       "#Can you cross here?": "Riesci ad attraversare?",
       "#Yes": "Sì",
       "#With difficulty": "Con fatica",
@@ -1260,7 +1347,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "Attraversi qui perché ti va o perché non hai alternative?",
       "#I like it": "Mi va",
       "#I have no alternative": "Non ho alternative",
-      "#How you feel here": "Come ti senti qui",
       "#How do you feel here?": "Come ti senti qui?",
       "#At ease": "A mio agio",
       "#Not very safe": "Poco al sicuro",
@@ -1287,7 +1373,6 @@
       "#Car doors opening": "Portiere che si aprono",
       "#Bikes or e-scooters on the sidewalk": "Bici o monopattini sul marciapiede",
       "#It is not clear who goes first": "Non si capisce chi deve passare",
-      "#What you would change": "Cosa cambieresti",
       "#What would you fix first?": "Cosa sistemeresti per primo?",
       "#Nothing": "Niente",
       "#Anything else you want to add?": "Vuoi aggiungere altro?",
@@ -1300,12 +1385,13 @@
       "#Very urgent": "Molto urgente",
       "#Tactile path there, but badly laid": "Il percorso tattile c'è, ma è posato male",
       "#No, I cannot": "No, non riesco",
-      "#I could, but I avoid it": "Potrei, ma lo evito"
+      "#I could, but I avoid it": "Potrei, ma lo evito",
+      "#How you find it here": "Come ti trovi qui",
+      "#What you would improve": "Cosa miglioreresti"
     },
     "fr": {
       "#Street Connection Assessment – User Friendly": "Évaluer une traversée",
       "#Crossroads with zebra crossings and a check mark": "Carrefour avec passages piétons et une coche",
-      "#How you cross here": "Comment vous traversez ici",
       "#Which way of getting around do you want to talk about?": "De quel mode de déplacement voulez-vous parler ?",
       "#On foot": "À pied",
       "#In a wheelchair": "En fauteuil roulant",
@@ -1323,16 +1409,6 @@
       "#Every month": "Chaque mois",
       "#Rarely": "Rarement",
       "#This is the first time": "C’est la première fois",
-      "#This crossing": "Cette traversée",
-      "#What kind of crossing is this?": "De quel type de traversée s'agit-il ?",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "Nous vous proposons le type de traversée d'après la carte : confirmez-le ou modifiez-le.",
-      "#Zebra crossing without traffic lights on a small street": "Passage piéton sans feux sur une petite rue",
-      "#Zebra crossing without traffic lights on an avenue": "Passage piéton sans feux sur une avenue",
-      "#Traffic lights": "Feux",
-      "#Traffic lights with an island in the middle": "Feux avec un îlot au milieu",
-      "#Crossing over tram tracks": "Traversée de voies de tram",
-      "#Underpass or footbridge": "Passage souterrain ou passerelle",
-      "#Junction without a zebra crossing": "Carrefour sans passage piéton",
       "#Can you cross here?": "Arrivez-vous à traverser ici ?",
       "#Yes": "Oui",
       "#With difficulty": "Avec difficulté",
@@ -1364,7 +1440,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "Traversez-vous ici parce que cela vous plaît ou parce que vous n'avez pas d'autre choix ?",
       "#I like it": "Cela me plaît",
       "#I have no alternative": "Je n'ai pas d'autre choix",
-      "#How you feel here": "Comment vous vous sentez ici",
       "#How do you feel here?": "Comment vous sentez-vous ici ?",
       "#At ease": "À l'aise",
       "#Not very safe": "Peu en sécurité",
@@ -1391,7 +1466,6 @@
       "#Car doors opening": "Portières qui s'ouvrent",
       "#Bikes or e-scooters on the sidewalk": "Vélos ou trottinettes sur le trottoir",
       "#It is not clear who goes first": "On ne sait pas qui doit passer en premier",
-      "#What you would change": "Ce que vous changeriez",
       "#What would you fix first?": "Que faudrait-il arranger en premier ?",
       "#Nothing": "Rien",
       "#Anything else you want to add?": "Souhaitez-vous ajouter autre chose ?",
@@ -1404,12 +1478,13 @@
       "#Very urgent": "Très urgent",
       "#Tactile path there, but badly laid": "Il y a une bande de guidage au sol, mais elle est mal posée",
       "#No, I cannot": "Non, je n'y arrive pas",
-      "#I could, but I avoid it": "Je pourrais, mais j'évite"
+      "#I could, but I avoid it": "Je pourrais, mais j'évite",
+      "#How you find it here": "Comment vous vous trouvez ici",
+      "#What you would improve": "Ce que vous amélioreriez"
     },
     "de": {
       "#Street Connection Assessment – User Friendly": "Eine Querung bewerten",
       "#Crossroads with zebra crossings and a check mark": "Kreuzung mit Zebrastreifen und einem Häkchen",
-      "#How you cross here": "Wie Sie hier die Straße überqueren",
       "#Which way of getting around do you want to talk about?": "Über welche Art der Fortbewegung möchten Sie sprechen?",
       "#On foot": "Zu Fuß",
       "#In a wheelchair": "Im Rollstuhl",
@@ -1427,16 +1502,6 @@
       "#Every month": "Jeden Monat",
       "#Rarely": "Selten",
       "#This is the first time": "Das ist das erste Mal",
-      "#This crossing": "Dieser Übergang",
-      "#What kind of crossing is this?": "Was für ein Übergang ist das?",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "Wir schlagen die Art des Übergangs anhand der Karte vor: Bestätigen oder ändern Sie sie.",
-      "#Zebra crossing without traffic lights on a small street": "Zebrastreifen ohne Ampel an einer kleinen Straße",
-      "#Zebra crossing without traffic lights on an avenue": "Zebrastreifen ohne Ampel an einer breiten Straße",
-      "#Traffic lights": "Ampel",
-      "#Traffic lights with an island in the middle": "Ampel mit Mittelinsel",
-      "#Crossing over tram tracks": "Übergang über Straßenbahngleise",
-      "#Underpass or footbridge": "Unterführung oder Fußgängerbrücke",
-      "#Junction without a zebra crossing": "Kreuzung ohne Zebrastreifen",
       "#Can you cross here?": "Kommen Sie hier über die Straße?",
       "#Yes": "Ja",
       "#With difficulty": "Mit Mühe",
@@ -1468,7 +1533,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "Überqueren Sie hier, weil Sie es gern tun oder weil Sie keine andere Wahl haben?",
       "#I like it": "Ich tue es gern",
       "#I have no alternative": "Ich habe keine andere Wahl",
-      "#How you feel here": "Wie Sie sich hier fühlen",
       "#How do you feel here?": "Wie fühlen Sie sich hier?",
       "#At ease": "Wohl",
       "#Not very safe": "Eher unsicher",
@@ -1495,7 +1559,6 @@
       "#Car doors opening": "Autotüren, die aufgehen",
       "#Bikes or e-scooters on the sidewalk": "Fahrräder oder E-Scooter auf dem Gehweg",
       "#It is not clear who goes first": "Unklar, wer zuerst gehen oder fahren darf",
-      "#What you would change": "Was Sie ändern würden",
       "#What would you fix first?": "Was würden Sie zuerst in Ordnung bringen?",
       "#Nothing": "Nichts",
       "#Anything else you want to add?": "Möchten Sie noch etwas hinzufügen?",
@@ -1508,12 +1571,13 @@
       "#Very urgent": "Sehr dringend",
       "#Tactile path there, but badly laid": "Leitstreifen für Blinde vorhanden, aber falsch verlegt",
       "#No, I cannot": "Nein, ich schaffe es nicht",
-      "#I could, but I avoid it": "Ich könnte, aber ich vermeide es"
+      "#I could, but I avoid it": "Ich könnte, aber ich vermeide es",
+      "#How you find it here": "Wie Sie es hier erleben",
+      "#What you would improve": "Was Sie verbessern würden"
     },
     "tr": {
       "#Street Connection Assessment – User Friendly": "Bir geçidi değerlendirin",
       "#Crossroads with zebra crossings and a check mark": "Yaya geçitleri ve onay işareti olan kavşak",
-      "#How you cross here": "Buradan karşıya nasıl geçiyorsunuz",
       "#Which way of getting around do you want to talk about?": "Hangi ulaşım şekli hakkında konuşmak istersiniz?",
       "#On foot": "Yürüyerek",
       "#In a wheelchair": "Tekerlekli sandalyeyle",
@@ -1531,16 +1595,6 @@
       "#Every month": "Her ay",
       "#Rarely": "Nadiren",
       "#This is the first time": "Bu ilk kez",
-      "#This crossing": "Bu geçit",
-      "#What kind of crossing is this?": "Burası nasıl bir geçit?",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "Geçit türünü haritadan öneriyoruz: onaylayın veya değiştirin.",
-      "#Zebra crossing without traffic lights on a small street": "Küçük bir sokakta ışıksız yaya geçidi",
-      "#Zebra crossing without traffic lights on an avenue": "Bir caddede ışıksız yaya geçidi",
-      "#Traffic lights": "Trafik ışığı",
-      "#Traffic lights with an island in the middle": "Ortasında yaya adası olan trafik ışığı",
-      "#Crossing over tram tracks": "Tramvay raylarının üzerinden geçit",
-      "#Underpass or footbridge": "Alt geçit veya üst geçit",
-      "#Junction without a zebra crossing": "Yaya geçidi olmayan kavşak",
       "#Can you cross here?": "Buradan karşıya geçebiliyor musunuz?",
       "#Yes": "Evet",
       "#With difficulty": "Zorlukla",
@@ -1572,7 +1626,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "Buradan sevdiğiniz için mi, yoksa başka seçeneğiniz olmadığı için mi karşıya geçiyorsunuz?",
       "#I like it": "Seviyorum",
       "#I have no alternative": "Başka seçeneğim yok",
-      "#How you feel here": "Burada nasıl hissediyorsunuz",
       "#How do you feel here?": "Burada kendinizi nasıl hissediyorsunuz?",
       "#At ease": "Rahat",
       "#Not very safe": "Pek güvende değil",
@@ -1599,7 +1652,6 @@
       "#Car doors opening": "Açılan araba kapıları",
       "#Bikes or e-scooters on the sidewalk": "Kaldırımda bisiklet veya elektrikli scooter",
       "#It is not clear who goes first": "Önce kimin geçeceği belli değil",
-      "#What you would change": "Neyi değiştirirdiniz",
       "#What would you fix first?": "İlk önce neyi düzeltirdiniz?",
       "#Nothing": "Hiçbir şey",
       "#Anything else you want to add?": "Eklemek istediğiniz başka bir şey var mı?",
@@ -1612,12 +1664,13 @@
       "#Very urgent": "Çok acil",
       "#Tactile path there, but badly laid": "Kabartmalı yol var ama yanlış döşenmiş",
       "#No, I cannot": "Hayır, yapamıyorum",
-      "#I could, but I avoid it": "Yapabilirim ama kaçınıyorum"
+      "#I could, but I avoid it": "Yapabilirim ama kaçınıyorum",
+      "#How you find it here": "Burayı nasıl buluyorsunuz",
+      "#What you would improve": "Neyi iyileştirirdiniz"
     },
     "fa": {
       "#Street Connection Assessment – User Friendly": "ارزیابی یک گذرگاه",
       "#Crossroads with zebra crossings and a check mark": "چهارراه با خط‌کشی عابر پیاده و علامت تیک",
-      "#How you cross here": "چطور اینجا از خیابان رد می‌شوید",
       "#Which way of getting around do you want to talk about?": "درباره کدام شیوه رفت‌وآمد می‌خواهید صحبت کنید؟",
       "#On foot": "پیاده",
       "#In a wheelchair": "با ویلچر",
@@ -1635,16 +1688,6 @@
       "#Every month": "هر ماه",
       "#Rarely": "به‌ندرت",
       "#This is the first time": "این نخستین بار است",
-      "#This crossing": "این گذرگاه پیاده",
-      "#What kind of crossing is this?": "این چه نوع گذرگاهی است؟",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "نوع گذرگاه را از روی نقشه پیشنهاد می‌کنیم: آن را تأیید کنید یا تغییر دهید.",
-      "#Zebra crossing without traffic lights on a small street": "خط‌کشی عابر پیاده بدون چراغ راهنمایی در خیابان کوچک",
-      "#Zebra crossing without traffic lights on an avenue": "خط‌کشی عابر پیاده بدون چراغ راهنمایی در خیابان بزرگ",
-      "#Traffic lights": "چراغ راهنمایی",
-      "#Traffic lights with an island in the middle": "چراغ راهنمایی با جزیره وسط خیابان",
-      "#Crossing over tram tracks": "گذرگاه روی ریل تراموا",
-      "#Underpass or footbridge": "زیرگذر یا پل عابر پیاده",
-      "#Junction without a zebra crossing": "تقاطع بدون خط‌کشی عابر پیاده",
       "#Can you cross here?": "می‌توانید اینجا از خیابان رد شوید؟",
       "#Yes": "بله",
       "#With difficulty": "به‌سختی",
@@ -1676,7 +1719,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "اینجا از خیابان رد می‌شوید چون دوست دارید یا چون راه دیگری ندارید؟",
       "#I like it": "دوست دارم",
       "#I have no alternative": "راه دیگری ندارم",
-      "#How you feel here": "اینجا چه حسی دارید",
       "#How do you feel here?": "اینجا چه حسی دارید؟",
       "#At ease": "راحت",
       "#Not very safe": "چندان امن نیست",
@@ -1703,7 +1745,6 @@
       "#Car doors opening": "باز شدن در ماشین‌ها",
       "#Bikes or e-scooters on the sidewalk": "دوچرخه یا اسکوتر برقی در پیاده‌رو",
       "#It is not clear who goes first": "معلوم نیست اول چه کسی باید برود",
-      "#What you would change": "چه چیزی را تغییر می‌دادید",
       "#What would you fix first?": "اول چه چیزی را درست می‌کردید؟",
       "#Nothing": "هیچ‌چیز",
       "#Anything else you want to add?": "آیا می‌خواهید چیز دیگری اضافه کنید؟",
@@ -1716,12 +1757,13 @@
       "#Very urgent": "بسیار فوری",
       "#Tactile path there, but badly laid": "مسیر ویژه نابینایان هست، اما بد نصب شده",
       "#No, I cannot": "نه، نمی‌توانم",
-      "#I could, but I avoid it": "می‌توانم، اما از آن پرهیز می‌کنم"
+      "#I could, but I avoid it": "می‌توانم، اما از آن پرهیز می‌کنم",
+      "#How you find it here": "تجربه شما از اینجا",
+      "#What you would improve": "چه چیزی را بهتر می‌کردید"
     },
     "hu": {
       "#Street Connection Assessment – User Friendly": "Egy átkelőhely értékelése",
       "#Crossroads with zebra crossings and a check mark": "Kereszteződés zebrákkal és egy pipával",
-      "#How you cross here": "Hogyan kel át itt",
       "#Which way of getting around do you want to talk about?": "Melyik közlekedési módról szeretne beszélni?",
       "#On foot": "Gyalog",
       "#In a wheelchair": "Kerekesszékkel",
@@ -1739,16 +1781,6 @@
       "#Every month": "Havonta",
       "#Rarely": "Ritkán",
       "#This is the first time": "Most járok itt először",
-      "#This crossing": "Ez az átkelő",
-      "#What kind of crossing is this?": "Milyen átkelő ez?",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "A térkép alapján javaslunk egy átkelőtípust: fogadja el, vagy módosítsa.",
-      "#Zebra crossing without traffic lights on a small street": "Zebra lámpa nélkül, kis utcán",
-      "#Zebra crossing without traffic lights on an avenue": "Zebra lámpa nélkül, sugárúton",
-      "#Traffic lights": "Jelzőlámpa",
-      "#Traffic lights with an island in the middle": "Jelzőlámpa, középen járdaszigettel",
-      "#Crossing over tram tracks": "Átkelő villamossíneken át",
-      "#Underpass or footbridge": "Aluljáró vagy gyalogoshíd",
-      "#Junction without a zebra crossing": "Kereszteződés zebra nélkül",
       "#Can you cross here?": "Át tud itt kelni?",
       "#Yes": "Igen",
       "#With difficulty": "Nehezen",
@@ -1780,7 +1812,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "Azért kel át itt, mert szereti, vagy mert nincs más lehetősége?",
       "#I like it": "Szeretem",
       "#I have no alternative": "Nincs más lehetőségem",
-      "#How you feel here": "Hogyan érzi magát itt",
       "#How do you feel here?": "Hogyan érzi magát itt?",
       "#At ease": "Nyugodtan",
       "#Not very safe": "Kevéssé biztonságban",
@@ -1807,7 +1838,6 @@
       "#Car doors opening": "Kinyíló autóajtók",
       "#Bikes or e-scooters on the sidewalk": "Kerékpárok vagy elektromos rollerek a járdán",
       "#It is not clear who goes first": "Nem világos, kinek van elsőbbsége",
-      "#What you would change": "Min változtatna",
       "#What would you fix first?": "Mit javítana meg először?",
       "#Nothing": "Semmi",
       "#Anything else you want to add?": "Szeretne még valamit hozzátenni?",
@@ -1820,12 +1850,13 @@
       "#Very urgent": "Nagyon sürgős",
       "#Tactile path there, but badly laid": "Van vakvezető sáv, de rosszul van lerakva",
       "#No, I cannot": "Nem, nem tudok",
-      "#I could, but I avoid it": "Tudnék, de kerülöm"
+      "#I could, but I avoid it": "Tudnék, de kerülöm",
+      "#How you find it here": "Hogyan érzi itt magát",
+      "#What you would improve": "Min javítana"
     },
     "ar": {
       "#Street Connection Assessment – User Friendly": "تقييم معبر",
       "#Crossroads with zebra crossings and a check mark": "تقاطع مع ممرات مشاة وعلامة صح",
-      "#How you cross here": "طريقة عبورك هنا",
       "#Which way of getting around do you want to talk about?": "ما وسيلة التنقل التي يهمّك الحديث عنها؟",
       "#On foot": "مشياً",
       "#In a wheelchair": "بكرسي متحرك",
@@ -1843,16 +1874,6 @@
       "#Every month": "كل شهر",
       "#Rarely": "نادرًا",
       "#This is the first time": "هذه هي المرة الأولى",
-      "#This crossing": "هذا المعبر",
-      "#What kind of crossing is this?": "ما نوع هذا المعبر؟",
-      "#We suggest the kind of crossing from the map: confirm it or change it.": "نقترح نوع المعبر من الخريطة: يمكنك تأكيده أو تغييره.",
-      "#Zebra crossing without traffic lights on a small street": "خطوط مشاة بلا إشارة ضوئية في شارع صغير",
-      "#Zebra crossing without traffic lights on an avenue": "خطوط مشاة بلا إشارة ضوئية في شارع واسع",
-      "#Traffic lights": "إشارة ضوئية",
-      "#Traffic lights with an island in the middle": "إشارة ضوئية مع جزيرة في الوسط",
-      "#Crossing over tram tracks": "معبر فوق سكة الترام",
-      "#Underpass or footbridge": "نفق أو جسر للمشاة",
-      "#Junction without a zebra crossing": "تقاطع بلا خطوط مشاة",
       "#Can you cross here?": "هل يمكنك العبور هنا؟",
       "#Yes": "نعم",
       "#With difficulty": "بصعوبة",
@@ -1884,7 +1905,6 @@
       "#Do you cross here because you like it or because you have no alternative?": "هل عبورك هنا لأنه يعجبك أم لأنه لا بديل لديك؟",
       "#I like it": "يعجبني",
       "#I have no alternative": "لا بديل لدي",
-      "#How you feel here": "شعورك هنا",
       "#How do you feel here?": "ما شعورك هنا؟",
       "#At ease": "بارتياح",
       "#Not very safe": "لا أشعر بالأمان كثيرًا",
@@ -1911,7 +1931,6 @@
       "#Car doors opening": "أبواب سيارات تُفتح",
       "#Bikes or e-scooters on the sidewalk": "دراجات أو سكوترات كهربائية على الرصيف",
       "#It is not clear who goes first": "ليس واضحاً من يمر أولاً",
-      "#What you would change": "ما الذي يجب تغييره برأيك",
       "#What would you fix first?": "ما الذي يجب إصلاحه أولاً برأيك؟",
       "#Nothing": "لا شيء",
       "#Anything else you want to add?": "هل من شيء آخر يمكن إضافته؟",
@@ -1924,7 +1943,9 @@
       "#Very urgent": "عاجل جدًا",
       "#Tactile path there, but badly laid": "يوجد مسار لمسي للمكفوفين، لكنه مركّب بشكل خاطئ",
       "#No, I cannot": "لا، لا أستطيع",
-      "#I could, but I avoid it": "أستطيع، لكنني أتجنب ذلك"
+      "#I could, but I avoid it": "أستطيع، لكنني أتجنب ذلك",
+      "#How you find it here": "كيف تجد هذا المكان",
+      "#What you would improve": "ما الذي تود تحسينه"
     }
   },
   "id": "Street Connection",
