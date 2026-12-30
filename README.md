@@ -59,6 +59,10 @@ The intended structure is:
 ```text
 smarturbanity-configuration/
 │
+├── base/              published copy from PlanEasy, never edited here
+│   ├── defaults.json
+│   └── definitions/
+│
 ├── definitions/
 │   └── ...
 │
@@ -137,8 +141,8 @@ the consent version, withdrawal contact and age limit.
 
 Adopt this revision with the CityMaaS reader that supports `application_config`, `parts`,
 embedded `datasets` and code-owned defaults. Readers that expect the former
-`base.json` or `manifests/` cannot consume this layout. The spatial server must
-receive the same code-owned defaults separately from this repository. This branch
+`base.json` or `manifests/` cannot consume this layout. The spatial server reads
+the same code-owned defaults from the published copy in `base/`. This branch
 does not update or deploy either consumer.
 
 ## Shared definitions
@@ -147,9 +151,18 @@ does not update or deploy either consumer.
 
 The base SmartUrbanity catalogue (service, access point, supporting element, opportunity and
 social function types, mobility modes, user types and the mappings between them) ships with
-CityMaaS in `Projects/SmartUrbanity/Configuration/definitions/`, so the applications show it even
+PlanEasy, in the accessibility base, so the applications show it even
 without this repository. A pilot changes it only through its own dataset files, as Rome does with
 `pilots/rome/services.json` for its service subtypes, rather than duplicating the catalogue.
+
+## Published copy of the accessibility base
+
+`base/` holds a copy of two things PlanEasy owns: the defaults of the SmartUrbanity applications
+(`base/defaults.json`) and the catalogue of the accessibility base (`base/definitions/`). It is there for
+servers that run without PlanEasy, such as the spatial database server, which read it from this repository
+like the pilots. The applications do not read it. Never edit it here: change the files in PlanEasy and
+run `npm run agent -- smarturbanity:publish-base -- --configuration <this checkout>` there;
+`base/manifest.json` names the PlanEasy file and the checksum of every copied file.
 
 `definitions/question_review_tags.json` holds the tags reviewers give each question in the CityMaaS Admin Portal Question review, besides status and priority:
 

@@ -1,0 +1,912 @@
+{
+  "version": "0.1.0",
+  "website_url": {
+    "dev": "https://experimental-website.wemolab.eu/",
+    "test": "https://experimental-website.wemolab.eu/",
+    "prod": "https://www.smarturbanity.com/"
+  },
+  "update_each_click": true,
+  "kpis": {
+    "default_area": "opportunity_coverage"
+  },
+  "mode_selection": [
+    "walk",
+    "transit"
+  ],
+  "default_mode": "walk",
+  "questionnaires": {
+    "consent": {
+      "consent_id": "smarturbanity_research_consent",
+      "version": "1.0.0-draft",
+      "consent": {
+        "text": "I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research."
+      },
+      "email": {"enabled": true},
+      "participant_code_destination": {
+        "type": "database",
+        "server": "participant_code_address",
+        "path": "/v1/participant-code"
+      },
+      "languages": {
+        "en": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research."
+        },
+        "it": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Ho letto l'informativa sulla privacy di SmartUrbanity e accetto che le mie risposte siano raccolte in forma pseudonima e usate solo per la ricerca SmartUrbanity."
+        },
+        "fa": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "اطلاعیه حریم خصوصی SmartUrbanity را خوانده‌ام و موافقم که پاسخ‌هایم به صورت مستعار جمع‌آوری شوند و فقط برای پژوهش SmartUrbanity استفاده شوند."
+        },
+        "fr": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "J'ai lu l'avis de confidentialité de SmartUrbanity et j'accepte que mes réponses soient recueillies sous forme pseudonymisée et utilisées uniquement pour la recherche SmartUrbanity."
+        },
+        "de": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Ich habe die Datenschutzhinweise von SmartUrbanity gelesen und bin damit einverstanden, dass meine Antworten pseudonymisiert erhoben und ausschließlich für die SmartUrbanity-Forschung verwendet werden."
+        },
+        "tr": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "SmartUrbanity gizlilik bildirimini okudum ve yanıtlarımın takma adlı biçimde toplanmasını ve yalnızca SmartUrbanity araştırması için kullanılmasını kabul ediyorum."
+        },
+        "hu": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Elolvastam a SmartUrbanity adatvédelmi tájékoztatóját, és hozzájárulok, hogy válaszaimat álnevesített formában gyűjtsék, és kizárólag a SmartUrbanity kutatáshoz használják fel."
+        },
+        "ar": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "لقد قرأت إشعار الخصوصية الخاص بـ SmartUrbanity وأوافق على جمع إجاباتي بصيغة مستعارة واستخدامها فقط لأغراض بحث SmartUrbanity."
+        },
+        "pl": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Zapoznałem(-am) się z informacją o ochronie prywatności SmartUrbanity i zgadzam się, aby moje odpowiedzi były zbierane w formie pseudonimizowanej i wykorzystywane wyłącznie do badań SmartUrbanity."
+        },
+        "da": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Jeg har læst SmartUrbanitys privatlivspolitik og accepterer, at mine svar indsamles i pseudonymiseret form og kun bruges til SmartUrbanity-forskningen."
+        },
+        "lb": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Ech hunn d'Dateschutzerklärung vu SmartUrbanity gelies an ech sinn d'accord, datt meng Äntwerten a pseudonymiséierter Form gesammelt a just fir d'SmartUrbanity-Fuerschung benotzt ginn."
+        },
+        "nl": {
+          "#I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research.": "Ik heb de privacyverklaring van SmartUrbanity gelezen en ga ermee akkoord dat mijn antwoorden in gepseudonimiseerde vorm worden verzameld en alleen worden gebruikt voor het SmartUrbanity-onderzoek."
+        }
+      }
+    }
+  },
+  "accessibility_thresholds": {
+    "time_minutes": {
+      "5_min": 5,
+      "15_min": 15,
+      "30_min": 30,
+      "60_min": 60
+    },
+    "distance_meters": {
+      "max_limit_300_m": 300,
+      "max_limit_800_m": 800,
+      "max_limit_1400_m": 1400,
+      "max_limit_2400_m": 2400,
+      "max_limit_3500_m": 3500,
+      "max_limit_7000_m": 7000
+    },
+    "defaults": {
+      "time": "15_min",
+      "distance": "max_limit_800_m"
+    }
+  },
+  "routing": {
+    "place_tree_priority": 100,
+    "atlas_yield_delay_ms": 0
+  },
+  "data_model": {
+    "runtime": {
+      "source": "server"
+    },
+    "study_area": {
+      "minimum_area_overlap_ratio": 0.5
+    },
+    "default_area_group_id": "neighbourhoods",
+    "area_groups": {
+      "neighbourhoods": {
+        "name": "Neighbourhoods",
+        "order": 10,
+        "view": "access_inspector",
+        "icon": "bi-map",
+        "source_layers": [
+          "su_areas"
+        ]
+      },
+      "study_areas": {
+        "name": "Study area",
+        "order": 20,
+        "view": "access_inspector",
+        "icon": "bi-bounding-box",
+        "selectable": false,
+        "source_layers": [
+          "su_study_areas"
+        ]
+      },
+      "h3": {
+        "name": "H3 cells",
+        "order": 40,
+        "view": "access_inspector",
+        "icon": "bi-hexagon",
+        "source": "server",
+        "resolution": 9,
+        "source_layers": [
+          "su_hexagons"
+        ]
+      }
+    },
+    "centers": {
+      "source_layers": [
+        "analytical_centers",
+        "accessible_origins"
+      ],
+      "id_property": "id",
+      "name_property": "name",
+      "center_weight_property": "center_weight",
+      "population_property": null
+    },
+    "segments": {
+      "source_collections": [
+        "links"
+      ]
+    },
+    "connections": {
+      "source_layers": [],
+      "connection_type_property": "connection_type"
+    },
+    "public_transport": {
+      "source_collections": [
+        "transit_routes",
+        "line_segments",
+        "stops"
+      ]
+    },
+    "supporting_elements": {
+      "source_layers": [],
+      "type_property": "supporting_element_type"
+    },
+    "attribute_overrides": {
+      "source_layers": [],
+      "entity_group_property": "entity_group",
+      "entity_id_property": "entity_id"
+    },
+    "attribute_aggregates": {
+      "source_layers": [],
+      "entity_group_property": "entity_group",
+      "entity_id_property": "entity_id"
+    },
+    "feedback_contributions": {
+      "source_layers": [],
+      "entity_group_property": "entity_group",
+      "entity_id_property": "entity_id"
+    },
+    "local_cache": {
+      "enabled": true,
+      "schema_version": 1
+    }
+  },
+  "map": {
+    "enabled_providers": [
+      "carto"
+    ],
+    "initial": {
+      "provider": "carto",
+      "tile": "light"
+    },
+    "tiles": [
+      [
+        "carto",
+        "light"
+      ],
+      [
+        "carto",
+        "streets"
+      ],
+      [
+        "carto",
+        "dark"
+      ]
+    ],
+    "visualizations": {
+      "access_inspector": {
+        "label": "#Map theme",
+        "tooltip": "#Map theme",
+        "icon": "bi-palette",
+        "heading": "#Colour areas by",
+        "hint": "#This changes the map colours and area comparison, not the travel cutoff.",
+        "default": "opportunity_coverage",
+        "options": [
+          {
+            "id": "opportunity_coverage",
+            "label": "#Opportunity coverage",
+            "icon": "bi-bullseye"
+          },
+          {
+            "id": "services",
+            "label": "#Accessible services",
+            "icon": "bi-building"
+          },
+          {
+            "id": "opportunities",
+            "label": "#Accessible opportunities",
+            "icon": "bi-pin-map"
+          }
+        ]
+      },
+      "reach_explorer": {
+        "label": "#Map theme",
+        "default": "network_type",
+        "options": [
+          {
+            "id": "network_type",
+            "label": "#Network type",
+            "icon": "bi-signpost-split"
+          }
+        ]
+      }
+    },
+    "controls": {
+      "defaults": {
+        "search": false,
+        "zoom": false,
+        "navigation": false,
+        "fullscreen": false,
+        "scale": true,
+        "accessories": false,
+        "attribution": true,
+        "attributionCollapsed": true
+      },
+      "tiles": {
+        "leaflet/cycle": {
+          "search": false,
+          "zoom": false,
+          "navigation": false,
+          "fullscreen": false,
+          "scale": true,
+          "accessories": false,
+          "attribution": true
+        }
+      }
+    }
+  },
+  "runtime_options": {
+    "place_search_debounce_ms": 350,
+    "export_url_revoke_delay_ms": 1000,
+    "map_initialization": {
+      "task_id": "access_analysis_initialization",
+      "prepare_message": "#Preparing Access Atlas map…",
+      "routing_message": "#Preparing routing model…",
+      "layers_message": "#Creating map layers…",
+      "render_message": "#Rendering Access Atlas map…",
+      "completed_message": "#Access Atlas map ready",
+      "yield_delay_ms": 0,
+      "completion_auto_clear_ms": 750
+    }
+  },
+  "layer_names": {
+    "areas_shapes": "#Areas",
+    "areas_centroids": "#Area calculation points",
+    "study_areas_shapes": "#Study Area boundary",
+    "data_bbox_shapes": "#Data bounding box",
+    "access_points": "#Access Points",
+    "graph_links": "#Transport network",
+    "connections": "#Connections",
+    "access_analysis_place_catchments": "#Place catchments",
+    "access_analysis_reachable_paths": "#Reachable routes",
+    "selected_radius": "#Selected area"
+  },
+  "area_sources": {
+    "study_area": null,
+    "citizen_input_area": null,
+    "area_groups": []
+  },
+  "access_hub": {
+    "views": {
+      "defaultId": "service",
+      "options": [
+        {
+          "id": "service",
+          "status": "ready",
+          "enabled": true,
+          "text": "#Service",
+          "tooltip": "#Service",
+          "bi_class": "bi-grid-3x3-gap"
+        },
+        {
+          "id": "infrastructure",
+          "status": "draft",
+          "enabled": true,
+          "text": "#Infrastructure",
+          "tooltip": "#Infrastructure",
+          "bi_class": "bi-buildings"
+        }
+      ]
+    },
+    "layers": {
+      "views": {
+        "opportunities": {
+          "options": [
+            {
+              "id": "access_points",
+              "label": "#Access Points",
+              "bi_class": "bi-geo-alt",
+              "order": 10,
+              "selectable": true,
+              "default_visible": true
+            },
+            {
+              "id": "areas_shapes",
+              "label": "#Areas",
+              "bi_class": "bi-map",
+              "order": 20,
+              "selectable": true,
+              "default_visible": false
+            },
+            {
+              "id": "study_areas_shapes",
+              "label": "#Study Area boundary",
+              "bi_class": "bi-bounding-box",
+              "order": 30,
+              "selectable": true,
+              "default_visible": true
+            },
+            {
+              "id": "data_bbox_shapes",
+              "label": "#Data bounding box",
+              "bi_class": "bi-bounding-box",
+              "order": 35,
+              "selectable": true,
+              "default_visible": true
+            },
+            {
+              "id": "neighbourhood_boundaries_shapes",
+              "label": "#Territorial boundaries",
+              "bi_class": "bi-map",
+              "order": 40,
+              "selectable": true,
+              "default_visible": true
+            }
+          ]
+        },
+        "infrastructure": {
+          "options": [
+            {
+              "id": "access_hub_segments",
+              "label": "#Network Links",
+              "bi_class": "bi-signpost-split",
+              "order": 10,
+              "selectable": true,
+              "default_visible": true,
+              "source_collection": "segments",
+              "deck_id": "acc_graph_links",
+              "feature_type": "LineString",
+              "mode_filter": true,
+              "unknown_mode": "include"
+            },
+            {
+              "id": "access_hub_connections",
+              "label": "#Network Connections",
+              "bi_class": "bi-intersect",
+              "order": 20,
+              "selectable": true,
+              "default_visible": true,
+              "source_collection": "connections",
+              "deck_id": "acc_graph_nodes",
+              "feature_type": "Point",
+              "mode_filter": true,
+              "unknown_mode": "exclude"
+            },
+            {
+              "id": "access_hub_point_reports",
+              "label": "#Contributions on a point",
+              "bi_class": "bi-pin-map",
+              "order": 25,
+              "selectable": true,
+              "default_visible": true,
+              "source_collection": "point_reports",
+              "deck_id": "access_hub_point_reports",
+              "feature_type": "Point"
+            },
+            {
+              "id": "study_areas_shapes",
+              "label": "#Study Area boundary",
+              "bi_class": "bi-bounding-box",
+              "order": 30,
+              "selectable": true,
+              "default_visible": true
+            },
+            {
+              "id": "data_bbox_shapes",
+              "label": "#Data bounding box",
+              "bi_class": "bi-bounding-box",
+              "order": 35,
+              "selectable": true,
+              "default_visible": true
+            },
+            {
+              "id": "neighbourhood_boundaries_shapes",
+              "label": "#Territorial boundaries",
+              "bi_class": "bi-map",
+              "order": 50,
+              "selectable": true,
+              "default_visible": true
+            }
+          ]
+        }
+      }
+    },
+    "service_claims": {
+      "syncIntervalMs": 60000,
+      "progressAutoClearMs": 1000
+    },
+    "behavior": {
+      "serviceListMinZoom": 12,
+      "serviceListMaxZoom": 22,
+      "serviceClaimRadiusM": 500,
+      "serviceRadiusFitPaddingPx": 72,
+      "serviceClaimMaxCandidates": 20,
+      "accessPointSnapDistanceM": 5,
+      "serviceForm": {
+        "showDetailsPromptAfterSubmit": true,
+        "steps": [
+          "location_feature",
+          "service_feature",
+          "details_feature",
+          "access_points_feature",
+          "summary_feature"
+        ],
+        "features": {
+          "location_feature": {
+            "enabled": true,
+            "required": true,
+            "step": "location",
+            "label": "#Location",
+            "title": "#Select the access point for the service"
+          },
+          "service_feature": {
+            "enabled": true,
+            "required": true,
+            "step": "service",
+            "label": "#Service",
+            "title": "#Service classification"
+          },
+          "summary_feature": {
+            "enabled": true,
+            "required": true,
+            "step": "summary",
+            "label": "#Summary",
+            "title": "#Review service"
+          },
+          "details_feature": {
+            "enabled": true,
+            "required": false,
+            "step": "details",
+            "label": "#Details",
+            "title": "#Additional details"
+          },
+          "access_points_feature": {
+            "enabled": true,
+            "required": false,
+            "step": "access_points",
+            "label": "#Access points",
+            "title": "#Additional access points"
+          },
+          "opportunity_feature": {
+            "enabled": true,
+            "required": true,
+            "step": "details",
+            "label": "#Opportunity",
+            "title": "#Opportunities",
+            "description": "#Select the opportunities available at this service and answer the questions for each selection.",
+            "buttonText": "#Add opportunities",
+            "openText": "#Done",
+            "collapsible": false,
+            "openByDefault": false
+          }
+        }
+      }
+    },
+    "taxonomy_sources": {
+      "opportunity_catalog": "opportunities",
+      "service_category_catalog": "opportunity_categories",
+      "social_function_catalog": "social_functions",
+      "service_type_catalog": "service_types",
+      "service_subtype_catalog": "service_subtypes",
+      "service_opportunity_mapping": "service_opportunity_mapping",
+      "opportunity_category_mapping": "opportunity_category_mapping",
+      "social_function_opportunity_mapping": "social_function_opportunity_mapping"
+    }
+  },
+  "disable": {},
+  "feedback": "smarturbanity_feedback_access_hub",
+  "mobility_profiles": {
+    "default_profile_id": "Standard",
+    "walking_speed_factors": {
+      "walking_speed_standard": 1,
+      "walking_speed_reduced": 0.75,
+      "walking_speed_slow": 0.5
+    },
+    "presets": {
+      "Standard": {
+        "id": "Standard",
+        "name": "#Standard",
+        "ui": {
+          "icon": "bi-person-walking"
+        },
+        "travel_speed": {
+          "walking_speed": {
+            "walking_speed_standard": true
+          }
+        }
+      },
+      "Slow": {
+        "id": "Slow",
+        "name": "#Slow",
+        "ui": {
+          "icon": "bi-person-standing"
+        },
+        "travel_speed": {
+          "walking_speed": {
+            "walking_speed_slow": true
+          }
+        }
+      }
+    }
+  },
+  "time_scenarios": {
+    "default_scenario_id": "weekday_morning",
+    "demand_period_scenarios": {
+      "demand_peak": "weekday_morning",
+      "demand_off_peak": "weekday_afternoon"
+    },
+    "scenarios": {
+      "weekday_morning": {"day_type": "weekday", "start_time": "07:00", "end_time": "10:00"},
+      "weekday_afternoon": {"day_type": "weekday", "start_time": "10:00", "end_time": "16:00"},
+      "weekday_evening": {"day_type": "weekday", "start_time": "16:00", "end_time": "20:00"},
+      "weekday_night": {"day_type": "weekday", "start_time": "20:00", "end_time": "07:00"},
+      "weekend_morning": {"day_type": "weekend", "start_time": "07:00", "end_time": "12:00"},
+      "weekend_midday": {"day_type": "weekend", "start_time": "12:00", "end_time": "18:00"},
+      "weekend_night": {"day_type": "weekend", "start_time": "18:00", "end_time": "07:00"}
+    }
+  },
+  "content": {
+    "datasets": [
+      {
+        "url": "Modules/PlacesAndServices/settings/definitions/types"
+      },
+      {
+        "url": "Modules/PlacesAndServices/settings/definitions/mappings"
+      }
+    ],
+    "response_destination": {
+      "type": "database",
+      "server": "spatial_address",
+      "path": "/api/v1/entity-groups/feedback_contributions",
+      "map_response": "entity_group_record",
+      "collection": "feedback_contributions",
+      "envelope": "array"
+    }
+  },
+  "presentation": {
+    "charts": {
+      "enabled": [
+        "areas_accessible_services",
+        "areas_accessible_opportunities",
+        "accessible_services_by_category",
+        "areas_nearest_time",
+        "areas_residents_within",
+        "areas_profile_gap"
+      ],
+      "initial": "areas_accessible_services",
+      "styles": [
+        "bar",
+        "hbar"
+      ],
+      "initial_styles": {
+        "areas_accessible_services": "bar",
+        "areas_accessible_opportunities": "bar",
+        "accessible_services_by_category": "hbar",
+        "areas_nearest_time": "hbar",
+        "areas_residents_within": "hbar",
+        "areas_profile_gap": "bar",
+        "areas_accessibility_gap": "bar"
+      }
+    },
+    "network": {
+      "palette": "YlOrRd",
+      "class_count": 5,
+      "method": "quantile",
+      "breaks": [],
+      "labels": [],
+      "states": {
+        "mode_inaccessible": {
+          "color": "#737373",
+          "label": "#Not accessible by the selected mode",
+          "opacity": 210
+        },
+        "profile_unavailable": {
+          "color": "#d600c8",
+          "label": "#Unavailable for the selected Mobility Profile",
+          "opacity": 245
+        },
+        "missing_data": {
+          "color": "#1e6edc",
+          "label": "#Missing or invalid data",
+          "opacity": 235
+        }
+      }
+    },
+    "categories": {
+      "OC_01": {
+        "color": "#2A6BC2"
+      },
+      "OC_02": {
+        "color": "#DB7E1C"
+      },
+      "OC_03": {
+        "color": "#149988"
+      },
+      "OC_04": {
+        "color": "#CE5C84"
+      },
+      "OC_05": {
+        "color": "#4F5DC7"
+      },
+      "OC_06": {
+        "color": "#2191B1"
+      },
+      "OC_07": {
+        "color": "#B58D19"
+      },
+      "OC_08": {
+        "color": "#D86746"
+      },
+      "OC_09": {
+        "color": "#834DB9"
+      },
+      "OC_10": {
+        "color": "#499E39"
+      },
+      "OC_11": {
+        "color": "#A46D33"
+      },
+      "OC_12": {
+        "color": "#616F86"
+      },
+      "OC_13": {
+        "color": "#CC332E"
+      }
+    },
+    "service_type_icons": {
+      "enabled": true
+    },
+    "layers": {
+      "areas_shapes": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 10
+      },
+      "study_areas_shapes": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 5000
+      },
+      "neighbourhood_boundaries_shapes": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 4950
+      },
+      "data_bbox_shapes": {
+        "enabled": true,
+        "default_visible": false,
+        "order": 4900
+      },
+      "outside_study_area_shapes": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 4800
+      },
+      "beyond_study_area_shapes": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 9000
+      },
+      "areas_centroids": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 2000
+      },
+      "centers_points": {
+        "enabled": true,
+        "default_visible": false,
+        "order": 2010
+      },
+      "access_points": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 2100
+      },
+      "access_points_without_opportunities": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 2080
+      },
+      "filtered_out_access_points": {
+        "enabled": true,
+        "default_visible": true,
+        "order": 2075
+      }
+    },
+    "layer_fields": {
+      "centers_points": {
+        "tooltip": [
+          "name",
+          "center_weight"
+        ],
+        "details": [
+          {
+            "key": "name",
+            "label": "#Center"
+          },
+          {
+            "key": "center_weight",
+            "label": "#Weight"
+          }
+        ]
+      },
+      "areas_centroids": {
+        "tooltip": [
+          "denominazi",
+          "tipo",
+          "service_count"
+        ],
+        "details": [
+          {
+            "key": "denominazi",
+            "label": "#Area"
+          },
+          {
+            "key": "tipo",
+            "label": "#Type"
+          },
+          {
+            "key": "municipio",
+            "label": "#District"
+          },
+          {
+            "key": "classe_fun",
+            "label": "#Land use"
+          },
+          {
+            "key": "service_count",
+            "label": "#Services"
+          },
+          {
+            "key": "center_count",
+            "label": "#Centers"
+          },
+          {
+            "key": "center_weight_total",
+            "label": "#Total Center weight"
+          }
+        ]
+      },
+      "areas_shapes": {
+        "tooltip": [
+          "denominazi",
+          "tipo",
+          "service_count"
+        ],
+        "details": [
+          {
+            "key": "denominazi",
+            "label": "#Area"
+          },
+          {
+            "key": "tipo",
+            "label": "#Type"
+          },
+          {
+            "key": "municipio",
+            "label": "#District"
+          },
+          {
+            "key": "classe_fun",
+            "label": "#Land use"
+          },
+          {
+            "key": "service_count",
+            "label": "#Services"
+          }
+        ]
+      },
+      "neighbourhood_boundaries_shapes": {
+        "tooltip": [
+          "denominazi",
+          "tipo"
+        ],
+        "details": [
+          {
+            "key": "denominazi",
+            "label": "#Area"
+          },
+          {
+            "key": "tipo",
+            "label": "#Type"
+          },
+          {
+            "key": "municipio",
+            "label": "#District"
+          },
+          {
+            "key": "classe_fun",
+            "label": "#Land use"
+          }
+        ]
+      },
+      "acc_study_areas_shapes": {
+        "tooltip": [
+          "label",
+          "area"
+        ],
+        "details": [
+          {
+            "key": "label",
+            "label": "#Study area"
+          },
+          {
+            "key": "type",
+            "label": "#Type"
+          },
+          {
+            "key": "area",
+            "label": "#Area"
+          }
+        ]
+      },
+      "services": {
+        "tooltip": [
+          "category",
+          "Indirizzo"
+        ],
+        "details": [
+          {
+            "key": "Indirizzo",
+            "label": "#Address"
+          },
+          {
+            "key": "category",
+            "label": "#Category"
+          }
+        ]
+      },
+      "data_bbox_shapes": {
+        "tooltip": [
+          "label"
+        ],
+        "details": [
+          {
+            "key": "label",
+            "label": "#Data bounding box"
+          }
+        ]
+      },
+      "study_areas_shapes": {
+        "tooltip": [
+          "label",
+          "area"
+        ],
+        "details": [
+          {
+            "key": "label",
+            "label": "#Study area"
+          },
+          {
+            "key": "type",
+            "label": "#Type"
+          },
+          {
+            "key": "area",
+            "label": "#Area"
+          }
+        ]
+      }
+    }
+  }
+}
