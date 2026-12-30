@@ -5,9 +5,9 @@ are approved. The three forms are new (1.0.0) and offered in the two Rome pilots
 
 | Form | Questions |
 |---|---|
-| Crossing (`connection_check`) | kind of crossing (existing question, here optional), tactile paving, sound signal, refuge island, how the green light comes, lanes to cross, step |
-| Street (`segment_check`) | which side (Side 1, Side 2), sidewalk on this side, its width at the narrowest point, separation of a walking area at road level, stairs and how many steps, problems of the surface, obstacles, cycling space with its separation and surface, kind of street, shade, step |
-| Supporting element (`supporting_element_check`) | "Is this ... there?" for ramp, lift, bench, drinking fountain, toilet, bicycle parking; whether a ramp is too steep |
+| Crossing (`connection_check`) | kind of crossing (existing question, here optional), tactile paving, sound signal, refuge island, how the green light comes, lanes to cross, height of the kerb, whether the traffic-light button vibrates, step |
+| Street (`segment_check`) | which side (Side 1, Side 2), sidewalk on this side, its width at the narrowest point, separation of a walking area at road level, stairs and how many steps, problems of the surface, obstacles, cycling space with its separation and surface, kind of street, shade, what the ground is made of, handrail of the stairs, lighting, speed limit, parking on this side, step, barrier |
+| Supporting element (`supporting_element_check`) | "Is this ... there?" for ramp, lift, bench, drinking fountain, toilet, bicycle parking, information board; whether a ramp is too steep; backrest and armrests of a bench; toilet to pay for; bicycles that fit; use by a person in a wheelchair |
 
 - **Nothing is required** and every question offers "I don't know", so a skipped
   question, an unknown answer and an answer stay distinct.
@@ -26,6 +26,11 @@ are approved. The three forms are new (1.0.0) and offered in the two Rome pilots
   `geolocated_perception_report` as of 2026-11-22, and the current `street_type`), with
   their texts, options, ids and versions unchanged and their eight-language texts.
   Here they are optional.
+- **Fourteen new questions** (approved by Lory, 2026-12-30) cover attributes that never
+  had one. The barrier question is asked only when the check is about a barrier the map
+  has on a street (`element.check: barrier`).
+- **A full review is still to come** (Lory, 2026-12-30): every question of the three forms
+  will be read again from the start in a later session.
 - **At most four questions in a visit** to a crossing or a street
   (`options.max_questions`): those marked `always_ask`, then those the map has no
   answer for, then those to confirm. The app varies which ones from visit to visit.

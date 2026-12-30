@@ -146,6 +146,60 @@
             }
           },
           {
+            "text": "Does this bench have a backrest?",
+            "answer_key": "bench_backrest",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bench_backrest",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.bench_backrest",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "bench_state": [
+                "works"
+              ]
+            }
+          },
+          {
+            "text": "Does this bench have armrests?",
+            "answer_key": "bench_armrests",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bench_armrests",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.bench_armrests",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "bench_state": [
+                "works"
+              ]
+            }
+          },
+          {
             "text": "Is this drinking fountain there?",
             "answer_key": "drinking_water_state",
             "question_type": "single_option",
@@ -216,6 +270,33 @@
             }
           },
           {
+            "text": "Do people pay to use this toilet?",
+            "answer_key": "toilet_fee",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "toilet_fee",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.toilet_fee",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "toilet_state": [
+                "works"
+              ]
+            }
+          },
+          {
             "text": "Is this bicycle parking there?",
             "answer_key": "bike_parking_state",
             "question_type": "single_option",
@@ -249,6 +330,113 @@
                 "SE_04"
               ]
             }
+          },
+          {
+            "text": "How many bicycles fit here?",
+            "answer_key": "bike_parking_capacity",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bike_parking_capacity",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.bike_parking_capacity",
+            "options": [
+              {
+                "text": "Up to 5",
+                "value": "up_to_5"
+              },
+              {
+                "text": "6 to 10",
+                "value": "6_to_10"
+              },
+              {
+                "text": "More than 10",
+                "value": "over_10"
+              }
+            ],
+            "show_if": {
+              "bike_parking_state": [
+                "works"
+              ]
+            }
+          },
+          {
+            "text": "Is this information board there?",
+            "answer_key": "information_board_state",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "information_board_state",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.information_board_state",
+            "options": [
+              {
+                "text": "It is there and can be read",
+                "value": "works"
+              },
+              {
+                "text": "It is there, but it is damaged",
+                "value": "broken"
+              },
+              {
+                "text": "It is not there",
+                "value": "absent"
+              }
+            ],
+            "show_if": {
+              "element.supporting_element_type_id": [
+                "SE_08"
+              ]
+            }
+          },
+          {
+            "text": "Can a person in a wheelchair use it?",
+            "answer_key": "wheelchair_use",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "wheelchair_use",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.wheelchair_use",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "Only with help",
+                "value": "with_help"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "$any": [
+                {
+                  "toilet_state": [
+                    "works"
+                  ]
+                },
+                {
+                  "lift_state": [
+                    "works"
+                  ]
+                },
+                {
+                  "drinking_water_state": [
+                    "works"
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -271,7 +459,19 @@
       "#Is this bicycle parking there?": "Is this bicycle parking there?",
       "#Is the ramp too steep for a wheelchair or stroller?": "Is the ramp too steep for a wheelchair or stroller?",
       "#No": "No",
-      "#Yes": "Yes"
+      "#Yes": "Yes",
+      "#Does this bench have a backrest?": "Does this bench have a backrest?",
+      "#Does this bench have armrests?": "Does this bench have armrests?",
+      "#How many bicycles fit here?": "How many bicycles fit here?",
+      "#Up to 5": "Up to 5",
+      "#6 to 10": "6 to 10",
+      "#More than 10": "More than 10",
+      "#Is this information board there?": "Is this information board there?",
+      "#It is there and can be read": "It is there and can be read",
+      "#It is there, but it is damaged": "It is there, but it is damaged",
+      "#Do people pay to use this toilet?": "Do people pay to use this toilet?",
+      "#Can a person in a wheelchair use it?": "Can a person in a wheelchair use it?",
+      "#Only with help": "Only with help"
     },
     "it": {
       "code": "it",
@@ -289,7 +489,19 @@
       "#Is this bicycle parking there?": "Questo parcheggio per biciclette c'è?",
       "#Is the ramp too steep for a wheelchair or stroller?": "La rampa è troppo ripida per una sedia a rotelle o un passeggino?",
       "#No": "No",
-      "#Yes": "Sì"
+      "#Yes": "Sì",
+      "#Does this bench have a backrest?": "Questa panchina ha lo schienale?",
+      "#Does this bench have armrests?": "Questa panchina ha i braccioli?",
+      "#How many bicycles fit here?": "Quante biciclette ci stanno?",
+      "#Up to 5": "Fino a 5",
+      "#6 to 10": "Da 6 a 10",
+      "#More than 10": "Più di 10",
+      "#Is this information board there?": "Questo pannello informativo c'è?",
+      "#It is there and can be read": "C'è e si legge",
+      "#It is there, but it is damaged": "C'è, ma è rovinato",
+      "#Do people pay to use this toilet?": "Questo bagno è a pagamento?",
+      "#Can a person in a wheelchair use it?": "Una persona in carrozzina può usarlo?",
+      "#Only with help": "Solo con aiuto"
     },
     "fr": {
       "code": "fr",
@@ -307,7 +519,19 @@
       "#Is this bicycle parking there?": "Ce stationnement vélo est-il là ?",
       "#Is the ramp too steep for a wheelchair or stroller?": "La rampe est-elle trop raide pour un fauteuil roulant ou une poussette ?",
       "#No": "Non",
-      "#Yes": "Oui"
+      "#Yes": "Oui",
+      "#Does this bench have a backrest?": "Ce banc a-t-il un dossier ?",
+      "#Does this bench have armrests?": "Ce banc a-t-il des accoudoirs ?",
+      "#How many bicycles fit here?": "Combien de vélos peut-on garer ici ?",
+      "#Up to 5": "Jusqu'à 5",
+      "#6 to 10": "De 6 à 10",
+      "#More than 10": "Plus de 10",
+      "#Is this information board there?": "Ce panneau d'information est-il là ?",
+      "#It is there and can be read": "Il est là et lisible",
+      "#It is there, but it is damaged": "Il est là, mais abîmé",
+      "#Do people pay to use this toilet?": "Ces toilettes sont-elles payantes ?",
+      "#Can a person in a wheelchair use it?": "Une personne en fauteuil roulant peut-elle l'utiliser ?",
+      "#Only with help": "Seulement avec de l'aide"
     },
     "de": {
       "code": "de",
@@ -325,7 +549,19 @@
       "#Is this bicycle parking there?": "Ist dieser Fahrradabstellplatz vorhanden?",
       "#Is the ramp too steep for a wheelchair or stroller?": "Ist die Rampe zu steil für einen Rollstuhl oder Kinderwagen?",
       "#No": "Nein",
-      "#Yes": "Ja"
+      "#Yes": "Ja",
+      "#Does this bench have a backrest?": "Hat diese Bank eine Rückenlehne?",
+      "#Does this bench have armrests?": "Hat diese Bank Armlehnen?",
+      "#How many bicycles fit here?": "Wie viele Fahrräder passen hierher?",
+      "#Up to 5": "Bis zu 5",
+      "#6 to 10": "6 bis 10",
+      "#More than 10": "Mehr als 10",
+      "#Is this information board there?": "Ist diese Informationstafel vorhanden?",
+      "#It is there and can be read": "Sie ist da und lesbar",
+      "#It is there, but it is damaged": "Sie ist da, aber beschädigt",
+      "#Do people pay to use this toilet?": "Kostet die Benutzung dieser Toilette etwas?",
+      "#Can a person in a wheelchair use it?": "Kann eine Person im Rollstuhl es benutzen?",
+      "#Only with help": "Nur mit Hilfe"
     },
     "tr": {
       "code": "tr",
@@ -343,7 +579,19 @@
       "#Is this bicycle parking there?": "Bu bisiklet parkı var mı?",
       "#Is the ramp too steep for a wheelchair or stroller?": "Rampa tekerlekli sandalye veya bebek arabası için çok mu dik?",
       "#No": "Hayır",
-      "#Yes": "Evet"
+      "#Yes": "Evet",
+      "#Does this bench have a backrest?": "Bu bankın arkalığı var mı?",
+      "#Does this bench have armrests?": "Bu bankın kolçakları var mı?",
+      "#How many bicycles fit here?": "Buraya kaç bisiklet sığar?",
+      "#Up to 5": "5'e kadar",
+      "#6 to 10": "6 ile 10 arası",
+      "#More than 10": "10'dan fazla",
+      "#Is this information board there?": "Bu bilgi panosu yerinde mi?",
+      "#It is there and can be read": "Yerinde ve okunuyor",
+      "#It is there, but it is damaged": "Yerinde ama hasarlı",
+      "#Do people pay to use this toilet?": "Bu tuvalet ücretli mi?",
+      "#Can a person in a wheelchair use it?": "Tekerlekli sandalye kullanan biri bunu kullanabilir mi?",
+      "#Only with help": "Yalnızca yardımla"
     },
     "fa": {
       "code": "fa",
@@ -361,7 +609,19 @@
       "#Is this bicycle parking there?": "آیا این پارکینگ دوچرخه هست؟",
       "#Is the ramp too steep for a wheelchair or stroller?": "آیا رمپ برای ویلچر یا کالسکه بیش از حد شیب‌دار است؟",
       "#No": "خیر",
-      "#Yes": "بله"
+      "#Yes": "بله",
+      "#Does this bench have a backrest?": "آیا این نیمکت پشتی دارد؟",
+      "#Does this bench have armrests?": "آیا این نیمکت دسته دارد؟",
+      "#How many bicycles fit here?": "اینجا چند دوچرخه جا می‌شود؟",
+      "#Up to 5": "تا ۵",
+      "#6 to 10": "۶ تا ۱۰",
+      "#More than 10": "بیش از ۱۰",
+      "#Is this information board there?": "آیا این تابلوی اطلاعات سر جایش هست؟",
+      "#It is there and can be read": "هست و خوانا است",
+      "#It is there, but it is damaged": "هست، اما خراب شده",
+      "#Do people pay to use this toilet?": "آیا استفاده از این سرویس بهداشتی پولی است؟",
+      "#Can a person in a wheelchair use it?": "آیا فردی با ویلچر می‌تواند از آن استفاده کند؟",
+      "#Only with help": "فقط با کمک"
     },
     "hu": {
       "code": "hu",
@@ -379,7 +639,19 @@
       "#Is this bicycle parking there?": "Megvan ez a kerékpártároló?",
       "#Is the ramp too steep for a wheelchair or stroller?": "Túl meredek-e a rámpa kerekesszékhez vagy babakocsihoz?",
       "#No": "Nem",
-      "#Yes": "Igen"
+      "#Yes": "Igen",
+      "#Does this bench have a backrest?": "Van háttámlája ennek a padnak?",
+      "#Does this bench have armrests?": "Van karfája ennek a padnak?",
+      "#How many bicycles fit here?": "Hány kerékpár fér el itt?",
+      "#Up to 5": "Legfeljebb 5",
+      "#6 to 10": "6–10",
+      "#More than 10": "Több mint 10",
+      "#Is this information board there?": "Megvan ez az információs tábla?",
+      "#It is there and can be read": "Megvan és olvasható",
+      "#It is there, but it is damaged": "Megvan, de megrongálódott",
+      "#Do people pay to use this toilet?": "Fizetni kell ezért a vécéért?",
+      "#Can a person in a wheelchair use it?": "Tudja használni egy kerekesszékes ember?",
+      "#Only with help": "Csak segítséggel"
     },
     "ar": {
       "code": "ar",
@@ -397,7 +669,19 @@
       "#Is this bicycle parking there?": "هل موقف الدراجات هذا موجود؟",
       "#Is the ramp too steep for a wheelchair or stroller?": "هل المنحدر شديد الانحدار بالنسبة إلى كرسي متحرك أو عربة أطفال؟",
       "#No": "لا",
-      "#Yes": "نعم"
+      "#Yes": "نعم",
+      "#Does this bench have a backrest?": "هل لهذا المقعد مسند للظهر؟",
+      "#Does this bench have armrests?": "هل لهذا المقعد مساند للذراعين؟",
+      "#How many bicycles fit here?": "كم دراجة تتسع هنا؟",
+      "#Up to 5": "حتى 5",
+      "#6 to 10": "من 6 إلى 10",
+      "#More than 10": "أكثر من 10",
+      "#Is this information board there?": "هل لوحة المعلومات هذه موجودة؟",
+      "#It is there and can be read": "موجودة ويمكن قراءتها",
+      "#It is there, but it is damaged": "موجودة لكنها متضررة",
+      "#Do people pay to use this toilet?": "هل استخدام هذا المرحاض مدفوع؟",
+      "#Can a person in a wheelchair use it?": "هل يستطيع شخص على كرسي متحرك استخدامه؟",
+      "#Only with help": "بمساعدة فقط"
     }
   },
   "id": "smarturbanity_supporting_element_check",

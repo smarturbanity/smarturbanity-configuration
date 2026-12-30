@@ -126,6 +126,58 @@
             }
           },
           {
+            "text": "What is the ground made of here?",
+            "answer_key": "walking_surface_type",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "walking_surface_type",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.walking_surface_type",
+            "options": [
+              {
+                "text": "Asphalt",
+                "value": "asphalt"
+              },
+              {
+                "text": "Concrete",
+                "value": "concrete"
+              },
+              {
+                "text": "Blocks or tiles",
+                "value": "blocks_tiles"
+              },
+              {
+                "text": "Cobblestones",
+                "value": "cobblestones"
+              },
+              {
+                "text": "Gravel or packed earth",
+                "value": "gravel_or_earth"
+              },
+              {
+                "text": "Mixed surface types",
+                "value": "mixed"
+              }
+            ],
+            "show_if": {
+              "$any": [
+                {
+                  "sidewalk_present": [
+                    "yes"
+                  ]
+                },
+                {
+                  "element.check": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "text": "If the walking area is at road level, how is it separated from traffic?",
             "help": "Bollards are short posts that stop vehicles from entering the walking area.",
             "answer_key": "level_walking_separation",
@@ -233,6 +285,37 @@
               ]
             },
             "always_ask": true
+          },
+          {
+            "text": "Do these stairs have a handrail?",
+            "answer_key": "stairs_handrail",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "stairs_handrail",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.stairs_handrail",
+            "options": [
+              {
+                "text": "Yes, on both sides",
+                "value": "both_sides"
+              },
+              {
+                "text": "Yes, on one side",
+                "value": "one_side"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "walking_stairs_present": [
+                "yes"
+              ]
+            }
           },
           {
             "text": "What problems affect the walking surface?",
@@ -622,6 +705,106 @@
             }
           },
           {
+            "text": "Is this stretch lit in the evening?",
+            "answer_key": "street_lighting",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "street_lighting",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.street_lighting",
+            "options": [
+              {
+                "text": "Yes, all of it",
+                "value": "all"
+              },
+              {
+                "text": "Only in part",
+                "value": "part"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "side",
+                "data",
+                "path"
+              ]
+            }
+          },
+          {
+            "text": "What speed limit do the signs show?",
+            "answer_key": "speed_limit",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "speed_limit",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.speed_limit",
+            "options": [
+              {
+                "text": "30 km/h or less",
+                "value": "30_or_less"
+              },
+              {
+                "text": "50 km/h",
+                "value": "50"
+              },
+              {
+                "text": "More than 50 km/h",
+                "value": "over_50"
+              },
+              {
+                "text": "There is no sign",
+                "value": "no_sign"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "side"
+              ]
+            }
+          },
+          {
+            "text": "Are cars allowed to park along this side?",
+            "answer_key": "side_parking",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "side_parking",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.side_parking",
+            "options": [
+              {
+                "text": "Yes, in marked spaces",
+                "value": "marked"
+              },
+              {
+                "text": "Yes, without marked spaces",
+                "value": "unmarked"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "sidewalk_side": [
+                "right",
+                "left"
+              ]
+            }
+          },
+          {
             "text": "Is there a step at this point?",
             "answer_key": "step_present",
             "question_type": "single_option",
@@ -645,6 +828,36 @@
             "show_if": {
               "element.check": [
                 "step"
+              ]
+            }
+          },
+          {
+            "text": "Can a wheelchair or a pushchair get past this barrier?",
+            "answer_key": "barrier_passable",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "barrier_passable",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              },
+              {
+                "text": "There is no barrier",
+                "value": "no_barrier"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "barrier"
               ]
             }
           }
@@ -740,7 +953,24 @@
       "#Street with a tram or a bus lane": "Street with a tram or a bus lane",
       "#Pedestrian area": "Pedestrian area",
       "#Fast through road": "Fast through road",
-      "#Choose the kind of street that best matches this one.": "Choose the kind of street that best matches this one."
+      "#Choose the kind of street that best matches this one.": "Choose the kind of street that best matches this one.",
+      "#What is the ground made of here?": "What is the ground made of here?",
+      "#Do these stairs have a handrail?": "Do these stairs have a handrail?",
+      "#Yes, on both sides": "Yes, on both sides",
+      "#Yes, on one side": "Yes, on one side",
+      "#Is this stretch lit in the evening?": "Is this stretch lit in the evening?",
+      "#Yes, all of it": "Yes, all of it",
+      "#Only in part": "Only in part",
+      "#What speed limit do the signs show?": "What speed limit do the signs show?",
+      "#30 km/h or less": "30 km/h or less",
+      "#50 km/h": "50 km/h",
+      "#More than 50 km/h": "More than 50 km/h",
+      "#There is no sign": "There is no sign",
+      "#Are cars allowed to park along this side?": "Are cars allowed to park along this side?",
+      "#Yes, in marked spaces": "Yes, in marked spaces",
+      "#Yes, without marked spaces": "Yes, without marked spaces",
+      "#Can a wheelchair or a pushchair get past this barrier?": "Can a wheelchair or a pushchair get past this barrier?",
+      "#There is no barrier": "There is no barrier"
     },
     "it": {
       "code": "it",
@@ -829,7 +1059,24 @@
       "#Street with a tram or a bus lane": "Strada con tram o corsia bus",
       "#Pedestrian area": "Area pedonale",
       "#Fast through road": "Strada di scorrimento",
-      "#Choose the kind of street that best matches this one.": "Scegli il tipo di strada che corrisponde meglio a questa."
+      "#Choose the kind of street that best matches this one.": "Scegli il tipo di strada che corrisponde meglio a questa.",
+      "#What is the ground made of here?": "Di che materiale è il suolo qui?",
+      "#Do these stairs have a handrail?": "Questa scala ha un corrimano?",
+      "#Yes, on both sides": "Sì, su due lati",
+      "#Yes, on one side": "Sì, su un lato",
+      "#Is this stretch lit in the evening?": "Questo tratto è illuminato di sera?",
+      "#Yes, all of it": "Sì, tutto",
+      "#Only in part": "Solo in parte",
+      "#What speed limit do the signs show?": "Quale limite di velocità indicano i cartelli?",
+      "#30 km/h or less": "30 km/h o meno",
+      "#50 km/h": "50 km/h",
+      "#More than 50 km/h": "Più di 50 km/h",
+      "#There is no sign": "Non c'è nessun cartello",
+      "#Are cars allowed to park along this side?": "Le auto possono parcheggiare lungo questo lato?",
+      "#Yes, in marked spaces": "Sì, in spazi segnati",
+      "#Yes, without marked spaces": "Sì, senza spazi segnati",
+      "#Can a wheelchair or a pushchair get past this barrier?": "Una carrozzina o un passeggino riesce a superare questa barriera?",
+      "#There is no barrier": "Non c'è nessuna barriera"
     },
     "fr": {
       "code": "fr",
@@ -918,7 +1165,24 @@
       "#Street with a tram or a bus lane": "Rue avec tram ou voie de bus",
       "#Pedestrian area": "Zone piétonne",
       "#Fast through road": "Grand axe à circulation rapide",
-      "#Choose the kind of street that best matches this one.": "Choisissez le type de rue qui correspond le mieux à celle-ci."
+      "#Choose the kind of street that best matches this one.": "Choisissez le type de rue qui correspond le mieux à celle-ci.",
+      "#What is the ground made of here?": "De quoi est fait le sol ici ?",
+      "#Do these stairs have a handrail?": "Cet escalier a-t-il une main courante ?",
+      "#Yes, on both sides": "Oui, des deux côtés",
+      "#Yes, on one side": "Oui, d'un seul côté",
+      "#Is this stretch lit in the evening?": "Ce tronçon est-il éclairé le soir ?",
+      "#Yes, all of it": "Oui, en entier",
+      "#Only in part": "En partie seulement",
+      "#What speed limit do the signs show?": "Quelle limitation de vitesse les panneaux indiquent-ils ?",
+      "#30 km/h or less": "30 km/h ou moins",
+      "#50 km/h": "50 km/h",
+      "#More than 50 km/h": "Plus de 50 km/h",
+      "#There is no sign": "Il n'y a pas de panneau",
+      "#Are cars allowed to park along this side?": "Les voitures peuvent-elles stationner de ce côté ?",
+      "#Yes, in marked spaces": "Oui, sur des places marquées",
+      "#Yes, without marked spaces": "Oui, sans places marquées",
+      "#Can a wheelchair or a pushchair get past this barrier?": "Un fauteuil roulant ou une poussette peut-il franchir cet obstacle ?",
+      "#There is no barrier": "Il n'y a pas d'obstacle"
     },
     "de": {
       "code": "de",
@@ -1007,7 +1271,24 @@
       "#Street with a tram or a bus lane": "Straße mit Straßenbahn oder Busspur",
       "#Pedestrian area": "Fußgängerzone",
       "#Fast through road": "Schnelle Durchgangsstraße",
-      "#Choose the kind of street that best matches this one.": "Wählen Sie die Art der Straße, die am besten zu dieser passt."
+      "#Choose the kind of street that best matches this one.": "Wählen Sie die Art der Straße, die am besten zu dieser passt.",
+      "#What is the ground made of here?": "Woraus besteht der Boden hier?",
+      "#Do these stairs have a handrail?": "Hat diese Treppe einen Handlauf?",
+      "#Yes, on both sides": "Ja, auf beiden Seiten",
+      "#Yes, on one side": "Ja, auf einer Seite",
+      "#Is this stretch lit in the evening?": "Ist dieser Abschnitt abends beleuchtet?",
+      "#Yes, all of it": "Ja, ganz",
+      "#Only in part": "Nur teilweise",
+      "#What speed limit do the signs show?": "Welches Tempolimit zeigen die Schilder?",
+      "#30 km/h or less": "30 km/h oder weniger",
+      "#50 km/h": "50 km/h",
+      "#More than 50 km/h": "Mehr als 50 km/h",
+      "#There is no sign": "Es gibt kein Schild",
+      "#Are cars allowed to park along this side?": "Dürfen Autos auf dieser Seite parken?",
+      "#Yes, in marked spaces": "Ja, auf markierten Plätzen",
+      "#Yes, without marked spaces": "Ja, ohne markierte Plätze",
+      "#Can a wheelchair or a pushchair get past this barrier?": "Kommt man mit Rollstuhl oder Kinderwagen an dieser Sperre vorbei?",
+      "#There is no barrier": "Es gibt keine Sperre"
     },
     "tr": {
       "code": "tr",
@@ -1096,7 +1377,24 @@
       "#Street with a tram or a bus lane": "Tramvaylı veya otobüs şeritli cadde",
       "#Pedestrian area": "Yaya bölgesi",
       "#Fast through road": "Hızlı trafikli ana yol",
-      "#Choose the kind of street that best matches this one.": "Bu sokağa en uygun sokak türünü seçin."
+      "#Choose the kind of street that best matches this one.": "Bu sokağa en uygun sokak türünü seçin.",
+      "#What is the ground made of here?": "Buradaki zemin neyden yapılmış?",
+      "#Do these stairs have a handrail?": "Bu merdivenin tırabzanı var mı?",
+      "#Yes, on both sides": "Evet, iki tarafta",
+      "#Yes, on one side": "Evet, bir tarafta",
+      "#Is this stretch lit in the evening?": "Bu bölüm akşamları aydınlatılıyor mu?",
+      "#Yes, all of it": "Evet, tamamı",
+      "#Only in part": "Yalnızca bir kısmı",
+      "#What speed limit do the signs show?": "Levhalar hangi hız sınırını gösteriyor?",
+      "#30 km/h or less": "30 km/sa veya daha az",
+      "#50 km/h": "50 km/sa",
+      "#More than 50 km/h": "50 km/sa'ten fazla",
+      "#There is no sign": "Levha yok",
+      "#Are cars allowed to park along this side?": "Arabalar bu taraf boyunca park edebilir mi?",
+      "#Yes, in marked spaces": "Evet, çizgili yerlerde",
+      "#Yes, without marked spaces": "Evet, çizgili yer olmadan",
+      "#Can a wheelchair or a pushchair get past this barrier?": "Tekerlekli sandalye veya bebek arabası bu engeli geçebilir mi?",
+      "#There is no barrier": "Engel yok"
     },
     "fa": {
       "code": "fa",
@@ -1185,7 +1483,24 @@
       "#Street with a tram or a bus lane": "خیابان با تراموا یا خط ویژه اتوبوس",
       "#Pedestrian area": "پیاده‌راه",
       "#Fast through road": "خیابان عبوری پرسرعت",
-      "#Choose the kind of street that best matches this one.": "نوع خیابانی را انتخاب کنید که بیشترین تطابق را با این خیابان دارد."
+      "#Choose the kind of street that best matches this one.": "نوع خیابانی را انتخاب کنید که بیشترین تطابق را با این خیابان دارد.",
+      "#What is the ground made of here?": "زمین اینجا از چه جنسی است؟",
+      "#Do these stairs have a handrail?": "آیا این پله‌ها نرده‌ی دستگیره دارند؟",
+      "#Yes, on both sides": "بله، در هر دو طرف",
+      "#Yes, on one side": "بله، در یک طرف",
+      "#Is this stretch lit in the evening?": "آیا این بخش از مسیر شب‌ها روشن است؟",
+      "#Yes, all of it": "بله، همه‌اش",
+      "#Only in part": "فقط بخشی از آن",
+      "#What speed limit do the signs show?": "تابلوها چه حداکثر سرعتی را نشان می‌دهند؟",
+      "#30 km/h or less": "۳۰ کیلومتر در ساعت یا کمتر",
+      "#50 km/h": "۵۰ کیلومتر در ساعت",
+      "#More than 50 km/h": "بیش از ۵۰ کیلومتر در ساعت",
+      "#There is no sign": "تابلویی نیست",
+      "#Are cars allowed to park along this side?": "آیا خودروها اجازه دارند در این سمت پارک کنند؟",
+      "#Yes, in marked spaces": "بله، در جاهای خط‌کشی‌شده",
+      "#Yes, without marked spaces": "بله، بدون جای خط‌کشی‌شده",
+      "#Can a wheelchair or a pushchair get past this barrier?": "آیا ویلچر یا کالسکه می‌تواند از این مانع رد شود؟",
+      "#There is no barrier": "مانعی نیست"
     },
     "hu": {
       "code": "hu",
@@ -1274,7 +1589,24 @@
       "#Street with a tram or a bus lane": "Utca villamossal vagy buszsávval",
       "#Pedestrian area": "Gyalogos övezet",
       "#Fast through road": "Gyors forgalmú főút",
-      "#Choose the kind of street that best matches this one.": "Válassza ki azt az utcatípust, amely a legjobban illik ehhez az utcához."
+      "#Choose the kind of street that best matches this one.": "Válassza ki azt az utcatípust, amely a legjobban illik ehhez az utcához.",
+      "#What is the ground made of here?": "Miből van itt a burkolat?",
+      "#Do these stairs have a handrail?": "Van korlát ezen a lépcsőn?",
+      "#Yes, on both sides": "Igen, mindkét oldalon",
+      "#Yes, on one side": "Igen, az egyik oldalon",
+      "#Is this stretch lit in the evening?": "Ki van világítva este ez a szakasz?",
+      "#Yes, all of it": "Igen, végig",
+      "#Only in part": "Csak részben",
+      "#What speed limit do the signs show?": "Milyen sebességkorlátozást jeleznek a táblák?",
+      "#30 km/h or less": "30 km/h vagy kevesebb",
+      "#50 km/h": "50 km/h",
+      "#More than 50 km/h": "Több mint 50 km/h",
+      "#There is no sign": "Nincs tábla",
+      "#Are cars allowed to park along this side?": "Parkolhatnak autók ezen az oldalon?",
+      "#Yes, in marked spaces": "Igen, felfestett helyeken",
+      "#Yes, without marked spaces": "Igen, felfestett helyek nélkül",
+      "#Can a wheelchair or a pushchair get past this barrier?": "Át lehet jutni ezen az akadályon kerekesszékkel vagy babakocsival?",
+      "#There is no barrier": "Nincs akadály"
     },
     "ar": {
       "code": "ar",
@@ -1363,7 +1695,24 @@
       "#Street with a tram or a bus lane": "شارع فيه ترام أو مسار للحافلات",
       "#Pedestrian area": "منطقة للمشاة",
       "#Fast through road": "طريق سريع للعبور",
-      "#Choose the kind of street that best matches this one.": "اختر نوع الشارع الأقرب إلى هذا الشارع."
+      "#Choose the kind of street that best matches this one.": "اختر نوع الشارع الأقرب إلى هذا الشارع.",
+      "#What is the ground made of here?": "ممّ صُنعت الأرضية هنا؟",
+      "#Do these stairs have a handrail?": "هل لهذا الدرج درابزين؟",
+      "#Yes, on both sides": "نعم، على الجانبين",
+      "#Yes, on one side": "نعم، على جانب واحد",
+      "#Is this stretch lit in the evening?": "هل هذا المقطع مضاء في المساء؟",
+      "#Yes, all of it": "نعم، كله",
+      "#Only in part": "جزء منه فقط",
+      "#What speed limit do the signs show?": "ما حد السرعة الذي تبيّنه اللافتات؟",
+      "#30 km/h or less": "30 كم/س أو أقل",
+      "#50 km/h": "50 كم/س",
+      "#More than 50 km/h": "أكثر من 50 كم/س",
+      "#There is no sign": "لا توجد لافتة",
+      "#Are cars allowed to park along this side?": "هل يُسمح للسيارات بالوقوف على طول هذا الجانب؟",
+      "#Yes, in marked spaces": "نعم، في أماكن محددة بخطوط",
+      "#Yes, without marked spaces": "نعم، من دون أماكن محددة بخطوط",
+      "#Can a wheelchair or a pushchair get past this barrier?": "هل يمكن لكرسي متحرك أو عربة أطفال تجاوز هذا الحاجز؟",
+      "#There is no barrier": "لا يوجد حاجز"
     }
   },
   "id": "smarturbanity_segment_check",

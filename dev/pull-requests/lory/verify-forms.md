@@ -4,7 +4,7 @@ Three short forms let people check on the spot what the map says about a crossin
 ## What you need to do
 
 - [ ] **Merge together with** the PlanEasy pull request "Access Together: check what the map says on the spot". The app needs both; each one alone changes nothing people see.
-- [ ] **Read the new questions** once in Italian and English; fifteen others come back from earlier forms, word for word.
+- [ ] **Know that a full review follows.** Every question will be read again from the start later; merging does not close that review.
 
 ## What changes
 
@@ -12,6 +12,8 @@ Three short forms let people check on the spot what the map says about a crossin
 - **Street.** First which side, tapped on the map or chosen below it; then sidewalk on this side and how wide it is at its narrowest point, in four classes. Then stairs, surface, obstacles, shade, kind of street and space for cycling.
 - **At most four questions in a visit.** First those the map cannot answer; the next visit asks other ones.
 - **Step.** "Is there a step here?", only where the map has one.
+- **Fourteen more questions.** Ground material, lighting, speed limit, parking, handrail, height of the kerb, vibrating button, barriers, backrest and armrests, toilets to pay for, places for bicycles, wheelchair use and information boards.
+- **Barrier.** "Can a wheelchair or a pushchair get past this barrier?", only on a street where the map has one.
 - **Supporting elements.** "Is this ramp there?" with works, out of order, blocked or not there; the same for lift, bench, drinking fountain, toilet and bicycle parking.
 - **Ordinary questionnaires.** One question at a time, with the answer of the map proposed: people confirm it or change it.
 - **Always free to skip.** Nothing is required and every question offers "I don't know".
@@ -20,13 +22,12 @@ Three short forms let people check on the spot what the map says about a crossin
 
 ## Not included
 
-- **Attributes that never had a question**, such as lighting or handrails. Their texts are a proposal in the PlanEasy documentation.
 - **How people experience a ramp or a bench.** There is no approved question yet.
 - **Final translations.** The eight languages are drafts for native speakers to review.
 
 ## Checks
 
-- **Tried in Access Together on a computer**, at phone size, with sample map values: all three forms answered and saved before the older questions came back. With them, the street and crossing forms were answered again up to the review, four questions each.
+- **Tried in Access Together on a computer**, at phone size, with sample map values: all three forms answered and saved before the older questions came back. With them, the street and crossing forms were answered again up to the review, four questions each. With the fourteen new ones, a barrier and a bench were answered up to the review.
 - **Simulated on the San Pietro in Vincoli model:** one visit to each of its 15,072 crossings, streets and elements that offer a check never asked more than four questions.
 - **The asset check** of this repository passes.
 

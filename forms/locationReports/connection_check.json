@@ -126,6 +126,38 @@
             }
           },
           {
+            "text": "Does the traffic-light button vibrate when it is green?",
+            "answer_key": "signal_vibration",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "signal_vibration",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.signal_vibration",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              },
+              {
+                "text": "There is no button",
+                "value": "no_button"
+              }
+            ],
+            "show_if": {
+              "crossing_type": [
+                "signal",
+                "signal_with_island"
+              ]
+            }
+          },
+          {
             "text": "Is there a refuge island where people can stop between traffic lanes?",
             "answer_key": "refuge_island",
             "question_type": "single_option",
@@ -230,6 +262,39 @@
             }
           },
           {
+            "text": "How high is the kerb where people cross?",
+            "answer_key": "kerb_height",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "kerb_height",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.kerb_height",
+            "options": [
+              {
+                "text": "Level with the road",
+                "value": "level"
+              },
+              {
+                "text": "Lowered, with a small edge",
+                "value": "lowered"
+              },
+              {
+                "text": "As high as the rest of the sidewalk",
+                "value": "raised"
+              }
+            ],
+            "show_if": {
+              "crossing_type": {
+                "not": [
+                  "underpass_or_overpass"
+                ]
+              }
+            }
+          },
+          {
             "text": "Is there a step at this point?",
             "answer_key": "step_present",
             "question_type": "single_option",
@@ -289,7 +354,13 @@
       "#3 lanes": "3 lanes",
       "#4 lanes": "4 lanes",
       "#5 or more lanes": "5 or more lanes",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.",
+      "#How high is the kerb where people cross?": "How high is the kerb where people cross?",
+      "#Level with the road": "Level with the road",
+      "#Lowered, with a small edge": "Lowered, with a small edge",
+      "#As high as the rest of the sidewalk": "As high as the rest of the sidewalk",
+      "#Does the traffic-light button vibrate when it is green?": "Does the traffic-light button vibrate when it is green?",
+      "#There is no button": "There is no button"
     },
     "it": {
       "code": "it",
@@ -319,7 +390,13 @@
       "#3 lanes": "3 corsie",
       "#4 lanes": "4 corsie",
       "#5 or more lanes": "5 o più corsie",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Una corsia è una fascia di strada per una fila di veicoli in movimento. Le corsie degli autobus contano, i posti auto no."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Una corsia è una fascia di strada per una fila di veicoli in movimento. Le corsie degli autobus contano, i posti auto no.",
+      "#How high is the kerb where people cross?": "Quanto è alto il gradino del marciapiede dove si attraversa?",
+      "#Level with the road": "A livello della strada",
+      "#Lowered, with a small edge": "Ribassato, con un piccolo bordo",
+      "#As high as the rest of the sidewalk": "Alto come il resto del marciapiede",
+      "#Does the traffic-light button vibrate when it is green?": "Il pulsante del semaforo vibra quando è verde?",
+      "#There is no button": "Non c'è il pulsante"
     },
     "fr": {
       "code": "fr",
@@ -349,7 +426,13 @@
       "#3 lanes": "3 voies",
       "#4 lanes": "4 voies",
       "#5 or more lanes": "5 voies ou plus",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Une voie de circulation est une bande de route pour une file de véhicules en mouvement. Les voies de bus comptent, les places de stationnement non."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Une voie de circulation est une bande de route pour une file de véhicules en mouvement. Les voies de bus comptent, les places de stationnement non.",
+      "#How high is the kerb where people cross?": "Quelle est la hauteur de la bordure du trottoir là où l'on traverse ?",
+      "#Level with the road": "Au niveau de la chaussée",
+      "#Lowered, with a small edge": "Abaissée, avec un petit rebord",
+      "#As high as the rest of the sidewalk": "Aussi haute que le reste du trottoir",
+      "#Does the traffic-light button vibrate when it is green?": "Le bouton du feu vibre-t-il quand c'est vert ?",
+      "#There is no button": "Il n'y a pas de bouton"
     },
     "de": {
       "code": "de",
@@ -379,7 +462,13 @@
       "#3 lanes": "3 Fahrspuren",
       "#4 lanes": "4 Fahrspuren",
       "#5 or more lanes": "5 oder mehr Fahrspuren",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Eine Fahrspur ist ein Fahrbahnstreifen für eine Reihe fahrender Fahrzeuge. Busspuren zählen mit, Parkplätze nicht."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Eine Fahrspur ist ein Fahrbahnstreifen für eine Reihe fahrender Fahrzeuge. Busspuren zählen mit, Parkplätze nicht.",
+      "#How high is the kerb where people cross?": "Wie hoch ist der Bordstein, wo man die Straße überquert?",
+      "#Level with the road": "Auf Höhe der Fahrbahn",
+      "#Lowered, with a small edge": "Abgesenkt, mit kleiner Kante",
+      "#As high as the rest of the sidewalk": "So hoch wie der übrige Gehweg",
+      "#Does the traffic-light button vibrate when it is green?": "Vibriert der Ampelknopf bei Grün?",
+      "#There is no button": "Es gibt keinen Knopf"
     },
     "tr": {
       "code": "tr",
@@ -409,7 +498,13 @@
       "#3 lanes": "3 şerit",
       "#4 lanes": "4 şerit",
       "#5 or more lanes": "5 veya daha fazla şerit",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Trafik şeridi, hareket hâlindeki tek sıra araç için ayrılmış yol şerididir. Otobüs şeritleri sayılır, park yerleri sayılmaz."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Trafik şeridi, hareket hâlindeki tek sıra araç için ayrılmış yol şerididir. Otobüs şeritleri sayılır, park yerleri sayılmaz.",
+      "#How high is the kerb where people cross?": "Karşıya geçilen yerde kaldırım kenarı ne kadar yüksek?",
+      "#Level with the road": "Yolla aynı seviyede",
+      "#Lowered, with a small edge": "Alçaltılmış, küçük bir kenarı var",
+      "#As high as the rest of the sidewalk": "Kaldırımın geri kalanı kadar yüksek",
+      "#Does the traffic-light button vibrate when it is green?": "Yeşil yandığında trafik ışığı düğmesi titreşiyor mu?",
+      "#There is no button": "Düğme yok"
     },
     "fa": {
       "code": "fa",
@@ -439,7 +534,13 @@
       "#3 lanes": "۳ خط",
       "#4 lanes": "۴ خط",
       "#5 or more lanes": "۵ خط یا بیشتر",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "خط عبور نواری از خیابان برای یک ردیف خودروی در حال حرکت است. خط اتوبوس حساب می‌شود، جای پارک نه."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "خط عبور نواری از خیابان برای یک ردیف خودروی در حال حرکت است. خط اتوبوس حساب می‌شود، جای پارک نه.",
+      "#How high is the kerb where people cross?": "لبه‌ی پیاده‌رو در محل عبور چقدر بلند است؟",
+      "#Level with the road": "هم‌سطح خیابان",
+      "#Lowered, with a small edge": "پایین‌آورده، با لبه‌ای کوچک",
+      "#As high as the rest of the sidewalk": "به بلندی بقیه‌ی پیاده‌رو",
+      "#Does the traffic-light button vibrate when it is green?": "آیا دکمه‌ی چراغ راهنما هنگام سبز شدن می‌لرزد؟",
+      "#There is no button": "دکمه‌ای نیست"
     },
     "hu": {
       "code": "hu",
@@ -469,7 +570,13 @@
       "#3 lanes": "3 sáv",
       "#4 lanes": "4 sáv",
       "#5 or more lanes": "5 vagy több sáv",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A forgalmi sáv az úttest egy sávja egy sor haladó jármű számára. A buszsávok számítanak, a parkolóhelyek nem."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A forgalmi sáv az úttest egy sávja egy sor haladó jármű számára. A buszsávok számítanak, a parkolóhelyek nem.",
+      "#How high is the kerb where people cross?": "Milyen magas a járdaszegély ott, ahol átkelnek?",
+      "#Level with the road": "Az úttesttel egy szintben",
+      "#Lowered, with a small edge": "Süllyesztett, kis peremmel",
+      "#As high as the rest of the sidewalk": "Olyan magas, mint a járda többi része",
+      "#Does the traffic-light button vibrate when it is green?": "Rezeg a jelzőlámpa gombja, amikor zöld?",
+      "#There is no button": "Nincs gomb"
     },
     "ar": {
       "code": "ar",
@@ -499,7 +606,13 @@
       "#3 lanes": "3 مسارات",
       "#4 lanes": "4 مسارات",
       "#5 or more lanes": "5 مسارات أو أكثر",
-      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "حارة السير شريط من الطريق لصف واحد من المركبات المتحركة. تُحسب حارات الحافلات، ولا تُحسب أماكن الوقوف."
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "حارة السير شريط من الطريق لصف واحد من المركبات المتحركة. تُحسب حارات الحافلات، ولا تُحسب أماكن الوقوف.",
+      "#How high is the kerb where people cross?": "ما ارتفاع حافة الرصيف حيث يعبر الناس؟",
+      "#Level with the road": "بمستوى الطريق",
+      "#Lowered, with a small edge": "منخفضة، مع حافة صغيرة",
+      "#As high as the rest of the sidewalk": "بارتفاع بقية الرصيف",
+      "#Does the traffic-light button vibrate when it is green?": "هل يهتز زر إشارة المرور عندما تكون خضراء؟",
+      "#There is no button": "لا يوجد زر"
     }
   },
   "id": "smarturbanity_connection_check",
