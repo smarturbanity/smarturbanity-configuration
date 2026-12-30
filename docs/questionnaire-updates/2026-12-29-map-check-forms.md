@@ -5,9 +5,9 @@ are approved. The three forms are new (1.0.0) and offered in the two Rome pilots
 
 | Form | Questions |
 |---|---|
-| Crossing (`connection_check`) | kind of crossing (existing question, here optional), tactile paving, sound signal, step |
-| Street (`segment_check`) | which side (Side 1, Side 2), sidewalk on this side, its width at the narrowest point, step |
-| Supporting element (`supporting_element_check`) | "Is this ... there?" for ramp, lift, bench, drinking fountain, toilet, bicycle parking |
+| Crossing (`connection_check`) | kind of crossing (existing question, here optional), tactile paving, sound signal, refuge island, how the green light comes, lanes to cross, step |
+| Street (`segment_check`) | which side (Side 1, Side 2), sidewalk on this side, its width at the narrowest point, separation of a walking area at road level, stairs and how many steps, problems of the surface, obstacles, cycling space with its separation and surface, kind of street, shade, step |
+| Supporting element (`supporting_element_check`) | "Is this ... there?" for ramp, lift, bench, drinking fountain, toilet, bicycle parking; whether a ramp is too steep |
 
 - **Nothing is required** and every question offers "I don't know", so a skipped
   question, an unknown answer and an answer stay distinct.
@@ -21,6 +21,16 @@ are approved. The three forms are new (1.0.0) and offered in the two Rome pilots
   tap side 1 or side 2 on the map, or choose the same answer below it. The answers are
   saved as `right` and `left` along the segment (`sidewalk_side`); a sidewalk drawn as a
   line of its own has no sides, so the question is not asked.
+- **Questions brought back** (Lory, 2026-12-30): fifteen questions of the earlier forms
+  (`street_segment_assessment`, `street_connection_assessment` and
+  `geolocated_perception_report` as of 2026-11-22, and the current `street_type`), with
+  their texts, options, ids and versions unchanged and their eight-language texts.
+  Here they are optional.
+- **At most four questions in a visit** to a crossing or a street
+  (`options.max_questions`): those marked `always_ask`, then those the map has no
+  answer for, then those to confirm. The app varies which ones from visit to visit.
+- **A path only for people on foot** (`element.check: path`) has no sides: the form
+  starts from its width, stairs, surface, obstacles and shade.
 - **The width has four classes** (under 0.9 m, 0.9 to 1.5, 1.5 to 2.5, over 2.5):
   people estimate it by eye.
 - **Not decided yet:** how people describe their experience of a supporting element.

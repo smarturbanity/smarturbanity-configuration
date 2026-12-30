@@ -8,7 +8,8 @@
     "image_alt": "#Street with a missing section and a plus sign",
     "estimated_minutes": 1,
     "options": {
-      "review_mode": true
+      "review_mode": true,
+      "max_questions": 4
     },
     "sections": [
       {
@@ -66,7 +67,8 @@
               "element.check": [
                 "data"
               ]
-            }
+            },
+            "always_ask": true
           },
           {
             "text": "Is there tactile paving?",
@@ -124,6 +126,110 @@
             }
           },
           {
+            "text": "Is there a refuge island where people can stop between traffic lanes?",
+            "answer_key": "refuge_island",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "refuge_island",
+            "question_version": "1.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.refuge_island",
+            "options": [
+              {
+                "text": "Yes",
+                "value": "yes"
+              },
+              {
+                "text": "No",
+                "value": "no"
+              }
+            ],
+            "show_if": {
+              "crossing_type": {
+                "not": [
+                  "signal",
+                  "signal_with_island",
+                  "underpass_or_overpass"
+                ]
+              }
+            }
+          },
+          {
+            "text": "How do you get the green light to cross?",
+            "answer_key": "signal_call",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "signal_call",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.signal_call",
+            "options": [
+              {
+                "text": "It comes by itself, every cycle",
+                "value": "automatic"
+              },
+              {
+                "text": "You have to press the button, and it works",
+                "value": "push_button_working"
+              },
+              {
+                "text": "There is a button, but it does not work",
+                "value": "push_button_broken"
+              }
+            ],
+            "show_if": {
+              "crossing_type": [
+                "signal",
+                "signal_with_island"
+              ]
+            }
+          },
+          {
+            "text": "How many traffic lanes must people cross here?",
+            "help": "A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.",
+            "answer_key": "lanes_crossed",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "lanes_crossed",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "1 lane",
+                "value": "1"
+              },
+              {
+                "text": "2 lanes",
+                "value": "2"
+              },
+              {
+                "text": "3 lanes",
+                "value": "3"
+              },
+              {
+                "text": "4 lanes",
+                "value": "4"
+              },
+              {
+                "text": "5 or more lanes",
+                "value": "5_plus"
+              }
+            ],
+            "show_if": {
+              "crossing_type": {
+                "not": [
+                  "underpass_or_overpass"
+                ]
+              }
+            }
+          },
+          {
             "text": "Is there a step at this point?",
             "answer_key": "step_present",
             "question_type": "single_option",
@@ -171,7 +277,19 @@
       "#Yes": "Yes",
       "#No": "No",
       "#Do the traffic lights have a sound signal?": "Do the traffic lights have a sound signal?",
-      "#Is there a step at this point?": "Is there a step at this point?"
+      "#Is there a step at this point?": "Is there a step at this point?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Is there a refuge island where people can stop between traffic lanes?",
+      "#How do you get the green light to cross?": "How do you get the green light to cross?",
+      "#It comes by itself, every cycle": "It comes by itself, every cycle",
+      "#You have to press the button, and it works": "You have to press the button, and it works",
+      "#There is a button, but it does not work": "There is a button, but it does not work",
+      "#How many traffic lanes must people cross here?": "How many traffic lanes must people cross here?",
+      "#1 lane": "1 lane",
+      "#2 lanes": "2 lanes",
+      "#3 lanes": "3 lanes",
+      "#4 lanes": "4 lanes",
+      "#5 or more lanes": "5 or more lanes",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not."
     },
     "it": {
       "code": "it",
@@ -189,7 +307,19 @@
       "#Yes": "Sì",
       "#No": "No",
       "#Do the traffic lights have a sound signal?": "Il semaforo ha un segnale sonoro?",
-      "#Is there a step at this point?": "C'è un gradino in questo punto?"
+      "#Is there a step at this point?": "C'è un gradino in questo punto?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "È presente un’isola salvagente dove fermarsi tra le corsie?",
+      "#How do you get the green light to cross?": "Come si ottiene il verde per attraversare?",
+      "#It comes by itself, every cycle": "Arriva da solo, a ogni ciclo",
+      "#You have to press the button, and it works": "Bisogna premere il pulsante, e funziona",
+      "#There is a button, but it does not work": "C'è il pulsante, ma non funziona",
+      "#How many traffic lanes must people cross here?": "Quante corsie di traffico devono attraversare le persone qui?",
+      "#1 lane": "1 corsia",
+      "#2 lanes": "2 corsie",
+      "#3 lanes": "3 corsie",
+      "#4 lanes": "4 corsie",
+      "#5 or more lanes": "5 o più corsie",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Una corsia è una fascia di strada per una fila di veicoli in movimento. Le corsie degli autobus contano, i posti auto no."
     },
     "fr": {
       "code": "fr",
@@ -207,7 +337,19 @@
       "#Yes": "Oui",
       "#No": "Non",
       "#Do the traffic lights have a sound signal?": "Le feu a-t-il un signal sonore ?",
-      "#Is there a step at this point?": "Y a-t-il une marche à cet endroit ?"
+      "#Is there a step at this point?": "Y a-t-il une marche à cet endroit ?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Y a-t-il un îlot refuge où s’arrêter entre les voies de circulation ?",
+      "#How do you get the green light to cross?": "Comment obtient-on le feu vert pour traverser ?",
+      "#It comes by itself, every cycle": "Il arrive tout seul, à chaque cycle",
+      "#You have to press the button, and it works": "Il faut appuyer sur le bouton, et il fonctionne",
+      "#There is a button, but it does not work": "Il y a un bouton, mais il ne fonctionne pas",
+      "#How many traffic lanes must people cross here?": "Combien de voies de circulation faut-il traverser ici ?",
+      "#1 lane": "1 voie",
+      "#2 lanes": "2 voies",
+      "#3 lanes": "3 voies",
+      "#4 lanes": "4 voies",
+      "#5 or more lanes": "5 voies ou plus",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Une voie de circulation est une bande de route pour une file de véhicules en mouvement. Les voies de bus comptent, les places de stationnement non."
     },
     "de": {
       "code": "de",
@@ -225,7 +367,19 @@
       "#Yes": "Ja",
       "#No": "Nein",
       "#Do the traffic lights have a sound signal?": "Hat die Ampel ein Tonsignal?",
-      "#Is there a step at this point?": "Gibt es an dieser Stelle eine Stufe?"
+      "#Is there a step at this point?": "Gibt es an dieser Stelle eine Stufe?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Gibt es eine Schutzinsel, auf der man zwischen den Fahrspuren warten kann?",
+      "#How do you get the green light to cross?": "Wie bekommt man Grün zum Überqueren?",
+      "#It comes by itself, every cycle": "Es kommt von selbst, bei jedem Umlauf",
+      "#You have to press the button, and it works": "Man muss den Knopf drücken, und er funktioniert",
+      "#There is a button, but it does not work": "Es gibt einen Knopf, aber er funktioniert nicht",
+      "#How many traffic lanes must people cross here?": "Wie viele Fahrspuren müssen hier überquert werden?",
+      "#1 lane": "1 Fahrspur",
+      "#2 lanes": "2 Fahrspuren",
+      "#3 lanes": "3 Fahrspuren",
+      "#4 lanes": "4 Fahrspuren",
+      "#5 or more lanes": "5 oder mehr Fahrspuren",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Eine Fahrspur ist ein Fahrbahnstreifen für eine Reihe fahrender Fahrzeuge. Busspuren zählen mit, Parkplätze nicht."
     },
     "tr": {
       "code": "tr",
@@ -243,7 +397,19 @@
       "#Yes": "Evet",
       "#No": "Hayır",
       "#Do the traffic lights have a sound signal?": "Trafik ışığının sesli sinyali var mı?",
-      "#Is there a step at this point?": "Bu noktada basamak var mı?"
+      "#Is there a step at this point?": "Bu noktada basamak var mı?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Trafik şeritleri arasında beklenebilecek bir refüj adası var mı?",
+      "#How do you get the green light to cross?": "Karşıya geçmek için yeşil ışık nasıl yanıyor?",
+      "#It comes by itself, every cycle": "Her döngüde kendiliğinden yanıyor",
+      "#You have to press the button, and it works": "Düğmeye basmak gerekiyor ve çalışıyor",
+      "#There is a button, but it does not work": "Düğme var ama çalışmıyor",
+      "#How many traffic lanes must people cross here?": "Burada kaç trafik şeridi geçilmelidir?",
+      "#1 lane": "1 şerit",
+      "#2 lanes": "2 şerit",
+      "#3 lanes": "3 şerit",
+      "#4 lanes": "4 şerit",
+      "#5 or more lanes": "5 veya daha fazla şerit",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "Trafik şeridi, hareket hâlindeki tek sıra araç için ayrılmış yol şerididir. Otobüs şeritleri sayılır, park yerleri sayılmaz."
     },
     "fa": {
       "code": "fa",
@@ -261,7 +427,19 @@
       "#Yes": "بله",
       "#No": "خیر",
       "#Do the traffic lights have a sound signal?": "آیا چراغ راهنما علامت صوتی دارد؟",
-      "#Is there a step at this point?": "آیا در این نقطه پله هست؟"
+      "#Is there a step at this point?": "آیا در این نقطه پله هست؟",
+      "#Is there a refuge island where people can stop between traffic lanes?": "آیا جزیرهٔ میانی برای توقف بین خط‌های عبور خودروها وجود دارد؟",
+      "#How do you get the green light to cross?": "چطور چراغ سبز برای عبور روشن می‌شود؟",
+      "#It comes by itself, every cycle": "خودش در هر چرخه روشن می‌شود",
+      "#You have to press the button, and it works": "باید دکمه را فشار داد و کار می‌کند",
+      "#There is a button, but it does not work": "دکمه هست، اما کار نمی‌کند",
+      "#How many traffic lanes must people cross here?": "در اینجا چند خط عبور خودرو باید طی شود؟",
+      "#1 lane": "۱ خط",
+      "#2 lanes": "۲ خط",
+      "#3 lanes": "۳ خط",
+      "#4 lanes": "۴ خط",
+      "#5 or more lanes": "۵ خط یا بیشتر",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "خط عبور نواری از خیابان برای یک ردیف خودروی در حال حرکت است. خط اتوبوس حساب می‌شود، جای پارک نه."
     },
     "hu": {
       "code": "hu",
@@ -279,7 +457,19 @@
       "#Yes": "Igen",
       "#No": "Nem",
       "#Do the traffic lights have a sound signal?": "Van hangjelzése a jelzőlámpának?",
-      "#Is there a step at this point?": "Van lépcsőfok ezen a ponton?"
+      "#Is there a step at this point?": "Van lépcsőfok ezen a ponton?",
+      "#Is there a refuge island where people can stop between traffic lanes?": "Van menedéksziget, ahol meg lehet állni a forgalmi sávok között?",
+      "#How do you get the green light to cross?": "Hogyan lesz zöld az átkeléshez?",
+      "#It comes by itself, every cycle": "Magától jön, minden ciklusban",
+      "#You have to press the button, and it works": "Meg kell nyomni a gombot, és működik",
+      "#There is a button, but it does not work": "Van gomb, de nem működik",
+      "#How many traffic lanes must people cross here?": "Hány forgalmi sávot kell itt keresztezni?",
+      "#1 lane": "1 sáv",
+      "#2 lanes": "2 sáv",
+      "#3 lanes": "3 sáv",
+      "#4 lanes": "4 sáv",
+      "#5 or more lanes": "5 vagy több sáv",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "A forgalmi sáv az úttest egy sávja egy sor haladó jármű számára. A buszsávok számítanak, a parkolóhelyek nem."
     },
     "ar": {
       "code": "ar",
@@ -297,7 +487,19 @@
       "#Yes": "نعم",
       "#No": "لا",
       "#Do the traffic lights have a sound signal?": "هل لإشارة المرور إشارة صوتية؟",
-      "#Is there a step at this point?": "هل توجد درجة في هذه النقطة؟"
+      "#Is there a step at this point?": "هل توجد درجة في هذه النقطة؟",
+      "#Is there a refuge island where people can stop between traffic lanes?": "هل توجد جزيرة أمان يمكن الوقوف عليها بين مسارات المركبات؟",
+      "#How do you get the green light to cross?": "كيف تُتاح الإشارة الخضراء للعبور؟",
+      "#It comes by itself, every cycle": "تأتي تلقائيًا في كل دورة",
+      "#You have to press the button, and it works": "يجب الضغط على الزر، وهو يعمل",
+      "#There is a button, but it does not work": "يوجد زر، لكنه لا يعمل",
+      "#How many traffic lanes must people cross here?": "كم مسارًا مروريًا يجب عبوره هنا؟",
+      "#1 lane": "مسار واحد",
+      "#2 lanes": "مساران",
+      "#3 lanes": "3 مسارات",
+      "#4 lanes": "4 مسارات",
+      "#5 or more lanes": "5 مسارات أو أكثر",
+      "#A traffic lane is a strip of road for one line of moving vehicles. Bus lanes count, parking spaces do not.": "حارة السير شريط من الطريق لصف واحد من المركبات المتحركة. تُحسب حارات الحافلات، ولا تُحسب أماكن الوقوف."
     }
   },
   "id": "smarturbanity_connection_check",

@@ -8,7 +8,8 @@
     "image_alt": "#Street with a missing section and a plus sign",
     "estimated_minutes": 1,
     "options": {
-      "review_mode": true
+      "review_mode": true,
+      "max_questions": 4
     },
     "sections": [
       {
@@ -38,7 +39,8 @@
               "element.check": [
                 "side"
               ]
-            }
+            },
+            "always_ask": true
           },
           {
             "text": "Is there a sidewalk on this side?",
@@ -75,7 +77,8 @@
                   ]
                 }
               ]
-            }
+            },
+            "always_ask": true
           },
           {
             "text": "How wide is it at its narrowest point?",
@@ -108,8 +111,513 @@
             ],
             "help": "Count the free space, without cars, bins and tables.",
             "show_if": {
+              "$any": [
+                {
+                  "sidewalk_present": [
+                    "yes"
+                  ]
+                },
+                {
+                  "element.check": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "If the walking area is at road level, how is it separated from traffic?",
+            "help": "Bollards are short posts that stop vehicles from entering the walking area.",
+            "answer_key": "level_walking_separation",
+            "question_type": "multiple_options",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "level_walking_separation",
+            "question_version": "1.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "Paint or road markings only",
+                "value": "markings_only"
+              },
+              {
+                "text": "Bollards",
+                "value": "bollards"
+              },
+              {
+                "text": "Guard rail or barrier",
+                "value": "barrier"
+              },
+              {
+                "text": "Planted strip, bushes, or planters",
+                "value": "planted_strip"
+              },
+              {
+                "text": "No separation",
+                "value": "no_separation",
+                "exclusive": true
+              }
+            ],
+            "show_if": {
               "sidewalk_present": [
+                "no"
+              ]
+            }
+          },
+          {
+            "text": "Are there steps or stairs along this path?",
+            "answer_key": "walking_stairs_present",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "walking_stairs_present",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.walking_stairs_present",
+            "options": [
+              {
+                "text": "No",
+                "value": "no"
+              },
+              {
+                "text": "Yes",
+                "value": "yes"
+              }
+            ],
+            "show_if": {
+              "$any": [
+                {
+                  "sidewalk_present": [
+                    "yes"
+                  ]
+                },
+                {
+                  "element.check": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "How many steps are there?",
+            "answer_key": "walking_stairs_extent",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "walking_stairs_extent",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.walking_stairs_extent",
+            "options": [
+              {
+                "text": "A few steps, up to about 10",
+                "value": "1_few_steps"
+              },
+              {
+                "text": "About 11–20 steps",
+                "value": "2_11_20_steps"
+              },
+              {
+                "text": "More than 20 steps",
+                "value": "3_more_than_20_steps"
+              }
+            ],
+            "show_if": {
+              "walking_stairs_present": [
                 "yes"
+              ]
+            },
+            "always_ask": true
+          },
+          {
+            "text": "What problems affect the walking surface?",
+            "help": "A side slope is when the walking surface tilts sideways, across the direction of walking.",
+            "answer_key": "walking_surface_problems",
+            "question_type": "multiple_options",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "walking_surface_problems",
+            "question_version": "1.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "Uneven surface",
+                "value": "uneven_surface"
+              },
+              {
+                "text": "Cracks",
+                "value": "cracks"
+              },
+              {
+                "text": "Potholes",
+                "value": "potholes"
+              },
+              {
+                "text": "Raised edges or bumps",
+                "value": "raised_edges_bumps"
+              },
+              {
+                "text": "Tree roots",
+                "value": "tree_roots"
+              },
+              {
+                "text": "Side slope feels uncomfortable",
+                "value": "side_slope"
+              },
+              {
+                "text": "Steps or sudden level changes",
+                "value": "level_changes"
+              },
+              {
+                "text": "No curb ramp to get on or off the sidewalk",
+                "value": "missing_curb_ramp"
+              },
+              {
+                "text": "Slippery when wet",
+                "value": "slippery_wet"
+              },
+              {
+                "text": "Water collects after rain",
+                "value": "water_collects"
+              },
+              {
+                "text": "No clear problem",
+                "value": "none",
+                "exclusive": true
+              }
+            ],
+            "show_if": {
+              "$any": [
+                {
+                  "sidewalk_present": [
+                    "yes"
+                  ]
+                },
+                {
+                  "element.check": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "What obstacles reduce the walking space?",
+            "answer_key": "walking_obstacles",
+            "question_type": "multiple_options",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "walking_obstacles",
+            "question_version": "1.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "Parked cars",
+                "value": "parked_cars"
+              },
+              {
+                "text": "Bicycles, e-scooters, or motorcycles parked on the sidewalk",
+                "value": "micromobility_parked"
+              },
+              {
+                "text": "Trees, poles, signs, or utility boxes",
+                "value": "fixed_objects"
+              },
+              {
+                "text": "Overgrown plants or weeds",
+                "value": "vegetation"
+              },
+              {
+                "text": "Outdoor café or restaurant seating",
+                "value": "outdoor_seating"
+              },
+              {
+                "text": "Shop displays or street vendors",
+                "value": "shop_displays_vendors"
+              },
+              {
+                "text": "Waste bins or rubbish bags",
+                "value": "waste_bins_bags"
+              },
+              {
+                "text": "Dog waste",
+                "value": "dog_waste"
+              },
+              {
+                "text": "Construction works",
+                "value": "construction"
+              },
+              {
+                "text": "People waiting in queues",
+                "value": "queues"
+              },
+              {
+                "text": "Flooded areas after rain",
+                "value": "flooding"
+              },
+              {
+                "text": "No clear obstacle",
+                "value": "none",
+                "exclusive": true
+              }
+            ],
+            "show_if": {
+              "$any": [
+                {
+                  "sidewalk_present": [
+                    "yes"
+                  ]
+                },
+                {
+                  "element.check": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "text": "Is there a space for cycling on this street?",
+            "help": "A school street is a street next to a school that is closed to motor traffic when children arrive and leave.",
+            "answer_key": "bike_facility",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bike_facility",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "prefill_from": "element.bike_facility",
+            "options": [
+              {
+                "text": "No space for bicycles: people cycle in ordinary traffic",
+                "value": "no_bike_facility"
+              },
+              {
+                "text": "No space for bicycles, but the limit is 30 km/h or it is a school street",
+                "value": "low_speed_street"
+              },
+              {
+                "text": "Cycle lane or path, but it stops",
+                "value": "interrupted_bike_facility"
+              },
+              {
+                "text": "Continuous cycle lane or path",
+                "value": "dedicated_bike_facility"
+              },
+              {
+                "text": "Path shared by people walking and cycling",
+                "value": "shared_ped_bike_path"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "side"
+              ]
+            }
+          },
+          {
+            "text": "How is the cycling space separated from motor traffic?",
+            "answer_key": "bike_separation_traffic",
+            "question_type": "multiple_options",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bike_separation_traffic",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "Paint or road markings only",
+                "value": "markings_only"
+              },
+              {
+                "text": "Bollards, barriers, kerbs, or planters",
+                "value": "physical_separation"
+              },
+              {
+                "text": "Parked cars",
+                "value": "parked_cars"
+              }
+            ],
+            "show_if": {
+              "bike_facility": [
+                "interrupted_bike_facility",
+                "dedicated_bike_facility"
+              ]
+            },
+            "always_ask": true
+          },
+          {
+            "text": "How is the cycling space separated from people walking?",
+            "answer_key": "bike_separation_pedestrians",
+            "question_type": "multiple_options",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bike_separation_pedestrians",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "add_other": true,
+            "options": [
+              {
+                "text": "Separated, at the same level",
+                "value": "separate_same_level"
+              },
+              {
+                "text": "At a different level or behind a kerb",
+                "value": "different_level_from_pedestrians"
+              }
+            ],
+            "show_if": {
+              "bike_facility": [
+                "interrupted_bike_facility",
+                "dedicated_bike_facility"
+              ]
+            },
+            "always_ask": true
+          },
+          {
+            "text": "What surface does the cycling infrastructure have?",
+            "answer_key": "bike_surface_type",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "bike_surface_type",
+            "question_version": "2.1.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Asphalt",
+                "value": "asphalt"
+              },
+              {
+                "text": "Concrete",
+                "value": "concrete"
+              },
+              {
+                "text": "Blocks or tiles",
+                "value": "blocks_tiles"
+              },
+              {
+                "text": "Cobblestones",
+                "value": "cobblestones"
+              },
+              {
+                "text": "Gravel or packed earth",
+                "value": "gravel_or_earth"
+              },
+              {
+                "text": "Mixed surface types",
+                "value": "mixed"
+              }
+            ],
+            "show_if": {
+              "bike_facility": [
+                "interrupted_bike_facility",
+                "dedicated_bike_facility",
+                "shared_ped_bike_path"
+              ]
+            }
+          },
+          {
+            "text": "How much shade is there here on hot days?",
+            "answer_key": "place_shade",
+            "question_type": "single_option",
+            "answer_scale": "score",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "place_shade",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "No shade",
+                "value": "none"
+              },
+              {
+                "text": "Very little shade",
+                "value": "very_little"
+              },
+              {
+                "text": "Some shade",
+                "value": "some"
+              },
+              {
+                "text": "Plenty of shade",
+                "value": "plenty"
+              },
+              {
+                "text": "Shade almost everywhere",
+                "value": "almost_everywhere"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "side",
+                "data",
+                "path"
+              ]
+            }
+          },
+          {
+            "text": "What kind of street is this?",
+            "help": "Choose the kind of street that best matches this one.",
+            "answer_key": "street_type",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "street_type",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Narrow street without a sidewalk",
+                "value": "alley_no_sidewalk",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Neighbourhood street",
+                "value": "neighbourhood_street",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Avenue with several lanes",
+                "value": "multi_lane_avenue",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Street with a tram or a bus lane",
+                "value": "tram_or_bus_lane_street",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Pedestrian area",
+                "value": "pedestrian_area",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              },
+              {
+                "text": "Fast through road",
+                "value": "through_road",
+                "image": "https://raw.githubusercontent.com/smarturbanity/smarturbanity-configuration/main/forms/locationReports/assets/types/type.svg"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "side"
               ]
             }
           },
@@ -161,7 +669,78 @@
       "#Is there a step at this point?": "Is there a step at this point?",
       "#Side 1": "Side 1",
       "#Side 2": "Side 2",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "Which side are you looking at? Tap it on the map or choose it here."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Which side are you looking at? Tap it on the map or choose it here.",
+      "#If the walking area is at road level, how is it separated from traffic?": "If the walking area is at road level, how is it separated from traffic?",
+      "#Paint or road markings only": "Paint or road markings only",
+      "#Bollards": "Bollards",
+      "#Guard rail or barrier": "Guard rail or barrier",
+      "#Planted strip, bushes, or planters": "Planted strip, bushes, or planters",
+      "#No separation": "No separation",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "Bollards are short posts that stop vehicles from entering the walking area.",
+      "#Are there steps or stairs along this path?": "Are there steps or stairs along this path?",
+      "#How many steps are there?": "How many steps are there?",
+      "#A few steps, up to about 10": "A few steps, up to about 10",
+      "#About 11–20 steps": "About 11–20 steps",
+      "#More than 20 steps": "More than 20 steps",
+      "#What problems affect the walking surface?": "What problems affect the walking surface?",
+      "#Uneven surface": "Uneven surface",
+      "#Cracks": "Cracks",
+      "#Potholes": "Potholes",
+      "#Raised edges or bumps": "Raised edges or bumps",
+      "#Tree roots": "Tree roots",
+      "#Side slope feels uncomfortable": "Side slope feels uncomfortable",
+      "#Steps or sudden level changes": "Steps or sudden level changes",
+      "#No curb ramp to get on or off the sidewalk": "No curb ramp to get on or off the sidewalk",
+      "#Slippery when wet": "Slippery when wet",
+      "#Water collects after rain": "Water collects after rain",
+      "#No clear problem": "No clear problem",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "A side slope is when the walking surface tilts sideways, across the direction of walking.",
+      "#What obstacles reduce the walking space?": "What obstacles reduce the walking space?",
+      "#Parked cars": "Parked cars",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "Bicycles, e-scooters, or motorcycles parked on the sidewalk",
+      "#Trees, poles, signs, or utility boxes": "Trees, poles, signs, or utility boxes",
+      "#Overgrown plants or weeds": "Overgrown plants or weeds",
+      "#Outdoor café or restaurant seating": "Outdoor café or restaurant seating",
+      "#Shop displays or street vendors": "Shop displays or street vendors",
+      "#Waste bins or rubbish bags": "Waste bins or rubbish bags",
+      "#Dog waste": "Dog waste",
+      "#Construction works": "Construction works",
+      "#People waiting in queues": "People waiting in queues",
+      "#Flooded areas after rain": "Flooded areas after rain",
+      "#No clear obstacle": "No clear obstacle",
+      "#Is there a space for cycling on this street?": "Is there a space for cycling on this street?",
+      "#No space for bicycles: people cycle in ordinary traffic": "No space for bicycles: people cycle in ordinary traffic",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "No space for bicycles, but the limit is 30 km/h or it is a school street",
+      "#Cycle lane or path, but it stops": "Cycle lane or path, but it stops",
+      "#Continuous cycle lane or path": "Continuous cycle lane or path",
+      "#Path shared by people walking and cycling": "Path shared by people walking and cycling",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "A school street is a street next to a school that is closed to motor traffic when children arrive and leave.",
+      "#How is the cycling space separated from motor traffic?": "How is the cycling space separated from motor traffic?",
+      "#Bollards, barriers, kerbs, or planters": "Bollards, barriers, kerbs, or planters",
+      "#How is the cycling space separated from people walking?": "How is the cycling space separated from people walking?",
+      "#Separated, at the same level": "Separated, at the same level",
+      "#At a different level or behind a kerb": "At a different level or behind a kerb",
+      "#What surface does the cycling infrastructure have?": "What surface does the cycling infrastructure have?",
+      "#Asphalt": "Asphalt",
+      "#Concrete": "Concrete",
+      "#Blocks or tiles": "Blocks or tiles",
+      "#Cobblestones": "Cobblestones",
+      "#Gravel or packed earth": "Gravel or packed earth",
+      "#Mixed surface types": "Mixed surface types",
+      "#How much shade is there here on hot days?": "How much shade is there here on hot days?",
+      "#No shade": "No shade",
+      "#Very little shade": "Very little shade",
+      "#Some shade": "Some shade",
+      "#Plenty of shade": "Plenty of shade",
+      "#Shade almost everywhere": "Shade almost everywhere",
+      "#What kind of street is this?": "What kind of street is this?",
+      "#Narrow street without a sidewalk": "Narrow street without a sidewalk",
+      "#Neighbourhood street": "Neighbourhood street",
+      "#Avenue with several lanes": "Avenue with several lanes",
+      "#Street with a tram or a bus lane": "Street with a tram or a bus lane",
+      "#Pedestrian area": "Pedestrian area",
+      "#Fast through road": "Fast through road",
+      "#Choose the kind of street that best matches this one.": "Choose the kind of street that best matches this one."
     },
     "it": {
       "code": "it",
@@ -179,7 +758,78 @@
       "#Is there a step at this point?": "C'è un gradino in questo punto?",
       "#Side 1": "Lato 1",
       "#Side 2": "Lato 2",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "Quale lato stai guardando? Toccalo sulla mappa o sceglilo qui."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Quale lato stai guardando? Toccalo sulla mappa o sceglilo qui.",
+      "#If the walking area is at road level, how is it separated from traffic?": "Se lo spazio pedonale è a livello strada, come è separato dal traffico?",
+      "#Paint or road markings only": "Solo strisce dipinte a terra",
+      "#Bollards": "Dissuasori",
+      "#Guard rail or barrier": "Guardrail o barriera",
+      "#Planted strip, bushes, or planters": "Fascia verde, cespugli o fioriere",
+      "#No separation": "Nessuna separazione",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "I dissuasori sono paletti bassi che impediscono ai veicoli di entrare nello spazio pedonale.",
+      "#Are there steps or stairs along this path?": "Ci sono gradini o scale lungo questo percorso?",
+      "#How many steps are there?": "Quanti gradini ci sono?",
+      "#A few steps, up to about 10": "Pochi gradini, fino a circa 10",
+      "#About 11–20 steps": "Circa 11–20 gradini",
+      "#More than 20 steps": "Più di 20 gradini",
+      "#What problems affect the walking surface?": "Quali problemi presenta la superficie del percorso pedonale?",
+      "#Uneven surface": "Superficie irregolare",
+      "#Cracks": "Crepe",
+      "#Potholes": "Buche",
+      "#Raised edges or bumps": "Bordi rialzati o dossi",
+      "#Tree roots": "Radici degli alberi",
+      "#Side slope feels uncomfortable": "Pendenza laterale scomoda",
+      "#Steps or sudden level changes": "Gradini o dislivelli improvvisi",
+      "#No curb ramp to get on or off the sidewalk": "Manca lo scivolo per scendere o salire dal marciapiede",
+      "#Slippery when wet": "Scivolosa quando è bagnata",
+      "#Water collects after rain": "Accumuli d'acqua dopo la pioggia",
+      "#No clear problem": "Nessun problema evidente",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "La pendenza laterale è quando la superficie pedonale è inclinata di lato, trasversalmente alla direzione di marcia.",
+      "#What obstacles reduce the walking space?": "Quali ostacoli riducono lo spazio per camminare?",
+      "#Parked cars": "Automobili parcheggiate",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "Biciclette, monopattini o motocicli parcheggiati sul marciapiede",
+      "#Trees, poles, signs, or utility boxes": "Alberi, pali, cartelli o centraline",
+      "#Overgrown plants or weeds": "Vegetazione o erbacce non curate",
+      "#Outdoor café or restaurant seating": "Tavoli esterni di bar o ristoranti",
+      "#Shop displays or street vendors": "Espositori di negozi o bancarelle",
+      "#Waste bins or rubbish bags": "Cassonetti o sacchi dei rifiuti",
+      "#Dog waste": "Escrementi di cane",
+      "#Construction works": "Lavori in corso",
+      "#People waiting in queues": "Persone in attesa o in coda",
+      "#Flooded areas after rain": "Zone allagate dopo la pioggia",
+      "#No clear obstacle": "Nessun ostacolo evidente",
+      "#Is there a space for cycling on this street?": "C'è uno spazio destinato alle biciclette su questa strada?",
+      "#No space for bicycles: people cycle in ordinary traffic": "Nessuno spazio per le bici: si pedala nel traffico normale",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "Nessuno spazio per le bici, ma c'è il limite di 30 km/h o è una strada scolastica",
+      "#Cycle lane or path, but it stops": "Corsia o pista ciclabile, ma si interrompe",
+      "#Continuous cycle lane or path": "Corsia o pista ciclabile continua",
+      "#Path shared by people walking and cycling": "Percorso per persone a piedi e in bici insieme",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "Una strada scolastica è una via vicino a una scuola chiusa ai veicoli a motore all'orario di entrata e uscita da scuola.",
+      "#How is the cycling space separated from motor traffic?": "Come è separato lo spazio ciclabile dal traffico motorizzato?",
+      "#Bollards, barriers, kerbs, or planters": "Dissuasori, barriere, cordoli o fioriere",
+      "#How is the cycling space separated from people walking?": "Come è separato lo spazio ciclabile dalle persone a piedi?",
+      "#Separated, at the same level": "Separato, allo stesso livello",
+      "#At a different level or behind a kerb": "A un livello diverso o con un cordolo",
+      "#What surface does the cycling infrastructure have?": "Che tipo di superficie ha lo spazio ciclabile?",
+      "#Asphalt": "Asfalto",
+      "#Concrete": "Cemento",
+      "#Blocks or tiles": "Mattonelle o blocchetti",
+      "#Cobblestones": "Sampietrini o ciottoli",
+      "#Gravel or packed earth": "Ghiaia o terra battuta",
+      "#Mixed surface types": "Superfici di tipo diverso",
+      "#How much shade is there here on hot days?": "Quanta ombra c'è qui nei giorni caldi?",
+      "#No shade": "Nessuna ombra",
+      "#Very little shade": "Pochissima ombra",
+      "#Some shade": "Un po' d'ombra",
+      "#Plenty of shade": "Molta ombra",
+      "#Shade almost everywhere": "Ombra quasi ovunque",
+      "#What kind of street is this?": "Che strada è?",
+      "#Narrow street without a sidewalk": "Vicolo senza marciapiede",
+      "#Neighbourhood street": "Strada di quartiere",
+      "#Avenue with several lanes": "Viale a più corsie",
+      "#Street with a tram or a bus lane": "Strada con tram o corsia bus",
+      "#Pedestrian area": "Area pedonale",
+      "#Fast through road": "Strada di scorrimento",
+      "#Choose the kind of street that best matches this one.": "Scegli il tipo di strada che corrisponde meglio a questa."
     },
     "fr": {
       "code": "fr",
@@ -197,7 +847,78 @@
       "#Is there a step at this point?": "Y a-t-il une marche à cet endroit ?",
       "#Side 1": "Côté 1",
       "#Side 2": "Côté 2",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "Quel côté regardez-vous ? Touchez-le sur la carte ou choisissez-le ici."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Quel côté regardez-vous ? Touchez-le sur la carte ou choisissez-le ici.",
+      "#If the walking area is at road level, how is it separated from traffic?": "Si l’espace piéton est au niveau de la chaussée, comment est-il séparé de la circulation ?",
+      "#Paint or road markings only": "Peinture ou marquages au sol uniquement",
+      "#Bollards": "Potelets",
+      "#Guard rail or barrier": "Garde-corps ou barrière",
+      "#Planted strip, bushes, or planters": "Bande plantée, arbustes ou jardinières",
+      "#No separation": "Aucune séparation",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "Les potelets sont de petits poteaux qui empêchent les véhicules d’entrer dans l’espace piéton.",
+      "#Are there steps or stairs along this path?": "Y a-t-il des marches ou des escaliers sur ce chemin ?",
+      "#How many steps are there?": "Combien y a-t-il de marches ?",
+      "#A few steps, up to about 10": "Quelques marches, jusqu’à environ 10",
+      "#About 11–20 steps": "Environ 11 à 20 marches",
+      "#More than 20 steps": "Plus de 20 marches",
+      "#What problems affect the walking surface?": "Quels problèmes affectent la surface piétonne ?",
+      "#Uneven surface": "Surface irrégulière",
+      "#Cracks": "Fissures",
+      "#Potholes": "Nids-de-poule",
+      "#Raised edges or bumps": "Bords surélevés ou bosses",
+      "#Tree roots": "Racines d'arbres",
+      "#Side slope feels uncomfortable": "La pente transversale est inconfortable",
+      "#Steps or sudden level changes": "Marches ou changements brusques de niveau",
+      "#No curb ramp to get on or off the sidewalk": "Pas de bateau pour monter sur le trottoir ou en descendre",
+      "#Slippery when wet": "Glissant lorsqu'il est mouillé",
+      "#Water collects after rain": "L'eau s'accumule après la pluie",
+      "#No clear problem": "Aucun problème évident",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "Le dévers, c’est quand la surface de marche penche sur le côté, perpendiculairement au sens de la marche.",
+      "#What obstacles reduce the walking space?": "Quels obstacles réduisent l’espace piéton ?",
+      "#Parked cars": "Voitures stationnées",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "Vélos, trottinettes ou motos stationnés sur le trottoir",
+      "#Trees, poles, signs, or utility boxes": "Arbres, poteaux, panneaux ou boîtiers techniques",
+      "#Overgrown plants or weeds": "Plantes ou mauvaises herbes envahissantes",
+      "#Outdoor café or restaurant seating": "Terrasses de cafés ou de restaurants",
+      "#Shop displays or street vendors": "Étalages de magasins ou vendeurs ambulants",
+      "#Waste bins or rubbish bags": "Poubelles ou sacs de déchets",
+      "#Dog waste": "Déjections canines",
+      "#Construction works": "Travaux en cours",
+      "#People waiting in queues": "Personnes faisant la queue",
+      "#Flooded areas after rain": "Zones inondées après la pluie",
+      "#No clear obstacle": "Aucun obstacle évident",
+      "#Is there a space for cycling on this street?": "Y a-t-il un espace pour les vélos dans cette rue ?",
+      "#No space for bicycles: people cycle in ordinary traffic": "Aucun espace pour les vélos : on roule dans la circulation normale",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "Aucun espace pour les vélos, mais la vitesse est limitée à 30 km/h ou c’est une rue scolaire",
+      "#Cycle lane or path, but it stops": "Bande ou piste cyclable, mais elle s'interrompt",
+      "#Continuous cycle lane or path": "Bande ou piste cyclable continue",
+      "#Path shared by people walking and cycling": "Chemin partagé entre personnes à pied et à vélo",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "Une rue scolaire est une rue près d’une école, fermée aux véhicules motorisés à l’arrivée et au départ des enfants.",
+      "#How is the cycling space separated from motor traffic?": "Comment l’espace cyclable est-il séparé de la circulation motorisée ?",
+      "#Bollards, barriers, kerbs, or planters": "Potelets, barrières, bordures ou jardinières",
+      "#How is the cycling space separated from people walking?": "Comment l’espace cyclable est-il séparé des personnes à pied ?",
+      "#Separated, at the same level": "Séparé, au même niveau",
+      "#At a different level or behind a kerb": "À un niveau différent ou derrière une bordure",
+      "#What surface does the cycling infrastructure have?": "Quel est le revêtement de l’aménagement cyclable ?",
+      "#Asphalt": "Asphalte",
+      "#Concrete": "Béton",
+      "#Blocks or tiles": "Pavés ou dalles",
+      "#Cobblestones": "Pavés en pierre",
+      "#Gravel or packed earth": "Gravier ou terre battue",
+      "#Mixed surface types": "Revêtements mixtes",
+      "#How much shade is there here on hot days?": "Combien d'ombre y a-t-il ici les jours de chaleur ?",
+      "#No shade": "Aucune ombre",
+      "#Very little shade": "Très peu d'ombre",
+      "#Some shade": "Un peu d'ombre",
+      "#Plenty of shade": "Beaucoup d'ombre",
+      "#Shade almost everywhere": "De l'ombre presque partout",
+      "#What kind of street is this?": "De quel type de rue s'agit-il ?",
+      "#Narrow street without a sidewalk": "Rue étroite sans trottoir",
+      "#Neighbourhood street": "Rue de quartier",
+      "#Avenue with several lanes": "Avenue à plusieurs voies",
+      "#Street with a tram or a bus lane": "Rue avec tram ou voie de bus",
+      "#Pedestrian area": "Zone piétonne",
+      "#Fast through road": "Grand axe à circulation rapide",
+      "#Choose the kind of street that best matches this one.": "Choisissez le type de rue qui correspond le mieux à celle-ci."
     },
     "de": {
       "code": "de",
@@ -215,7 +936,78 @@
       "#Is there a step at this point?": "Gibt es an dieser Stelle eine Stufe?",
       "#Side 1": "Seite 1",
       "#Side 2": "Seite 2",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "Welche Seite sehen Sie sich an? Tippen Sie sie auf der Karte an oder wählen Sie sie hier."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Welche Seite sehen Sie sich an? Tippen Sie sie auf der Karte an oder wählen Sie sie hier.",
+      "#If the walking area is at road level, how is it separated from traffic?": "Wie ist ein Gehbereich auf Fahrbahnniveau vom Verkehr getrennt?",
+      "#Paint or road markings only": "Nur Farbe oder Fahrbahnmarkierungen",
+      "#Bollards": "Poller",
+      "#Guard rail or barrier": "Leitplanke oder Barriere",
+      "#Planted strip, bushes, or planters": "Bepflanzter Streifen, Büsche oder Pflanzkübel",
+      "#No separation": "Keine Trennung",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "Poller sind niedrige Pfosten, die Fahrzeuge daran hindern, in den Gehbereich zu fahren.",
+      "#Are there steps or stairs along this path?": "Gibt es auf diesem Weg Stufen oder Treppen?",
+      "#How many steps are there?": "Wie viele Stufen gibt es?",
+      "#A few steps, up to about 10": "Einige Stufen, bis etwa 10",
+      "#About 11–20 steps": "Etwa 11–20 Stufen",
+      "#More than 20 steps": "Mehr als 20 Stufen",
+      "#What problems affect the walking surface?": "Welche Probleme betreffen die Gehoberfläche?",
+      "#Uneven surface": "Unebene Oberfläche",
+      "#Cracks": "Risse",
+      "#Potholes": "Schlaglöcher",
+      "#Raised edges or bumps": "Erhöhte Kanten oder Unebenheiten",
+      "#Tree roots": "Baumwurzeln",
+      "#Side slope feels uncomfortable": "Die Querneigung fühlt sich unangenehm an",
+      "#Steps or sudden level changes": "Stufen oder plötzliche Höhenunterschiede",
+      "#No curb ramp to get on or off the sidewalk": "Kein abgesenkter Bordstein, um auf den Gehweg oder herunter zu kommen",
+      "#Slippery when wet": "Bei Nässe rutschig",
+      "#Water collects after rain": "Nach Regen sammelt sich Wasser",
+      "#No clear problem": "Kein eindeutiges Problem",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "Quergefälle bedeutet, dass die Gehfläche seitlich geneigt ist, quer zur Gehrichtung.",
+      "#What obstacles reduce the walking space?": "Welche Hindernisse verringern den Gehbereich?",
+      "#Parked cars": "Geparkte Autos",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "Fahrräder, E-Scooter oder Motorräder auf dem Gehweg geparkt",
+      "#Trees, poles, signs, or utility boxes": "Bäume, Pfosten, Schilder oder Versorgungskästen",
+      "#Overgrown plants or weeds": "Überwachsene Pflanzen oder Unkraut",
+      "#Outdoor café or restaurant seating": "Außensitzplätze von Cafés oder Restaurants",
+      "#Shop displays or street vendors": "Warenauslagen oder Straßenverkauf",
+      "#Waste bins or rubbish bags": "Mülltonnen oder Müllsäcke",
+      "#Dog waste": "Hundekot",
+      "#Construction works": "Baustellen",
+      "#People waiting in queues": "Wartende Personen in Schlangen",
+      "#Flooded areas after rain": "Überflutete Bereiche nach Regen",
+      "#No clear obstacle": "Kein eindeutiges Hindernis",
+      "#Is there a space for cycling on this street?": "Gibt es in dieser Straße Platz zum Radfahren?",
+      "#No space for bicycles: people cycle in ordinary traffic": "Kein Platz für Fahrräder: man fährt im normalen Verkehr",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "Kein Platz für Fahrräder, aber es gilt Tempo 30 oder es ist eine Schulstraße",
+      "#Cycle lane or path, but it stops": "Radfahrstreifen oder Radweg, aber er hört auf",
+      "#Continuous cycle lane or path": "Durchgehender Radfahrstreifen oder Radweg",
+      "#Path shared by people walking and cycling": "Gemeinsamer Geh- und Radweg",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "Eine Schulstraße ist eine Straße an einer Schule, die beim Kommen und Gehen der Kinder für Kraftfahrzeuge gesperrt ist.",
+      "#How is the cycling space separated from motor traffic?": "Wie ist der Radbereich vom Kraftfahrzeugverkehr getrennt?",
+      "#Bollards, barriers, kerbs, or planters": "Poller, Barrieren, Bordsteine oder Pflanzkübel",
+      "#How is the cycling space separated from people walking?": "Wie ist der Radbereich vom Fußverkehr getrennt?",
+      "#Separated, at the same level": "Getrennt, auf gleicher Höhe",
+      "#At a different level or behind a kerb": "Auf anderer Höhe oder durch einen Bordstein getrennt",
+      "#What surface does the cycling infrastructure have?": "Welchen Belag hat die Radinfrastruktur?",
+      "#Asphalt": "Asphalt",
+      "#Concrete": "Beton",
+      "#Blocks or tiles": "Pflastersteine oder Platten",
+      "#Cobblestones": "Kopfsteinpflaster",
+      "#Gravel or packed earth": "Kies oder festgefahrene Erde",
+      "#Mixed surface types": "Gemischte Oberflächen",
+      "#How much shade is there here on hot days?": "Wie viel Schatten gibt es hier an heißen Tagen?",
+      "#No shade": "Kein Schatten",
+      "#Very little shade": "Sehr wenig Schatten",
+      "#Some shade": "Etwas Schatten",
+      "#Plenty of shade": "Viel Schatten",
+      "#Shade almost everywhere": "Fast überall Schatten",
+      "#What kind of street is this?": "Was für eine Straße ist das?",
+      "#Narrow street without a sidewalk": "Schmale Straße ohne Gehweg",
+      "#Neighbourhood street": "Straße im Wohnviertel",
+      "#Avenue with several lanes": "Breite Straße mit mehreren Fahrspuren",
+      "#Street with a tram or a bus lane": "Straße mit Straßenbahn oder Busspur",
+      "#Pedestrian area": "Fußgängerzone",
+      "#Fast through road": "Schnelle Durchgangsstraße",
+      "#Choose the kind of street that best matches this one.": "Wählen Sie die Art der Straße, die am besten zu dieser passt."
     },
     "tr": {
       "code": "tr",
@@ -233,7 +1025,78 @@
       "#Is there a step at this point?": "Bu noktada basamak var mı?",
       "#Side 1": "1. taraf",
       "#Side 2": "2. taraf",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "Hangi tarafa bakıyorsunuz? Haritada dokunun veya buradan seçin."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Hangi tarafa bakıyorsunuz? Haritada dokunun veya buradan seçin.",
+      "#If the walking area is at road level, how is it separated from traffic?": "Yürüme alanı yol seviyesindeyse trafikten nasıl ayrılıyor?",
+      "#Paint or road markings only": "Yalnızca boya veya yol çizgileri",
+      "#Bollards": "Dubalar",
+      "#Guard rail or barrier": "Korkuluk veya bariyer",
+      "#Planted strip, bushes, or planters": "Bitkili şerit, çalılar veya saksılar",
+      "#No separation": "Ayırıcı yok",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "Babalar, araçların yürüme alanına girmesini önleyen kısa direklerdir.",
+      "#Are there steps or stairs along this path?": "Bu yol boyunca basamak veya merdiven var mı?",
+      "#How many steps are there?": "Kaç basamak var?",
+      "#A few steps, up to about 10": "Birkaç basamak, yaklaşık 10'a kadar",
+      "#About 11–20 steps": "Yaklaşık 11–20 basamak",
+      "#More than 20 steps": "20'den fazla basamak",
+      "#What problems affect the walking surface?": "Yürüme yüzeyini hangi sorunlar etkiliyor?",
+      "#Uneven surface": "Bozuk/düzensiz yüzey",
+      "#Cracks": "Çatlaklar",
+      "#Potholes": "Çukurlar",
+      "#Raised edges or bumps": "Yükselmiş kenarlar veya tümsekler",
+      "#Tree roots": "Ağaç kökleri",
+      "#Side slope feels uncomfortable": "Yan eğim rahatsız edici geliyor",
+      "#Steps or sudden level changes": "Basamaklar veya ani seviye değişiklikleri",
+      "#No curb ramp to get on or off the sidewalk": "Kaldırıma inip çıkmak için bordür rampası yok",
+      "#Slippery when wet": "Islakken kaygan",
+      "#Water collects after rain": "Yağmurdan sonra su birikiyor",
+      "#No clear problem": "Belirgin bir sorun yok",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "Yan eğim, yürüme yüzeyinin yürüyüş yönüne dik olarak yana doğru eğik olmasıdır.",
+      "#What obstacles reduce the walking space?": "Yürüme alanını hangi engeller daraltıyor?",
+      "#Parked cars": "Park etmiş arabalar",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "Kaldırıma park edilmiş bisiklet, e-scooter veya motosikletler",
+      "#Trees, poles, signs, or utility boxes": "Ağaçlar, direkler, işaretler veya elektrik kutuları",
+      "#Overgrown plants or weeds": "Aşırı büyümüş bitkiler veya yabani otlar",
+      "#Outdoor café or restaurant seating": "Kafe veya restoranların dış oturma alanları",
+      "#Shop displays or street vendors": "Mağaza teşhirleri veya seyyar satıcılar",
+      "#Waste bins or rubbish bags": "Çöp kutuları veya çöp torbaları",
+      "#Dog waste": "Köpek dışkısı",
+      "#Construction works": "İnşaat/çalışma alanları",
+      "#People waiting in queues": "Kuyrukta bekleyen insanlar",
+      "#Flooded areas after rain": "Yağmurdan sonra su basan alanlar",
+      "#No clear obstacle": "Belirgin bir engel yok",
+      "#Is there a space for cycling on this street?": "Bu sokakta bisiklet için bir alan var mı?",
+      "#No space for bicycles: people cycle in ordinary traffic": "Bisiklet için alan yok: normal trafikte sürülüyor",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "Bisiklet için alan yok, ama hız sınırı 30 km/sa veya bir okul sokağı",
+      "#Cycle lane or path, but it stops": "Bisiklet şeridi veya yolu var, ama kesiliyor",
+      "#Continuous cycle lane or path": "Kesintisiz bisiklet şeridi veya yolu",
+      "#Path shared by people walking and cycling": "Yayalar ve bisikletliler için ortak yol",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "Okul sokağı, çocukların geliş ve çıkış saatlerinde motorlu araçlara kapatılan, okulun yanındaki sokaktır.",
+      "#How is the cycling space separated from motor traffic?": "Bisiklet alanı motorlu trafikten nasıl ayrılmış?",
+      "#Bollards, barriers, kerbs, or planters": "Dubalar, bariyerler, bordürler veya saksılar",
+      "#How is the cycling space separated from people walking?": "Bisiklet alanı yayalardan nasıl ayrılmış?",
+      "#Separated, at the same level": "Ayrı, aynı seviyede",
+      "#At a different level or behind a kerb": "Farklı seviyede veya bordürle ayrılmış",
+      "#What surface does the cycling infrastructure have?": "Bisiklet altyapısının yüzeyi nedir?",
+      "#Asphalt": "Asfalt",
+      "#Concrete": "Beton",
+      "#Blocks or tiles": "Blok taş veya karo",
+      "#Cobblestones": "Arnavut kaldırımı",
+      "#Gravel or packed earth": "Çakıl veya sıkıştırılmış toprak",
+      "#Mixed surface types": "Karışık yüzey türleri",
+      "#How much shade is there here on hot days?": "Sıcak günlerde burada ne kadar gölge var?",
+      "#No shade": "Hiç gölge yok",
+      "#Very little shade": "Çok az gölge",
+      "#Some shade": "Biraz gölge",
+      "#Plenty of shade": "Bol gölge",
+      "#Shade almost everywhere": "Neredeyse her yerde gölge",
+      "#What kind of street is this?": "Burası nasıl bir sokak?",
+      "#Narrow street without a sidewalk": "Kaldırımsız dar sokak",
+      "#Neighbourhood street": "Mahalle sokağı",
+      "#Avenue with several lanes": "Çok şeritli cadde",
+      "#Street with a tram or a bus lane": "Tramvaylı veya otobüs şeritli cadde",
+      "#Pedestrian area": "Yaya bölgesi",
+      "#Fast through road": "Hızlı trafikli ana yol",
+      "#Choose the kind of street that best matches this one.": "Bu sokağa en uygun sokak türünü seçin."
     },
     "fa": {
       "code": "fa",
@@ -251,7 +1114,78 @@
       "#Is there a step at this point?": "آیا در این نقطه پله هست؟",
       "#Side 1": "سمت ۱",
       "#Side 2": "سمت ۲",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "به کدام سمت نگاه می‌کنید؟ آن را روی نقشه لمس کنید یا اینجا انتخاب کنید."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "به کدام سمت نگاه می‌کنید؟ آن را روی نقشه لمس کنید یا اینجا انتخاب کنید.",
+      "#If the walking area is at road level, how is it separated from traffic?": "اگر محدوده پیاده هم‌سطح جاده است، چگونه از ترافیک جدا می‌شود؟",
+      "#Paint or road markings only": "فقط رنگ یا خط‌کشی جاده",
+      "#Bollards": "بولارد",
+      "#Guard rail or barrier": "گاردریل یا مانع",
+      "#Planted strip, bushes, or planters": "نوار کاشته‌شده، بوته یا گلدان",
+      "#No separation": "بدون جداکننده",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "استوبرها تیرک‌های کوتاهی هستند که مانع ورود خودروها به فضای پیاده می‌شوند.",
+      "#Are there steps or stairs along this path?": "آیا در طول این مسیر پله وجود دارد؟",
+      "#How many steps are there?": "چند پله وجود دارد؟",
+      "#A few steps, up to about 10": "چند پله، تا حدود ۱۰ پله",
+      "#About 11–20 steps": "حدود ۱۱ تا ۲۰ پله",
+      "#More than 20 steps": "بیش از ۲۰ پله",
+      "#What problems affect the walking surface?": "چه مشکلاتی بر سطح پیاده اثر می‌گذارد؟",
+      "#Uneven surface": "سطح ناهموار",
+      "#Cracks": "ترک‌ها",
+      "#Potholes": "چاله‌ها",
+      "#Raised edges or bumps": "لبه‌های برجسته یا برآمدگی‌ها",
+      "#Tree roots": "ریشه درختان",
+      "#Side slope feels uncomfortable": "شیب عرضی ناراحت‌کننده است",
+      "#Steps or sudden level changes": "پله یا تغییر ناگهانی سطح",
+      "#No curb ramp to get on or off the sidewalk": "رمپی برای بالا یا پایین رفتن از پیاده‌رو نیست",
+      "#Slippery when wet": "در حالت خیس لغزنده است",
+      "#Water collects after rain": "پس از باران آب جمع می‌شود",
+      "#No clear problem": "مشکل روشنی وجود ندارد",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "شیب عرضی یعنی سطح پیاده‌رو به پهلو و عمود بر جهت حرکت کج شده است.",
+      "#What obstacles reduce the walking space?": "چه موانعی فضای پیاده را کاهش می‌دهد؟",
+      "#Parked cars": "خودروهای پارک‌شده",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "دوچرخه، اسکوتر برقی یا موتورسیکلت پارک‌شده روی پیاده‌رو",
+      "#Trees, poles, signs, or utility boxes": "درختان، تیرها، تابلوها یا جعبه‌های تأسیسات",
+      "#Overgrown plants or weeds": "گیاهان یا علف‌های هرز بیش‌ازحد رشدکرده",
+      "#Outdoor café or restaurant seating": "میز و صندلی بیرونی کافه یا رستوران",
+      "#Shop displays or street vendors": "اجناس بیرون مغازه یا دستفروشان",
+      "#Waste bins or rubbish bags": "سطل یا کیسه زباله",
+      "#Dog waste": "مدفوعات سگ",
+      "#Construction works": "عملیات ساختمانی",
+      "#People waiting in queues": "افراد در صف",
+      "#Flooded areas after rain": "بخش‌های آب‌گرفته پس از باران",
+      "#No clear obstacle": "مانع مشخصی وجود ندارد",
+      "#Is there a space for cycling on this street?": "آیا در این خیابان فضایی برای دوچرخه‌سواری وجود دارد؟",
+      "#No space for bicycles: people cycle in ordinary traffic": "فضایی برای دوچرخه نیست: در ترافیک عادی رکاب زده می‌شود",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "فضایی برای دوچرخه نیست، اما محدودیت سرعت ۳۰ کیلومتر است یا خیابان مدرسه است",
+      "#Cycle lane or path, but it stops": "خط یا مسیر دوچرخه هست، اما قطع می‌شود",
+      "#Continuous cycle lane or path": "خط یا مسیر دوچرخه پیوسته",
+      "#Path shared by people walking and cycling": "مسیر مشترک عابران پیاده و دوچرخه‌سواران",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "خیابان مدرسه خیابانی کنار مدرسه است که هنگام رسیدن و رفتن کودکان به روی وسایل نقلیه موتوری بسته می‌شود.",
+      "#How is the cycling space separated from motor traffic?": "فضای دوچرخه چگونه از ترافیک موتوری جدا شده است؟",
+      "#Bollards, barriers, kerbs, or planters": "میله‌ها، موانع، جدول‌ها یا گلدان‌ها",
+      "#How is the cycling space separated from people walking?": "فضای دوچرخه چگونه از عابران پیاده جدا شده است؟",
+      "#Separated, at the same level": "جدا، هم‌سطح",
+      "#At a different level or behind a kerb": "در سطحی متفاوت یا با جدول جداکننده",
+      "#What surface does the cycling infrastructure have?": "سطح زیرساخت دوچرخه چیست؟",
+      "#Asphalt": "آسفالت",
+      "#Concrete": "بتن",
+      "#Blocks or tiles": "بلوک یا کاشی",
+      "#Cobblestones": "سنگ‌فرش",
+      "#Gravel or packed earth": "شن یا خاک کوبیده",
+      "#Mixed surface types": "ترکیبی از چند نوع سطح",
+      "#How much shade is there here on hot days?": "در روزهای گرم، اینجا چقدر سایه وجود دارد؟",
+      "#No shade": "بدون سایه",
+      "#Very little shade": "سایهٔ خیلی کم",
+      "#Some shade": "کمی سایه",
+      "#Plenty of shade": "سایهٔ زیاد",
+      "#Shade almost everywhere": "تقریباً همه‌جا سایه",
+      "#What kind of street is this?": "این چه نوع خیابانی است؟",
+      "#Narrow street without a sidewalk": "کوچه باریک بدون پیاده‌رو",
+      "#Neighbourhood street": "خیابان محلی",
+      "#Avenue with several lanes": "خیابان بزرگ با چند خط عبور",
+      "#Street with a tram or a bus lane": "خیابان با تراموا یا خط ویژه اتوبوس",
+      "#Pedestrian area": "پیاده‌راه",
+      "#Fast through road": "خیابان عبوری پرسرعت",
+      "#Choose the kind of street that best matches this one.": "نوع خیابانی را انتخاب کنید که بیشترین تطابق را با این خیابان دارد."
     },
     "hu": {
       "code": "hu",
@@ -269,7 +1203,78 @@
       "#Is there a step at this point?": "Van lépcsőfok ezen a ponton?",
       "#Side 1": "1. oldal",
       "#Side 2": "2. oldal",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "Melyik oldalt nézi? Koppintson rá a térképen, vagy válassza ki itt."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Melyik oldalt nézi? Koppintson rá a térképen, vagy válassza ki itt.",
+      "#If the walking area is at road level, how is it separated from traffic?": "Ha a gyalogos terület az úttest szintjén van, hogyan választják el a forgalomtól?",
+      "#Paint or road markings only": "Csak festés vagy burkolati jel",
+      "#Bollards": "Oszlopok",
+      "#Guard rail or barrier": "Korlát vagy akadály",
+      "#Planted strip, bushes, or planters": "Növényzettel beültetett sáv, bokrok vagy növényládák",
+      "#No separation": "Nincs elválasztás",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "A terelőoszlopok alacsony oszlopok, amelyek megakadályozzák, hogy a járművek a gyalogos területre hajtsanak.",
+      "#Are there steps or stairs along this path?": "Vannak lépcsőfokok vagy lépcsők ezen az úton?",
+      "#How many steps are there?": "Hány lépcsőfok van?",
+      "#A few steps, up to about 10": "Néhány lépcsőfok, körülbelül 10-ig",
+      "#About 11–20 steps": "Körülbelül 11–20 lépcsőfok",
+      "#More than 20 steps": "Több mint 20 lépcsőfok",
+      "#What problems affect the walking surface?": "Milyen problémák érintik a gyalogos felületet?",
+      "#Uneven surface": "Egyenetlen burkolat",
+      "#Cracks": "Repedések",
+      "#Potholes": "Kátyúk",
+      "#Raised edges or bumps": "Kiemelkedő szélek vagy bukkanók",
+      "#Tree roots": "Fagyökerek",
+      "#Side slope feels uncomfortable": "Az oldallejtés kényelmetlen",
+      "#Steps or sudden level changes": "Lépcsők vagy hirtelen szintkülönbségek",
+      "#No curb ramp to get on or off the sidewalk": "Nincs szegélyrámpa a járdára fel- vagy lelépéshez",
+      "#Slippery when wet": "Nedvesen csúszós",
+      "#Water collects after rain": "Eső után megáll a víz",
+      "#No clear problem": "Nincs egyértelmű probléma",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "Oldalesésről akkor beszélünk, ha a járófelület oldalirányban, a haladási irányra merőlegesen lejt.",
+      "#What obstacles reduce the walking space?": "Milyen akadályok szűkítik a gyalogos teret?",
+      "#Parked cars": "Parkoló autók",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "A járdán parkoló kerékpárok, rollerek vagy motorok",
+      "#Trees, poles, signs, or utility boxes": "Fák, oszlopok, táblák vagy közműszekrények",
+      "#Overgrown plants or weeds": "Túlburjánzott növények vagy gyomok",
+      "#Outdoor café or restaurant seating": "Kávézók vagy éttermek kültéri ülőhelyei",
+      "#Shop displays or street vendors": "Bolti kihelyezések vagy utcai árusok",
+      "#Waste bins or rubbish bags": "Hulladékgyűjtők vagy szemeteszsákok",
+      "#Dog waste": "Kutyapiszok",
+      "#Construction works": "Építési munkák",
+      "#People waiting in queues": "Sorban álló emberek",
+      "#Flooded areas after rain": "Eső után elöntött területek",
+      "#No clear obstacle": "Nincs egyértelmű akadály",
+      "#Is there a space for cycling on this street?": "Van hely a kerékpározásra ezen az utcán?",
+      "#No space for bicycles: people cycle in ordinary traffic": "Nincs hely a kerékpároknak: a normál forgalomban kell tekerni",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "Nincs hely a kerékpároknak, de 30 km/h a sebességkorlát, vagy iskolautca",
+      "#Cycle lane or path, but it stops": "Kerékpársáv vagy -út, de megszakad",
+      "#Continuous cycle lane or path": "Folyamatos kerékpársáv vagy -út",
+      "#Path shared by people walking and cycling": "Közös gyalog- és kerékpárút",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "Az iskolautca egy iskola melletti utca, amelyet a gyerekek érkezésekor és távozásakor lezárnak a gépjárművek elől.",
+      "#How is the cycling space separated from motor traffic?": "Hogyan választják el a kerékpáros teret a gépjárműforgalomtól?",
+      "#Bollards, barriers, kerbs, or planters": "Oszlopok, korlátok, szegélyek vagy növényládák",
+      "#How is the cycling space separated from people walking?": "Hogyan választják el a kerékpáros teret a gyalogosoktól?",
+      "#Separated, at the same level": "Elválasztva, azonos szinten",
+      "#At a different level or behind a kerb": "Eltérő szinten vagy szegéllyel elválasztva",
+      "#What surface does the cycling infrastructure have?": "Milyen a kerékpáros infrastruktúra burkolata?",
+      "#Asphalt": "Aszfalt",
+      "#Concrete": "Beton",
+      "#Blocks or tiles": "Térkő vagy lapburkolat",
+      "#Cobblestones": "Macskakő",
+      "#Gravel or packed earth": "Kavics vagy döngölt föld",
+      "#Mixed surface types": "Vegyes burkolattípusok",
+      "#How much shade is there here on hot days?": "Mennyi árnyék van itt a meleg napokon?",
+      "#No shade": "Nincs árnyék",
+      "#Very little shade": "Nagyon kevés árnyék",
+      "#Some shade": "Némi árnyék",
+      "#Plenty of shade": "Sok árnyék",
+      "#Shade almost everywhere": "Szinte mindenhol árnyék",
+      "#What kind of street is this?": "Milyen utca ez?",
+      "#Narrow street without a sidewalk": "Szűk utca járda nélkül",
+      "#Neighbourhood street": "Lakóutca",
+      "#Avenue with several lanes": "Többsávos sugárút",
+      "#Street with a tram or a bus lane": "Utca villamossal vagy buszsávval",
+      "#Pedestrian area": "Gyalogos övezet",
+      "#Fast through road": "Gyors forgalmú főút",
+      "#Choose the kind of street that best matches this one.": "Válassza ki azt az utcatípust, amely a legjobban illik ehhez az utcához."
     },
     "ar": {
       "code": "ar",
@@ -287,7 +1292,78 @@
       "#Is there a step at this point?": "هل توجد درجة في هذه النقطة؟",
       "#Side 1": "الجانب 1",
       "#Side 2": "الجانب 2",
-      "#Which side are you looking at? Tap it on the map or choose it here.": "أي جانب تنظر إليه؟ المسه على الخريطة أو اختره هنا."
+      "#Which side are you looking at? Tap it on the map or choose it here.": "أي جانب تنظر إليه؟ المسه على الخريطة أو اختره هنا.",
+      "#If the walking area is at road level, how is it separated from traffic?": "إذا كانت منطقة المشي على مستوى الطريق، فكيف تُفصل عن حركة المرور؟",
+      "#Paint or road markings only": "طلاء أو علامات طريق فقط",
+      "#Bollards": "أعمدة قصيرة",
+      "#Guard rail or barrier": "حاجز أو سياج واقٍ",
+      "#Planted strip, bushes, or planters": "شريط مزروع أو شجيرات أو أحواض نباتات",
+      "#No separation": "لا يوجد فصل",
+      "#Bollards are short posts that stop vehicles from entering the walking area.": "الأعمدة الحاجزة أعمدة قصيرة تمنع المركبات من دخول منطقة المشي.",
+      "#Are there steps or stairs along this path?": "هل توجد درجات أو أدراج على طول هذا المسار؟",
+      "#How many steps are there?": "كم عدد الدرجات؟",
+      "#A few steps, up to about 10": "بضع درجات، حتى نحو 10",
+      "#About 11–20 steps": "نحو 11–20 درجة",
+      "#More than 20 steps": "أكثر من 20 درجة",
+      "#What problems affect the walking surface?": "ما المشكلات التي تؤثر في سطح المشي؟",
+      "#Uneven surface": "سطح غير مستوٍ",
+      "#Cracks": "شقوق",
+      "#Potholes": "حفر في الطريق",
+      "#Raised edges or bumps": "حواف مرتفعة أو نتوءات",
+      "#Tree roots": "جذور الأشجار",
+      "#Side slope feels uncomfortable": "الميل الجانبي غير مريح",
+      "#Steps or sudden level changes": "درجات أو تغيرات مفاجئة في المستوى",
+      "#No curb ramp to get on or off the sidewalk": "لا يوجد منحدر للنزول من الرصيف أو الصعود إليه",
+      "#Slippery when wet": "زلق عند البلل",
+      "#Water collects after rain": "تتجمع المياه بعد المطر",
+      "#No clear problem": "لا توجد مشكلة واضحة",
+      "#A side slope is when the walking surface tilts sideways, across the direction of walking.": "الميل الجانبي يعني أن سطح المشي مائل إلى الجانب، بشكل عمودي على اتجاه المشي.",
+      "#What obstacles reduce the walking space?": "ما العوائق التي تقلل مساحة المشي؟",
+      "#Parked cars": "سيارات متوقفة",
+      "#Bicycles, e-scooters, or motorcycles parked on the sidewalk": "دراجات أو سكوترات كهربائية أو نارية متوقفة على الرصيف",
+      "#Trees, poles, signs, or utility boxes": "أشجار أو أعمدة أو لافتات أو صناديق خدمات",
+      "#Overgrown plants or weeds": "نباتات أو أعشاب متضخمة",
+      "#Outdoor café or restaurant seating": "جلسات خارجية للمقاهي أو المطاعم",
+      "#Shop displays or street vendors": "معروضات المتاجر أو البيع المتجول",
+      "#Waste bins or rubbish bags": "حاويات أو أكياس نفايات",
+      "#Dog waste": "فضلات الكلاب",
+      "#Construction works": "أعمال إنشاء",
+      "#People waiting in queues": "أشخاص ينتظرون في طوابير",
+      "#Flooded areas after rain": "مناطق مغمورة بالمياه بعد المطر",
+      "#No clear obstacle": "لا يوجد عائق واضح",
+      "#Is there a space for cycling on this street?": "هل توجد مساحة لركوب الدراجات في هذا الشارع؟",
+      "#No space for bicycles: people cycle in ordinary traffic": "لا توجد مساحة للدراجات: تُقاد الدراجة وسط حركة المرور العادية",
+      "#No space for bicycles, but the limit is 30 km/h or it is a school street": "لا توجد مساحة للدراجات، لكن حد السرعة 30 كم/س أو إنه شارع مدرسي",
+      "#Cycle lane or path, but it stops": "مسار أو ممر للدراجات، لكنه ينقطع",
+      "#Continuous cycle lane or path": "مسار أو ممر متصل للدراجات",
+      "#Path shared by people walking and cycling": "مسار مشترك للمشاة ومن يركبون الدراجات",
+      "#A school street is a street next to a school that is closed to motor traffic when children arrive and leave.": "الشارع المدرسي هو شارع قرب مدرسة يُغلق أمام المركبات الآلية عند وصول الأطفال ومغادرتهم.",
+      "#How is the cycling space separated from motor traffic?": "كيف تفصل مساحة الدراجات عن حركة المركبات؟",
+      "#Bollards, barriers, kerbs, or planters": "أعمدة أو حواجز أو حواف أو أحواض نباتات",
+      "#How is the cycling space separated from people walking?": "كيف تفصل مساحة الدراجات عن المشاة؟",
+      "#Separated, at the same level": "منفصلة، على المستوى نفسه",
+      "#At a different level or behind a kerb": "على مستوى مختلف أو خلف حافة فاصلة",
+      "#What surface does the cycling infrastructure have?": "ما سطح البنية التحتية للدراجات؟",
+      "#Asphalt": "أسفلت",
+      "#Concrete": "خرسانة",
+      "#Blocks or tiles": "قوالب أو بلاط",
+      "#Cobblestones": "حجارة رصف",
+      "#Gravel or packed earth": "حصى أو تراب مدكوك",
+      "#Mixed surface types": "أنواع أسطح مختلطة",
+      "#How much shade is there here on hot days?": "ما مقدار الظل هنا في الأيام الحارة؟",
+      "#No shade": "لا يوجد ظل",
+      "#Very little shade": "ظل قليل جدًا",
+      "#Some shade": "بعض الظل",
+      "#Plenty of shade": "ظل كثير",
+      "#Shade almost everywhere": "ظل في كل مكان تقريبًا",
+      "#What kind of street is this?": "ما نوع هذا الشارع؟",
+      "#Narrow street without a sidewalk": "زقاق ضيق بلا رصيف",
+      "#Neighbourhood street": "شارع داخل الحي",
+      "#Avenue with several lanes": "شارع واسع بعدة مسارات",
+      "#Street with a tram or a bus lane": "شارع فيه ترام أو مسار للحافلات",
+      "#Pedestrian area": "منطقة للمشاة",
+      "#Fast through road": "طريق سريع للعبور",
+      "#Choose the kind of street that best matches this one.": "اختر نوع الشارع الأقرب إلى هذا الشارع."
     }
   },
   "id": "smarturbanity_segment_check",

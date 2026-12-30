@@ -334,6 +334,8 @@ A question of a form that assesses a mapped element may declare `"prefill_from":
 - Without asking, the response records in `meta.prefill` how each question that declares `prefill_from` was answered: `{"<answer_key>": "confirmed" | "changed" | "asked"}`, where `asked` means there was no proposal. It measures how often the database is right and is not an answer.
 - Adding `prefill_from` to a question changes application behaviour, so the form needs a new version (see [Versioning](#versioning)).
 
+A form about a mapped element may also limit a visit: `options.max_questions` is the most questions it shows, and `"always_ask": true` marks the ones that come first; then come those the map has no value for, then those to confirm.
+
 Element attributes available for prefill:
 
 | Attribute | Element | Values |
