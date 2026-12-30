@@ -314,23 +314,258 @@
     },
     "supporting_elements": {
       "include_in_full_workflow": true,
-      "source_layers": ["su_supporting_elements"],
+      "source_layers": [
+        "su_supporting_elements"
+      ],
       "osm_selection": [
-        {"type_id": "SE_01", "kind": "toilets", "tags": {"amenity": ["toilets"]}},
-        {"type_id": "SE_02", "kind": "drinking_water", "tags": {"amenity": ["drinking_water"]}},
-        {"type_id": "SE_02", "kind": "drinking_water", "tags": {"man_made": ["water_tap"], "drinking_water": ["yes"]}},
-        {"type_id": "SE_03", "kind": "bench", "tags": {"amenity": ["bench"]}},
-        {"type_id": "SE_03", "kind": "bench", "tags": {"leisure": ["picnic_table"]}},
-        {"type_id": "SE_04", "kind": "bicycle_parking", "tags": {"amenity": ["bicycle_parking"]}},
-        {"type_id": "SE_05", "kind": "bicycle_repair_station", "tags": {"amenity": ["bicycle_repair_station"]}},
-        {"type_id": "SE_05", "kind": "bicycle_pump", "tags": {"amenity": ["compressed_air"]}},
-        {"type_id": "SE_06", "kind": "charging_station", "tags": {"amenity": ["charging_station"]}},
-        {"type_id": "SE_07", "kind": "shelter", "tags": {"amenity": ["shelter"]}},
-        {"type_id": "SE_07", "kind": "stop_shelter", "tags": {"highway": ["bus_stop"], "shelter": ["yes"]}},
-        {"type_id": "SE_08", "kind": "wayfinding", "tags": {"information": ["guidepost", "board", "map", "tactile_map", "tactile_model"]}},
-        {"type_id": "SE_09", "kind": "accessible_parking", "tags": {"amenity": ["parking_space"], "parking_space": ["disabled"]}},
-        {"type_id": "SE_12", "kind": "elevator", "tags": {"highway": ["elevator"]}},
-        {"type_id": "SE_11", "kind": "kerb_ramp", "tags": {"kerb": ["lowered", "flush"]}}
+        {
+          "type_id": "SE_01",
+          "kind": "toilets",
+          "tags": {
+            "amenity": [
+              "toilets"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_02",
+          "kind": "drinking_water",
+          "tags": {
+            "amenity": [
+              "drinking_water"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_02",
+          "kind": "drinking_water",
+          "tags": {
+            "man_made": [
+              "water_tap"
+            ],
+            "drinking_water": [
+              "yes"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_03",
+          "kind": "bench",
+          "tags": {
+            "amenity": [
+              "bench"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_03",
+          "kind": "bench",
+          "tags": {
+            "leisure": [
+              "picnic_table"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_04",
+          "kind": "bicycle_parking",
+          "tags": {
+            "amenity": [
+              "bicycle_parking"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_05",
+          "kind": "bicycle_repair_station",
+          "tags": {
+            "amenity": [
+              "bicycle_repair_station"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_05",
+          "kind": "bicycle_pump",
+          "tags": {
+            "amenity": [
+              "compressed_air"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_06",
+          "kind": "charging_station",
+          "tags": {
+            "amenity": [
+              "charging_station"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_07",
+          "kind": "shelter",
+          "tags": {
+            "amenity": [
+              "shelter"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_07",
+          "kind": "stop_shelter",
+          "tags": {
+            "highway": [
+              "bus_stop"
+            ],
+            "shelter": [
+              "yes"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_08",
+          "kind": "wayfinding",
+          "tags": {
+            "information": [
+              "guidepost",
+              "board",
+              "map",
+              "tactile_map",
+              "tactile_model"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_09",
+          "kind": "accessible_parking",
+          "tags": {
+            "amenity": [
+              "parking_space"
+            ],
+            "parking_space": [
+              "disabled"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_12",
+          "kind": "elevator",
+          "tags": {
+            "highway": [
+              "elevator"
+            ]
+          }
+        },
+        {
+          "type_id": "SE_11",
+          "kind": "kerb_ramp",
+          "tags": {
+            "kerb": [
+              "lowered",
+              "flush"
+            ]
+          }
+        }
+      ]
+    },
+    "point_barriers": {
+      "enabled": true,
+      "osm_selection": [
+        {
+          "type": "high_kerb",
+          "placement": "crossing_end",
+          "tags": {
+            "kerb": [
+              "raised"
+            ]
+          }
+        },
+        {
+          "type": "steps",
+          "tags": {
+            "barrier": [
+              "step"
+            ]
+          }
+        },
+        {
+          "type": "steps",
+          "tags": {
+            "highway": [
+              "steps"
+            ]
+          }
+        },
+        {
+          "type": "turnstile",
+          "tags": {
+            "barrier": [
+              "turnstile",
+              "full-height_turnstile"
+            ]
+          }
+        },
+        {
+          "type": "kissing_gate",
+          "tags": {
+            "barrier": [
+              "kissing_gate",
+              "stile"
+            ]
+          }
+        },
+        {
+          "type": "cycle_barrier",
+          "tags": {
+            "barrier": [
+              "cycle_barrier"
+            ]
+          }
+        },
+        {
+          "type": "gate",
+          "tags": {
+            "barrier": [
+              "gate",
+              "swing_gate"
+            ]
+          }
+        },
+        {
+          "type": "bollard",
+          "tags": {
+            "barrier": [
+              "bollard"
+            ]
+          }
+        },
+        {
+          "type": "block",
+          "tags": {
+            "barrier": [
+              "block",
+              "jersey_barrier"
+            ]
+          }
+        },
+        {
+          "type": "chain",
+          "tags": {
+            "barrier": [
+              "chain"
+            ]
+          }
+        }
+      ]
+    },
+    "point_projection": {
+      "radius_m": 8,
+      "end_radius_m": 3,
+      "on_line_m": 0.5,
+      "ambiguity_margin_m": 1,
+      "crossing_end_kinds": [
+        "kerb_ramp"
       ]
     },
     "package_properties": {
@@ -381,7 +616,53 @@
           "osm.level",
           "osm.barrier",
           "osm.node_controls",
-          "osm.alt_name"
+          "osm.alt_name",
+          "osm.maxspeed",
+          "osm.maxspeed:type",
+          "osm.zone:maxspeed",
+          "osm.lanes",
+          "osm.service",
+          "osm.access",
+          "osm.motor_vehicle",
+          "osm.foot",
+          "osm.bicycle",
+          "osm.segregated",
+          "osm.traffic_calming",
+          "osm.lcn",
+          "osm.parking:both",
+          "osm.parking:left",
+          "osm.parking:right",
+          "osm.parking:both:orientation",
+          "osm.parking:left:orientation",
+          "osm.parking:right:orientation",
+          "osm.footway",
+          "osm.sidewalk",
+          "osm.sidewalk:both",
+          "osm.sidewalk:left",
+          "osm.sidewalk:right",
+          "osm.width",
+          "osm.smoothness",
+          "osm.tracktype",
+          "osm.footway:surface",
+          "osm.cycleway:surface",
+          "osm.sidewalk:both:surface",
+          "osm.sidewalk:left:surface",
+          "osm.sidewalk:right:surface",
+          "osm.incline",
+          "osm.step_count",
+          "osm.handrail",
+          "osm.ramp",
+          "osm.ramp:wheelchair",
+          "osm.ramp:stroller",
+          "osm.ramp:bicycle",
+          "osm.tactile_paving",
+          "osm.wheelchair",
+          "osm.kerb",
+          "osm.covered",
+          "osm.tree_lined",
+          "osm.place",
+          "osm.historic",
+          "point_barriers"
         ]
       },
       "areas": {
@@ -425,7 +706,10 @@
           "osm.traffic_signals:vibration",
           "osm.kerb",
           "osm.wheelchair",
-          "osm.lit"
+          "osm.lit",
+          "osm.button_operated",
+          "osm.crossing:kerb_extension",
+          "point_barriers"
         ]
       }
     },

@@ -15,6 +15,32 @@
         "title": "Check this street",
         "questions": [
           {
+            "text": "Which side are you looking at? Tap it on the map or choose it here.",
+            "answer_key": "sidewalk_side",
+            "question_type": "single_option",
+            "checks_inline": false,
+            "required": false,
+            "question_id": "sidewalk_side",
+            "question_version": "1.0.0",
+            "privacy_classification": "heightened_personal",
+            "add_i_dont_know": true,
+            "options": [
+              {
+                "text": "Side 1",
+                "value": "right"
+              },
+              {
+                "text": "Side 2",
+                "value": "left"
+              }
+            ],
+            "show_if": {
+              "element.check": [
+                "side"
+              ]
+            }
+          },
+          {
             "text": "Is there a sidewalk on this side?",
             "answer_key": "sidewalk_present",
             "question_type": "single_option",
@@ -36,8 +62,18 @@
               }
             ],
             "show_if": {
-              "element.check": [
-                "data"
+              "$any": [
+                {
+                  "sidewalk_side": [
+                    "right",
+                    "left"
+                  ]
+                },
+                {
+                  "element.check": [
+                    "data"
+                  ]
+                }
               ]
             }
           },
@@ -122,7 +158,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "0.9 to 1.5 m: one person with a pushchair or a wheelchair",
       "#1.5 to 2.5 m: two people side by side": "1.5 to 2.5 m: two people side by side",
       "#More than 2.5 m: three or more people side by side": "More than 2.5 m: three or more people side by side",
-      "#Is there a step at this point?": "Is there a step at this point?"
+      "#Is there a step at this point?": "Is there a step at this point?",
+      "#Side 1": "Side 1",
+      "#Side 2": "Side 2",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Which side are you looking at? Tap it on the map or choose it here."
     },
     "it": {
       "code": "it",
@@ -137,7 +176,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "0,9–1,5 m: una persona con passeggino o carrozzina",
       "#1.5 to 2.5 m: two people side by side": "1,5–2,5 m: due persone affiancate",
       "#More than 2.5 m: three or more people side by side": "Più di 2,5 m: tre o più persone affiancate",
-      "#Is there a step at this point?": "C'è un gradino in questo punto?"
+      "#Is there a step at this point?": "C'è un gradino in questo punto?",
+      "#Side 1": "Lato 1",
+      "#Side 2": "Lato 2",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Quale lato stai guardando? Toccalo sulla mappa o sceglilo qui."
     },
     "fr": {
       "code": "fr",
@@ -152,7 +194,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "De 0,9 à 1,5 m : une personne avec une poussette ou un fauteuil roulant",
       "#1.5 to 2.5 m: two people side by side": "De 1,5 à 2,5 m : deux personnes côte à côte",
       "#More than 2.5 m: three or more people side by side": "Plus de 2,5 m : trois personnes ou plus côte à côte",
-      "#Is there a step at this point?": "Y a-t-il une marche à cet endroit ?"
+      "#Is there a step at this point?": "Y a-t-il une marche à cet endroit ?",
+      "#Side 1": "Côté 1",
+      "#Side 2": "Côté 2",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Quel côté regardez-vous ? Touchez-le sur la carte ou choisissez-le ici."
     },
     "de": {
       "code": "de",
@@ -167,7 +212,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "0,9 bis 1,5 m: eine Person mit Kinderwagen oder Rollstuhl",
       "#1.5 to 2.5 m: two people side by side": "1,5 bis 2,5 m: zwei Personen nebeneinander",
       "#More than 2.5 m: three or more people side by side": "Mehr als 2,5 m: drei oder mehr Personen nebeneinander",
-      "#Is there a step at this point?": "Gibt es an dieser Stelle eine Stufe?"
+      "#Is there a step at this point?": "Gibt es an dieser Stelle eine Stufe?",
+      "#Side 1": "Seite 1",
+      "#Side 2": "Seite 2",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Welche Seite sehen Sie sich an? Tippen Sie sie auf der Karte an oder wählen Sie sie hier."
     },
     "tr": {
       "code": "tr",
@@ -182,7 +230,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "0,9–1,5 m: bebek arabalı veya tekerlekli sandalyeli bir kişi",
       "#1.5 to 2.5 m: two people side by side": "1,5–2,5 m: yan yana iki kişi",
       "#More than 2.5 m: three or more people side by side": "2,5 m'den fazla: yan yana üç veya daha fazla kişi",
-      "#Is there a step at this point?": "Bu noktada basamak var mı?"
+      "#Is there a step at this point?": "Bu noktada basamak var mı?",
+      "#Side 1": "1. taraf",
+      "#Side 2": "2. taraf",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Hangi tarafa bakıyorsunuz? Haritada dokunun veya buradan seçin."
     },
     "fa": {
       "code": "fa",
@@ -197,7 +248,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "۰٫۹ تا ۱٫۵ متر: یک نفر با کالسکه یا صندلی چرخ‌دار",
       "#1.5 to 2.5 m: two people side by side": "۱٫۵ تا ۲٫۵ متر: دو نفر کنار هم",
       "#More than 2.5 m: three or more people side by side": "بیش از ۲٫۵ متر: سه نفر یا بیشتر کنار هم",
-      "#Is there a step at this point?": "آیا در این نقطه پله هست؟"
+      "#Is there a step at this point?": "آیا در این نقطه پله هست؟",
+      "#Side 1": "سمت ۱",
+      "#Side 2": "سمت ۲",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "به کدام سمت نگاه می‌کنید؟ آن را روی نقشه لمس کنید یا اینجا انتخاب کنید."
     },
     "hu": {
       "code": "hu",
@@ -212,7 +266,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "0,9–1,5 m: egy ember babakocsival vagy kerekesszékkel",
       "#1.5 to 2.5 m: two people side by side": "1,5–2,5 m: két ember egymás mellett",
       "#More than 2.5 m: three or more people side by side": "Több mint 2,5 m: három vagy több ember egymás mellett",
-      "#Is there a step at this point?": "Van lépcsőfok ezen a ponton?"
+      "#Is there a step at this point?": "Van lépcsőfok ezen a ponton?",
+      "#Side 1": "1. oldal",
+      "#Side 2": "2. oldal",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "Melyik oldalt nézi? Koppintson rá a térképen, vagy válassza ki itt."
     },
     "ar": {
       "code": "ar",
@@ -227,7 +284,10 @@
       "#0.9 to 1.5 m: one person with a pushchair or a wheelchair": "من 0.9 إلى 1.5 م: شخص مع عربة أطفال أو كرسي متحرك",
       "#1.5 to 2.5 m: two people side by side": "من 1.5 إلى 2.5 م: شخصان جنبًا إلى جنب",
       "#More than 2.5 m: three or more people side by side": "أكثر من 2.5 م: ثلاثة أشخاص أو أكثر جنبًا إلى جنب",
-      "#Is there a step at this point?": "هل توجد درجة في هذه النقطة؟"
+      "#Is there a step at this point?": "هل توجد درجة في هذه النقطة؟",
+      "#Side 1": "الجانب 1",
+      "#Side 2": "الجانب 2",
+      "#Which side are you looking at? Tap it on the map or choose it here.": "أي جانب تنظر إليه؟ المسه على الخريطة أو اختره هنا."
     }
   },
   "id": "smarturbanity_segment_check",
