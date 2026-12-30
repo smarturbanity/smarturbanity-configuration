@@ -20,6 +20,7 @@ The SmartUrbanity test server reads today's configuration, the first one its cle
 
 - **The server versions before the cleaning still load it:** tried with those of 17, 22 and 29 December, on both Rome areas.
 - **The cleaned server loads it** and refuses the two configurations used until now, as expected.
+- **The image of the cleaned server** starts on this computer with this configuration and the Rome test model; with the one enabled today it refuses.
 - **Not tried on Dev.** No remote server was touched.
 
 <details>
