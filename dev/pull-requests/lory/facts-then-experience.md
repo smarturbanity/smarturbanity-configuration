@@ -15,6 +15,7 @@ People first check what a street or a crossing is like, then say how they find i
 - **Shorter list of barriers.** An option disappears only when we know the problem is not there. With a sidewalk over 2.5 m, a person on foot no longer sees "It is narrow".
 - **When nobody knows, the option stays.** The same holds when the kind of street or crossing is unknown; only the wait for the green light needs a known traffic light.
 - **On a street, bicycles and scooters** keep the options they had. Only "The sidewalk or the cycle lane ends" follows what is known about the cycling space.
+- **A phone number as a contact is ready, but off.** It is turned on only when Movesion agrees and the privacy notice mentions the number.
 
 ## Not included
 
@@ -34,6 +35,7 @@ People first check what a street or a crossing is like, then say how they find i
 - Conditions read `element.<answer key>`; `null` in a list of values matches an unknown fact. `README.md` explains it in place of the old "Minimum and details".
 - `forms/locationReports/segment_check.json`: 1.0.0 to 1.1.0, question `sidewalk_width` 1.0.0 to 2.0.0 (wording only), no `max_questions`.
 - `forms/locationReports/connection_check.json`: 1.0.0 to 1.1.0, no `max_questions`. `versions.json` does not change.
+- `base/defaults.json`: `questionnaires.consent.phone`, with `enabled: false`.
 - Record of the decision: `docs/questionnaire-updates/2026-12-30-facts-then-experience.md` and `.json`.
 
 </details>
