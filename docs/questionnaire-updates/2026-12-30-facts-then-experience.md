@@ -8,7 +8,8 @@ keep only the experience and what to improve.
 |---|---|---|
 | Street (`street_segment_assessment`) | 7.2.0 to 8.0.0 | "How you find it here" (11 questions), "What you would improve" (3) |
 | Crossing (`street_connection_assessment`) | 7.2.0 to 8.0.0 | "How you find it here" (13 questions), "What you would improve" (3) |
-| Check of a street (`segment_check`) | 1.0.0 to 1.1.0 | One question reworded |
+| Check of a street (`segment_check`) | 1.0.0 to 1.1.0 | One question reworded, no limit of four questions, 2 minutes |
+| Check of a crossing (`connection_check`) | 1.0.0 to 1.1.0 | No limit of four questions |
 
 - **Questions removed:** the kind of street and what separates people from cars; the kind
   of crossing. The checks (`segment_check`, `connection_check`) ask the
@@ -56,6 +57,8 @@ Crossing (`crossing_barriers`, 3.0.0).
 
 - **The earlier conditions of an option stay** and are added to these: the way of moving,
   the kind of street, the kind of crossing.
+- **The checks ask every question suited to the place** (Lory, 2026-12-31). The limit of
+  four (`options.max_questions`) is removed. The conditions stay, and every question can be skipped.
 - **An unknown kind of street or crossing keeps things visible** (decided 2026-12-30). An
   option that is not for some kinds is hidden only when the kind is known and is one of
   them. This also holds for the seven traffic reasons of `unsafe_reasons` and for the

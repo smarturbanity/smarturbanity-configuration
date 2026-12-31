@@ -33,7 +33,8 @@ are approved. The three forms are new (1.0.0) and offered in the two Rome pilots
   will be read again from the start in a later session.
 - **At most four questions in a visit** to a crossing or a street
   (`options.max_questions`): those marked `always_ask`, then those the map has no
-  answer for, then those to confirm. The app varies which ones from visit to visit.
+  answer for, then those to confirm. The app varies which ones from visit to visit. Removed on 2026-12-31 (Lory): see
+  [facts, then experience](2026-12-30-facts-then-experience.md).
 - **A path only for people on foot** (`element.check: path`) has no sides: the form
   starts from its width, stairs, surface, obstacles and shade.
 - **The width has four classes** (under 0.9 m, 0.9 to 1.5, 1.5 to 2.5, over 2.5):

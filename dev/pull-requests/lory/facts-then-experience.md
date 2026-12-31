@@ -8,8 +8,9 @@ People first check what a street or a crossing is like, then say how they find i
 
 ## What changes
 
-- **Two parts instead of four.** "How you find it here" and "What you would improve". What the place is like is the check of the map, which already exists; only its question on the width of the sidewalk changes.
+- **Two parts instead of four.** "How you find it here" and "What you would improve". What the place is like is the check of the map, which already exists; only its question on the width of the sidewalk and the number of questions change.
 - **The width of the sidewalk is asked by who gets through.** "Who can get through at the narrowest point?", with the same four answers without metres. The saved codes and the answer proposed from the map stay the same.
+- **The checks ask everything suited to the place.** Before, a visit asked at most four questions. Every question can still be skipped.
 - **Three questions removed.** The kind of street, what separates people from cars, and the kind of crossing.
 - **Shorter list of barriers.** An option disappears only when we know the problem is not there. With a sidewalk over 2.5 m, a person on foot no longer sees "It is narrow".
 - **When nobody knows, the option stays.** The same holds when the kind of street or crossing is unknown; only the wait for the green light needs a known traffic light.
@@ -31,8 +32,8 @@ People first check what a street or a crossing is like, then say how they find i
 
 - `forms/locationReports/street_segment_assessment.json` and `street_connection_assessment.json`: 7.2.0 to 8.0.0, also in `contribution_forms.json` of `rome` and `rome-spv`.
 - Conditions read `element.<answer key>`; `null` in a list of values matches an unknown fact. `README.md` explains it in place of the old "Minimum and details".
-- `forms/locationReports/segment_check.json`: 1.0.0 to 1.1.0, question `sidewalk_width` 1.0.0 to 2.0.0 (wording only).
-- `connection_check.json` and `versions.json` do not change.
+- `forms/locationReports/segment_check.json`: 1.0.0 to 1.1.0, question `sidewalk_width` 1.0.0 to 2.0.0 (wording only), no `max_questions`.
+- `forms/locationReports/connection_check.json`: 1.0.0 to 1.1.0, no `max_questions`. `versions.json` does not change.
 - Record of the decision: `docs/questionnaire-updates/2026-12-30-facts-then-experience.md` and `.json`.
 
 </details>
