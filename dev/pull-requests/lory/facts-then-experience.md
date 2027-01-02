@@ -17,7 +17,8 @@ People first check what a street or a crossing is like, then say how they find i
 - **On a street, bicycles and scooters** keep the options they had. Only "The sidewalk or the cycle lane ends" follows what is known about the cycling space.
 - **Nobody has to answer about harassment.** Sixteen required questions in the six surveys on ways of travelling now offer "Prefer not to say". Their wording and other answers stay the same.
 - **A phone number as a contact is on.** Movesion agreed. The apps read this setting from their own copy; the published copy here now says the same, and also lists the new charts of Access Lab.
-- **The privacy notice on the website does not mention the phone number yet.** It must, before people use it.
+- **Until when answers are kept.** Eighteen forms say "until 31 January 2030" in place of 36 months, the date agreed for every pilot.
+- **The privacy notice on the website is not ready yet.** It still says 36 months and does not mention the phone number. It must, before people use the new forms.
 
 ## Not included
 
@@ -40,7 +41,7 @@ People first check what a street or a crossing is like, then say how they find i
 - `forms/locationReports/connection_check.json`: 1.0.0 to 1.1.0, no `max_questions`. `versions.json` does not change.
 - `base/defaults.json` and `base/manifest.json`: regenerated from the app; `questionnaires.consent.phone` has `enabled: true`.
 - `add_prefer_not_to_say` on `*_day_insecure`, `*_evening_insecure` and `*_insecurity_factors` of the car, cycling, e-scooter, motorcycle and public transport surveys, and on `walk_insecurity_factors`. Form versions: 2.0.1 to 2.1.0, public transport 3.0.1 to 3.1.0. The campaigns name these surveys without a version, so no pilot file changes.
-- Records of the decisions: `docs/questionnaire-updates/2026-12-30-facts-then-experience.md` and `2027-01-02-harassment-no-answer.md`, each with its `.json`.
+- Records of the decisions: `docs/questionnaire-updates/2026-12-30-facts-then-experience.md` and `2027-01-02-harassment-no-answer.md` and `2027-01-02-retention-date.md`, each with its `.json`.
 
 </details>
 <!-- PR_SUMMARY_END -->
