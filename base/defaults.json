@@ -22,7 +22,7 @@
         "text": "I have read the SmartUrbanity privacy notice and agree that my answers are collected in pseudonymous form and used only for the SmartUrbanity research."
       },
       "email": {"enabled": true},
-      "phone": {"enabled": false, "default_prefix": "+39", "email_domain": "phone.smarturbanity.com"},
+      "phone": {"enabled": true, "default_prefix": "+39", "email_domain": "phone.smarturbanity.com"},
       "participant_code_destination": {
         "type": "database",
         "server": "participant_code_address",
@@ -588,11 +588,13 @@
     "charts": {
       "enabled": [
         "areas_accessible_services",
-        "areas_accessible_opportunities",
         "accessible_services_by_category",
+        "areas_accessible_opportunities",
+        "accessible_opportunities_by_category",
+        "areas_nearest_time_by_area",
         "areas_nearest_time",
-        "areas_residents_within",
-        "areas_profile_gap"
+        "areas_residents_within_by_area",
+        "areas_residents_within"
       ],
       "initial": "areas_accessible_services",
       "styles": [
@@ -603,8 +605,11 @@
         "areas_accessible_services": "bar",
         "areas_accessible_opportunities": "bar",
         "accessible_services_by_category": "hbar",
+        "accessible_opportunities_by_category": "hbar",
         "areas_nearest_time": "hbar",
+        "areas_nearest_time_by_area": "bar",
         "areas_residents_within": "hbar",
+        "areas_residents_within_by_area": "bar",
         "areas_profile_gap": "bar",
         "areas_accessibility_gap": "bar"
       }
