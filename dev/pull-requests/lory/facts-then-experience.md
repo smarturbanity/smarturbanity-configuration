@@ -39,7 +39,7 @@ People first check what a street or a crossing is like, then say how they find i
 - Conditions read `element.<answer key>`; `null` in a list of values matches an unknown fact. `README.md` explains it in place of the old "Minimum and details".
 - `forms/locationReports/segment_check.json`: 1.0.0 to 1.1.0, question `sidewalk_width` 1.0.0 to 2.0.0 (wording only), no `max_questions`.
 - `forms/locationReports/connection_check.json`: 1.0.0 to 1.1.0, no `max_questions`. `versions.json` does not change.
-- `base/defaults.json` and `base/manifest.json`: regenerated from the app; `questionnaires.consent.phone` has `enabled: true`.
+- `base/defaults.json` and `base/manifest.json`: regenerated from the app; `questionnaires.consent.phone` has `enabled: true`. The new `questionnaires.responses_keep_until` is `2030-01-31T23:59:59Z`.
 - `add_prefer_not_to_say` on `*_day_insecure`, `*_evening_insecure` and `*_insecurity_factors` of the car, cycling, e-scooter, motorcycle and public transport surveys, and on `walk_insecurity_factors`. Form versions: 2.0.1 to 2.1.0, public transport 3.0.1 to 3.1.0. The campaigns name these surveys without a version, so no pilot file changes.
 - Records of the decisions: `docs/questionnaire-updates/2026-12-30-facts-then-experience.md` and `2027-01-02-harassment-no-answer.md` and `2027-01-02-retention-date.md`, each with its `.json`.
 
